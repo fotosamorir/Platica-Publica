@@ -1,6 +1,6 @@
 /* Service worker de Platica Publica:
    Carcasa offline + tasas.json siempre network-first. Nunca cachea APIs de Google ni Gemini. */
-const VERSION = 'platica-pub-v1';
+const VERSION = 'platica-pub-v2';
 const SHELL = [
   './',
   './index.html',
