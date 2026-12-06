@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#120c08">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://generativelanguage.googleapis.com https://www.googleapis.com https://accounts.google.com https://script.google.com https://script.googleusercontent.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'">
 <meta name="robots" content="noindex, nofollow">
 <!-- iOS: app de pantalla de inicio -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2329,7 +2330,8 @@ async function buildExportFile(kind) {
     for (const m of (d.movimientos || [])) {
       rows.push([m.fecha, m.tipo, m.categoria, m.descripcion, m.cuenta, m.moneda, m.monto, Number(m.montoUsd || 0).toFixed(2)]);
     }
-    const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    const safeCsvCell = (v) => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+    const csv = '\uFEFF' + rows.map(r => r.map(safeCsvCell).join(',')).join('\r\n');
     return { blob: new Blob([csv], { type: 'text/csv;charset=utf-8' }), filename: `Platica-Movimientos-${stamp}.csv`, mime: 'text/csv' };
   }
   if (kind === 'xlsx') {
@@ -3894,7 +3896,7 @@ function openSettings(focusAi = false) {
     $('#setUserName').textContent = CURRENT_USER.name || 'Modo local';
     $('#setUserSub').textContent = CURRENT_USER.isGoogle ? 'Conectado con Google · Datos locales' : 'Modo local · Puedes vincular Google';
     const av = $('#setUserAv');
-    if (CURRENT_USER.picture) av.innerHTML = `<img src="${esc(CURRENT_USER.picture)}" alt="">`;
+    if (CURRENT_USER.picture && /^https:\/\//i.test(CURRENT_USER.picture)) av.innerHTML = `<img src="${esc(CURRENT_USER.picture)}" alt="" referrerpolicy="no-referrer">`;
     else av.textContent = (CURRENT_USER.name || 'P').slice(0, 1).toUpperCase();
     $('#btnGoogleSwitch').textContent = CURRENT_USER.isGoogle ? 'Cambiar' : 'Vincular Google';
   }
@@ -4705,7 +4707,18 @@ function bind() {
     try {
       const parsed = JSON.parse(await f.text());
       if (!Array.isArray(parsed.cuentas) || !Array.isArray(parsed.movimientos)) throw new Error('Archivo de respaldo inválido');
-      CURRENT_DOC = { ...CURRENT_DOC, ...parsed, userId: CURRENT_DOC.userId, anonId: CURRENT_DOC.anonId, aiKey: CURRENT_DOC.aiKey || '' };
+      CURRENT_DOC = {
+        ...CURRENT_DOC,
+        cuentas: Array.isArray(parsed.cuentas) ? parsed.cuentas : CURRENT_DOC.cuentas,
+        movimientos: Array.isArray(parsed.movimientos) ? parsed.movimientos : CURRENT_DOC.movimientos,
+        conversiones: Array.isArray(parsed.conversiones) ? parsed.conversiones : [],
+        cuotas: Array.isArray(parsed.cuotas) ? parsed.cuotas : [],
+        presupuesto: Array.isArray(parsed.presupuesto) ? parsed.presupuesto : [],
+        metas: Array.isArray(parsed.metas) ? parsed.metas : [],
+        tasasCustom: Array.isArray(parsed.tasasCustom) ? parsed.tasasCustom : [],
+        categorias: (parsed.categorias && Array.isArray(parsed.categorias.ingreso) && Array.isArray(parsed.categorias.gasto)) ? parsed.categorias : CURRENT_DOC.categorias,
+        defaultVes: typeof parsed.defaultVes === 'string' && parsed.defaultVes.trim() ? parsed.defaultVes.trim().slice(0, 48) : CURRENT_DOC.defaultVes,
+      };
       await saveAndRender({ silent: true });
       SFX.ok(); toast('Respaldo restaurado correctamente'); closeSettings();
     } catch (err) { SFX.err(); toast(err.message); }

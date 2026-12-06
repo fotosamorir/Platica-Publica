@@ -30,21 +30,8 @@ function setupAdminKey() {
   return key;
 }
 
-function doGet(e) {
-  var adminKey = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
-  var reqKey = e && e.parameter && e.parameter.adminKey ? String(e.parameter.adminKey) : '';
-  if (!adminKey || !reqKey || reqKey !== adminKey) {
-    return jsonOut_({ ok: true, service: 'Platica_Stats', mode: 'insert-only' });
-  }
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var evSheet = ss.getSheetByName('Eventos');
-  var usSheet = ss.getSheetByName('Usuarios');
-  return jsonOut_({
-    ok: true,
-    generatedAt: new Date().toISOString(),
-    eventos: sheetToObjects_(evSheet),
-    usuarios: sheetToObjects_(usSheet)
-  });
+function doGet() {
+  return jsonOut_({ ok: true, service: 'Platica_Stats', mode: 'insert-only' });
 }
 
 function sheetToObjects_(sheet) {
@@ -67,8 +54,23 @@ function sheetToObjects_(sheet) {
 function doPost(e) {
   try {
     var raw = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
+    if (raw.length > 4096) return jsonOut_({ ok: false, error: 'Payload demasiado grande' });
     var p = JSON.parse(raw);
     if (!p || typeof p !== 'object') return jsonOut_({ ok: false, error: 'Payload inválido' });
+
+    if (p.action === 'admin_read') {
+      var adminKey = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
+      if (!adminKey || !p.adminKey || String(p.adminKey) !== adminKey) {
+        return jsonOut_({ ok: false, error: 'No autorizado' });
+      }
+      var ssR = SpreadsheetApp.getActiveSpreadsheet();
+      return jsonOut_({
+        ok: true,
+        generatedAt: new Date().toISOString(),
+        eventos: sheetToObjects_(ssR.getSheetByName('Eventos')),
+        usuarios: sheetToObjects_(ssR.getSheetByName('Usuarios'))
+      });
+    }
 
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var evSheet = ss.getSheetByName('Eventos');
@@ -271,17 +273,20 @@ function cleanId_(s) {
   return String(s || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
 }
 
+function defangFormula_(t) {
+  return /^[=+\-@]/.test(t) ? "'" + t : t;
+}
+
 function cleanShort_(s, max) {
   var t = String(s || '').replace(/[\r\n\t]+/g, ' ').trim();
-  // Nunca aceptar correos electrónicos accidentalmente
   if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(t)) return '[redacted]';
-  return t.slice(0, max || 48);
+  return defangFormula_(t).slice(0, max || 48);
 }
 
 function cleanCategory_(s, max) {
   var t = String(s || '').replace(/[\r\n\t]+/g, ' ').trim();
   if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(t)) return 'Personalizada';
-  return t.slice(0, max || 60);
+  return defangFormula_(t).slice(0, max || 60);
 }
 
 function jsonOut_(obj) {
