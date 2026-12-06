@@ -1,0 +1,10 @@
+.git
+.github
+.gitignore
+.surgeignore
+.DS_Store
+README.md
+scripts
+stats-script
+guia
+*.local.md
