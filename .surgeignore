@@ -8,3 +8,4 @@ scripts
 stats-script
 guia
 *.local.md
+*.local.html

@@ -19,8 +19,49 @@
 
 var TZ = 'America/Caracas';
 
-function doGet() {
-  return jsonOut_({ ok: true, service: 'Platica_Stats', mode: 'insert-only' });
+function setupAdminKey() {
+  var props = PropertiesService.getScriptProperties();
+  var key = props.getProperty('ADMIN_KEY');
+  if (!key) {
+    key = 'platica-admin-' + Utilities.getUuid().replace(/-/g, '').slice(0, 20);
+    props.setProperty('ADMIN_KEY', key);
+  }
+  Logger.log('ADMIN_KEY (solo para tu visualizador local): ' + key);
+  return key;
+}
+
+function doGet(e) {
+  var adminKey = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
+  var reqKey = e && e.parameter && e.parameter.adminKey ? String(e.parameter.adminKey) : '';
+  if (!adminKey || !reqKey || reqKey !== adminKey) {
+    return jsonOut_({ ok: true, service: 'Platica_Stats', mode: 'insert-only' });
+  }
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var evSheet = ss.getSheetByName('Eventos');
+  var usSheet = ss.getSheetByName('Usuarios');
+  return jsonOut_({
+    ok: true,
+    generatedAt: new Date().toISOString(),
+    eventos: sheetToObjects_(evSheet),
+    usuarios: sheetToObjects_(usSheet)
+  });
+}
+
+function sheetToObjects_(sheet) {
+  if (!sheet || sheet.getLastRow() < 2) return [];
+  var vals = sheet.getDataRange().getValues();
+  var headers = vals[0].map(function (h) { return String(h).trim(); });
+  var out = [];
+  for (var i = 1; i < vals.length; i++) {
+    var obj = {};
+    for (var j = 0; j < headers.length; j++) {
+      var v = vals[i][j];
+      if (v instanceof Date) v = Utilities.formatDate(v, TZ, 'yyyy-MM-dd');
+      obj[headers[j]] = v;
+    }
+    out.push(obj);
+  }
+  return out;
 }
 
 function doPost(e) {

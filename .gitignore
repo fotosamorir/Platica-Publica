@@ -3,3 +3,4 @@
 *.local.md
 .env
 .env.*
+*.local.html
