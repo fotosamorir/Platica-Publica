@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Platica · Finanzas</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<meta name="description" content="App PWA de finanzas personales 100% privada en tu dispositivo, con 10 bancos de Venezuela, tasas BCV/Binance y exportación a CSV, Excel, PDF y Google Drive.">
+<meta name="description" content="App PWA de finanzas personales 100% privada en tu dispositivo, con 15 bancos de Venezuela, 5 billeteras cripto/digitales, tasas BCV/Binance y exportación a CSV, Excel, PDF y Google Drive.">
 <meta name="theme-color" content="#120c08">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -31,7 +31,8 @@
   --nav-h:76px; --side-w:240px;
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Inter,system-ui,sans-serif;
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 html,body{margin:0;background:var(--bg);color:var(--text);min-height:100%;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 body{
   background:radial-gradient(130% 420px at 50% -4%,rgba(255,138,42,.24) 0%,rgba(122,60,18,.16) 46%,transparent 78%),
@@ -725,31 +726,38 @@ select.sel:focus{border-color:var(--accent)}
 .plat-logo.chollo{background:linear-gradient(135deg,#ff6b2c,#d9381e);border:1px solid rgba(255,107,44,.4)}
 .plat-logo.wepa{background:linear-gradient(135deg,#2563eb,#0ea5e9);border:1px solid rgba(56,189,248,.4)}
 
-/* Hoja de impresión / PDF breve */
+/* Hoja de impresión / PDF breve adaptado al Manual de Marca v1.1 */
 .pdf-sheet{display:none}
 @media print{
-  @page{size:A4 portrait;margin:12mm}
-  body{background:#fff!important;color:#14100d!important;font-size:12px!important}
+  @page{size:A4 portrait;margin:10mm}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body{background:#FAF6F2!important;color:#18110C!important;font-size:11.5px!important}
   .app,.splash,.overlay,.toast,.fab{display:none!important}
-  .pdf-sheet{display:block!important;color:#14100d;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-  .pdf-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #f06d12;padding-bottom:10px;margin-bottom:14px}
-  .pdf-brand{font-size:20px;font-weight:800;letter-spacing:-.02em;color:#14100d}
-  .pdf-brand span{color:#f06d12}
-  .pdf-sub{font-size:11px;color:#5c4d42;margin-top:2px}
-  .pdf-date{text-align:right;font-size:11px;color:#5c4d42}
-  .pdf-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
-  .pdf-kpi{border:1px solid #e5dcd4;border-radius:10px;padding:9px 10px;background:#faf7f4}
-  .pdf-kpi span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:#6e5d50;font-weight:700}
-  .pdf-kpi b{display:block;font-size:16px;font-weight:800;margin-top:3px;color:#14100d}
-  .pdf-kpi small{display:block;font-size:10px;color:#6e5d50;margin-top:2px}
-  .pdf-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .pdf-sec{margin-bottom:12px;break-inside:avoid}
-  .pdf-sec h3{margin:0 0 6px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:#d95b00;border-bottom:1px solid #ece3db;padding-bottom:3px}
-  .pdf-tbl{width:100%;border-collapse:collapse;font-size:11.5px}
-  .pdf-tbl td,.pdf-tbl th{padding:4px 2px;border-bottom:1px solid #f0e8e1;text-align:left}
-  .pdf-tbl th{font-size:10px;text-transform:uppercase;color:#6e5d50}
+  .pdf-sheet{display:block!important;color:#18110C;background:#FAF6F2;padding:4mm;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif}
+  .pdf-head{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#120C08;color:#F6ECE4;border-radius:14px;padding:14px 18px;margin-bottom:14px;border:1px solid rgba(255,138,42,.38)}
+  .pdf-brand-lockup{display:flex;align-items:center;gap:10px}
+  .pdf-brand-iso{width:34px;height:34px;flex:none}
+  .pdf-brand-wm{width:106px;height:28px;flex:none}
+  .pdf-brand-line{width:46px;height:2.5px;border-radius:99px;background:linear-gradient(90deg,#FFCA3A,#FF8A2A,#EE4400);margin:6px 0 5px}
+  .pdf-sub{font-size:10.5px;color:#B8A595}
+  .pdf-sub b{color:#F6ECE4}
+  .pdf-date{text-align:right;font-size:10px;color:#B8A595;line-height:1.5}
+  .pdf-date .pdf-rate-pill{display:inline-block;margin-top:4px;padding:3px 9px;border-radius:999px;background:rgba(255,138,42,.16);border:1px solid rgba(255,177,92,.34);color:#FFB15C;font-weight:700;font-variant-numeric:tabular-nums}
+  .pdf-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px}
+  .pdf-kpi{border:1px solid #E5D9CE;border-radius:12px;padding:10px 11px;background:#FFFFFF}
+  .pdf-kpi span{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:#D95B00;font-weight:800}
+  .pdf-kpi b{display:block;font-size:16.5px;font-weight:800;margin-top:4px;color:#18110C;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .pdf-kpi small{display:block;font-size:9.5px;color:#6E5C4F;margin-top:3px;font-variant-numeric:tabular-nums}
+  .pdf-adj-note{font-size:10px;color:#6E5C4F;background:#F4ECE4;border:1px solid #E3D6C9;border-radius:9px;padding:6px 10px;margin-bottom:12px}
+  .pdf-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pdf-sec{margin-bottom:12px;break-inside:avoid;background:#FFFFFF;border:1px solid #E5D9CE;border-radius:12px;padding:11px 13px}
+  .pdf-sec h3{margin:0 0 7px;font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:#D95B00;border-bottom:1px solid #EFE6DC;padding-bottom:5px;font-weight:800}
+  .pdf-tbl{width:100%;border-collapse:collapse;font-size:10.5px}
+  .pdf-tbl td,.pdf-tbl th{padding:4.5px 2px;border-bottom:1px solid #F3ECE5;text-align:left}
+  .pdf-tbl tr:last-child td{border-bottom:0}
+  .pdf-tbl th{font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:#857263;font-weight:700}
   .pdf-tbl td.r,.pdf-tbl th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .pdf-foot{margin-top:14px;padding-top:8px;border-top:1px solid #ece3db;font-size:10px;color:#7a6a5e;display:flex;justify-content:space-between}
+  .pdf-foot{margin-top:10px;padding-top:8px;border-top:1px solid #E5D9CE;font-size:9.5px;color:#857263;display:flex;justify-content:space-between;font-weight:600}
 }
 .draft{border:1px solid var(--line2);background:var(--card);border-radius:14px;padding:12px;margin:10px 0}
 .draft-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
@@ -861,21 +869,30 @@ select.sel:focus{border-color:var(--accent)}
 @media (max-width:380px){ .flowbox .v{font-size:19px} }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
 
-/* === Platica Publica: 10 Bancos VE, Onboarding, Exportar y Gestores === */
-.ent-logo.bdv{background:#c8102e;color:#fff}
-.ent-logo.mercantil{background:#004b93;color:#fff}
-.ent-logo.provincial{background:#004481;color:#fff}
-.ent-logo.bancamiga{background:#00a651;color:#fff}
-.ent-logo.bnc{background:#003366;color:#fff}
-.ent-logo.bfc{background:#e30613;color:#fff}
-.ent-logo.bancaribe{background:#0072ce;color:#fff}
-.ent-logo.banplus{background:#006837;color:#fff}
-.ent-logo.tesoro{background:#003da5;color:#fff}
-.bank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
-.bank-pick{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+/* === Platica Publica: 15 Bancos VE, 5 Plataformas Cripto/Wallet, Onboarding, Exportar y Novedades === */
+.ent-logo.bdv,.ent-logo.bnc,.ent-logo.tesoro,.ent-logo.bfc,.ent-logo.banplus,.ent-logo.plaza,.ent-logo.airtm{background:#ffffff;border:1px solid rgba(255,255,255,.22)}
+.ent-logo.mercantil{background:#004b93;border:1px solid rgba(90,176,255,.32)}
+.ent-logo.provincial{background:#043263;border:1px solid rgba(90,176,255,.32)}
+.ent-logo.bancamiga{background:#004a87;border:1px solid rgba(52,211,153,.32)}
+.ent-logo.bancaribe{background:#00c2cb;border:1px solid rgba(125,211,252,.35)}
+.ent-logo.bdt{background:#12284c;border:1px solid rgba(96,165,250,.35)}
+.ent-logo.exterior{background:#eb7b06;border:1px solid rgba(255,190,115,.38)}
+.ent-logo.activo{background:#241c78;border:1px solid rgba(167,139,250,.35)}
+.ent-logo.bvc{background:#0a5256;border:1px solid rgba(52,211,153,.35)}
+.ent-logo.paypal{background:#002987;border:1px solid rgba(96,165,250,.38)}
+.bank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0;max-height:300px;overflow-y:auto;padding-right:2px}
+.bank-pick{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;text-align:left;transition:border-color .15s,background .15s;min-width:0}
 .bank-pick.on{border-color:var(--accent);background:rgba(255,138,42,.12)}
-.bank-pick b{font-size:13px;display:block;line-height:1.2}
-.bank-pick span{font-size:11px;color:var(--muted)}
+.bank-pick>div:last-child{min-width:0;flex:1}
+.bank-pick b{font-size:12.5px;display:block;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bank-pick span{font-size:10.5px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wn-list{display:flex;flex-direction:column;gap:9px;margin:12px 0 14px}
+.wn-item{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border-radius:15px;background:var(--card);border:1px solid var(--line)}
+.wn-ico{width:32px;height:32px;border-radius:10px;background:var(--accent-bg);border:1px solid rgba(255,138,42,.32);color:var(--accent2);display:grid;place-items:center;flex:none;font-size:15px;font-weight:800}
+.wn-item b{display:block;font-size:13.5px;color:var(--text);margin-bottom:2px}
+.wn-item p{margin:0;font-size:12px;color:var(--muted);line-height:1.4}
+.ver-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim)}
+.ver-foot button{color:var(--accent2);font-weight:700;font-size:11.5px}
 .cat-pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .cat-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:12.5px}
 .cat-pill button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:14px;line-height:1;padding:0 2px}
@@ -1580,10 +1597,33 @@ select.sel:focus{border-color:var(--accent)}
       <input type="checkbox" id="chkTelemetry" checked>
     </div>
 
+    <div class="ver-foot">
+      <span>Platica <b style="color:var(--muted)" class="js-app-ver">v1.1.0</b></span>
+      <button type="button" id="btnShowWhatsNew">Ver novedades de esta versión</button>
+    </div>
+
     <div class="row" style="margin-top:12px">
       <button class="btn ghost" id="setClose" type="button">Cerrar</button>
       <button class="btn danger" id="setForget" type="button">Cerrar sesión / Reiniciar</button>
     </div>
+  </div>
+</div>
+
+<!-- Pop-up de Novedades de la versión (con botón × para cerrar) -->
+<div class="overlay" id="whatsNewOverlay" role="dialog" aria-modal="true" aria-labelledby="wnTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div style="display:flex;align-items:center;gap:9px;min-width:0">
+        <div class="logo" style="width:30px;height:30px" aria-hidden="true"><svg><use href="#platic-mark"/></svg></div>
+        <div>
+          <h2 id="wnTitle" style="margin:0;font-size:17.5px">Novedades en Platica</h2>
+          <div class="muted" style="font-size:11.5px">Actualización <span class="pill js-app-ver" style="padding:1px 7px;font-size:10.5px;margin-left:3px">v1.1.0</span></div>
+        </div>
+      </div>
+      <button class="xbtn" id="whatsNewClose" type="button" aria-label="Cerrar novedades">×</button>
+    </div>
+    <div class="wn-list" id="whatsNewList"></div>
+    <button class="btn" id="whatsNewOk" type="button">Entendido</button>
   </div>
 </div>
 
@@ -1605,7 +1645,13 @@ select.sel:focus{border-color:var(--accent)}
       <div class="msg" id="authMsg" style="margin-top:10px"></div>
     </div>
     <div id="authStep2" hidden>
-      <p class="muted" style="margin:0 0 10px;font-size:13px">Elige las cuentas y bancos que usas (podrás agregar o quitar en cualquier momento):</p>
+      <p class="muted" style="margin:0 0 8px;font-size:13px">Elige los bancos y billeteras que usas (15 bancos VE + 5 plataformas cripto/wallet):</p>
+      <div class="chips" id="onboardBankFilter" style="margin-bottom:6px">
+        <button type="button" class="chip active" data-bf="all">Todas</button>
+        <button type="button" class="chip" data-bf="Banco VE">Bancos VE (15)</button>
+        <button type="button" class="chip" data-bf="Wallet">Cripto / Wallets (5)</button>
+        <button type="button" class="chip" data-bf="Efectivo">Efectivo</button>
+      </div>
       <div class="bank-grid" id="onboardBankGrid"></div>
       <div class="field" style="margin:10px 0">
         <label for="onboardDefVes">Cuenta por defecto en Bolívares (VES)</label>
@@ -1623,7 +1669,13 @@ select.sel:focus{border-color:var(--accent)}
       <h2 id="acctModalTitle" style="margin:0">Agregar cuenta</h2>
       <button class="xbtn" id="acctModalClose" type="button" aria-label="Cerrar">×</button>
     </div>
-    <p class="muted" style="margin:0 0 8px;font-size:12.5px">Elige un banco de Venezuela, billetera o escribe una cuenta personalizada:</p>
+    <p class="muted" style="margin:0 0 8px;font-size:12.5px">Elige entre los 15 bancos de Venezuela, las 5 plataformas cripto/wallet o crea una cuenta personalizada:</p>
+    <div class="chips" id="addBankFilter" style="margin-bottom:6px">
+      <button type="button" class="chip active" data-abf="all">Todas</button>
+      <button type="button" class="chip" data-abf="Banco VE">Bancos VE (15)</button>
+      <button type="button" class="chip" data-abf="Wallet">Cripto / Wallets (5)</button>
+      <button type="button" class="chip" data-abf="Efectivo">Efectivo</button>
+    </div>
     <div class="bank-grid" id="addBankCatalog"></div>
     <div class="field" style="margin:8px 0"><label for="newAcctName">Nombre de la cuenta</label><input id="newAcctName" type="text" placeholder="Ej. Mercantil, Banesco, Mi ahorro…"></div>
     <div class="grid2">
@@ -1683,18 +1735,34 @@ select.sel:focus{border-color:var(--accent)}
 'use strict';
 
 /* ================= Config ================= */
+const APP_VERSION = 'v1.1.0';
+const WHATS_NEW = [
+  { ico: '🏦', title: '15 bancos y 5 billeteras con logos oficiales', desc: 'Ampliamos el catálogo nacional (incluyendo BDT, Exterior, Plaza, Activo y Venezolano de Crédito) junto a Binance, Zinli, Wally Tech, PayPal y Airtm con sus iconos actualizados.' },
+  { ico: '🎙️', title: 'Registro por Voz reparado', desc: 'Ahora puedes grabar o dictar tus movimientos con IA de forma continua en iPhone y escritorio.' },
+  { ico: '📄', title: 'Nuevo Reporte Ejecutivo en PDF', desc: 'Resumen mensual rediseñado con la identidad del Manual de Marca para descargar o enviar a tu Google Drive.' },
+  { ico: '🔒', title: 'Protección de textos en pantalla', desc: 'Experiencia táctil más limpia: la copia al portapapeles funciona únicamente desde los botones configurados.' }
+];
 const GOOGLE_CLIENT_ID = '37146441416-b69eva5vn22epht0ao9b08irq0hvjdun.apps.googleusercontent.com'; // Se completa con el OAuth Client ID de Google Cloud
 const STATS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzy4XC_kxLWufOexE55zORHSlSA3OiXZcz1bkqKz-4--vkr-qiCfg8BQexdKb1VrMsX/exec';   // Se completa con la URL /exec de Platica_Stats
 const XLSX_CDN = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
 const JSPDF_CDN = 'https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js';
 const AUTOTABLE_CDN = 'https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js';
-const LS = { user: 'pp.user.v1', sfx: 'pp.sfx.v1', view: 'pp.view', chart: 'pp.chart', acc: 'pp.acc.v1', priv: 'pp.priv.v1', notif: 'pp.notif.v1', notifSent: 'pp.notif.sent.v1', telemetry: 'pp.tel.v1' };
+const LS = { user: 'pp.user.v1', anon: 'pp.anon.v1', whatsNew: 'pp.whatsnew.v1', sfx: 'pp.sfx.v1', view: 'pp.view', chart: 'pp.chart', acc: 'pp.acc.v1', priv: 'pp.priv.v1', notif: 'pp.notif.v1', notifSent: 'pp.notif.sent.v1', telemetry: 'pp.tel.v1' };
 const AUTO_REFRESH_MS = 60_000;      // mientras la app está abierta
 const FETCH_TIMEOUT_MS = 20_000;
 const CHART_JS = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js';
 const ADJ_CAT = 'ajuste de cuenta';  // conciliaciones: no son ingreso/gasto operativo
 const PALETTE = ['#ff8a2a','#ffb15c','#3ddc97','#5ab0ff','#c084fc','#ff5d6c','#ffd166','#2dd4bf','#f472b6','#a3e635','#fb923c','#94a3b8'];
-const BRAND = { banesco:'#0a7d3b', bdv:'#c8102e', 'banco de venezuela':'#c8102e', mercantil:'#004b93', 'bbva provincial':'#004481', provincial:'#004481', bancamiga:'#00a651', bnc:'#003366', bfc:'#e30613', bancaribe:'#0072ce', banplus:'#006837', 'banco del tesoro':'#003da5', tesoro:'#003da5', binance:'#d4a106', cash:'#2f9e44', efectivo:'#2f9e44', 'wally tech':'#6d28d9', zinli:'#7c3aed' };
+const BRAND = {
+  banesco:'#0a7d3b', bdv:'#c8102e', 'banco de venezuela':'#c8102e', mercantil:'#004b93',
+  'bbva provincial':'#043263', provincial:'#043263', bancamiga:'#004a87', bnc:'#003366',
+  bfc:'#e30613', bancaribe:'#00a3ad', banplus:'#1e3a5f', 'banco del tesoro':'#003da5', tesoro:'#003da5',
+  'banco digital de los trabajadores':'#12284c', bdt:'#12284c', bicentenario:'#12284c',
+  'banco exterior':'#eb7b06', exterior:'#eb7b06', 'banco plaza':'#15803d', plaza:'#15803d',
+  'banco activo':'#241c78', activo:'#241c78', 'venezolano de crédito':'#0a5256', 'venezolano de credito':'#0a5256', bvc:'#0a5256',
+  binance:'#d4a106', cash:'#2f9e44', efectivo:'#2f9e44', 'wally tech':'#6d28d9', zinli:'#7c3aed',
+  paypal:'#003087', airtm:'#1c6bf2'
+};
 
 /* ================= Estado ================= */
 const S = { data: null, conn: null, view: 'resumen', month: null, movMonth: 'all', movAcct: 'all', movType: '', movQuery: '',
@@ -1850,12 +1918,23 @@ function makeUuid() {
   return 'u-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
 }
 
+function getPersistentAnonId() {
+  let id = '';
+  try { id = localStorage.getItem(LS.anon) || ''; } catch {}
+  if (!id) {
+    id = makeUuid();
+    try { localStorage.setItem(LS.anon, id); } catch {}
+  }
+  return id;
+}
+
 function createEmptyUserDoc(userId, accounts = [], defaultVes = 'Banesco') {
   return {
     userId,
-    anonId: makeUuid(),
+    anonId: getPersistentAnonId(),
     createdAt: new Date().toISOString(),
     onboarded: accounts.length > 0,
+    hasExported: false,
     defaultVes: defaultVes || 'Banesco',
     aiKey: '',
     aiModel: 'gemini-4-hydrogen',
@@ -2052,29 +2131,78 @@ function detectPlatform() {
   if (/Android/i.test(ua)) return 'Android';
   return 'Desktop';
 }
-function sanitizeAccountForStats(name) {
+function isCustomAccountName(name) {
   const lc = String(name || '').trim().toLowerCase();
-  if (!lc) return '';
-  return CATALOG_NAMES_LC.has(lc) ? name.trim() : 'Personalizada';
+  if (!lc) return false;
+  return !CATALOG_NAMES_LC.has(lc);
+}
+function sanitizeAccountForStats(name) {
+  let t = String(name || '').replace(/[\r\n\t]+/g, ' ').trim();
+  if (!t) return '';
+  if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(t)) return 'Cuenta personalizada';
+  t = t.replace(/\d{6,}/g, '').trim();
+  if (!t) return 'Cuenta personalizada';
+  return t.slice(0, 48);
+}
+function computeUserStage() {
+  if (!CURRENT_USER && !CURRENT_DOC) return '1. Solo bienvenida';
+  if (!CURRENT_DOC || !CURRENT_DOC.onboarded) return '1. Solo bienvenida';
+  const totalRegs = (CURRENT_DOC.movimientos?.length || 0) + (CURRENT_DOC.conversiones?.length || 0) + (CURRENT_DOC.cuotas?.length || 0);
+  if (CURRENT_DOC.hasExported) return '6. Exportó o respaldó datos';
+  if (totalRegs >= 3) return '5. Uso recurrente (3+ movs)';
+  if (totalRegs >= 1) return '4. Registró movimientos (1-2)';
+  const customCats = [...(CURRENT_DOC.categorias?.ingreso || []), ...(CURRENT_DOC.categorias?.gasto || [])].some(c => !DEFAULT_CATS_LC.has(String(c).toLowerCase()));
+  const customAccts = (CURRENT_DOC.cuentas || []).some(c => isCustomAccountName(c.cuenta));
+  if (CURRENT_DOC.aiKey || customCats || customAccts) return '3. Personalizó IA / cuentas / categorías';
+  return '2. Solo en onboarding (0 movs)';
+}
+function currentAuthMode() {
+  if (!CURRENT_USER) return 'Sin elegir';
+  return CURRENT_USER.isGoogle ? 'Google' : 'Local';
 }
 function computeCurrentMonthSummary() {
   const mk = todayIso().slice(0, 7);
   const st = S.data ? monthStats(mk) : { ing: 0, gas: 0 };
   return { month: mk, monthlyIncomeUsd: Number((st.ing || 0).toFixed(2)), monthlyExpenseUsd: Number((st.gas || 0).toFixed(2)) };
 }
-function sendTelemetry(evt) {
-  if (!STATS_ENDPOINT || !telemetryEnabled() || !CURRENT_DOC) return;
-  const activeAccts = (CURRENT_DOC.cuentas || []).map(c => sanitizeAccountForStats(c.cuenta)).filter(Boolean);
+function sendTelemetry(evt, { allowPreOnboard = false } = {}) {
+  if (!STATS_ENDPOINT || !telemetryEnabled()) return;
+  if (!CURRENT_DOC && !allowPreOnboard) return;
+  const anonId = CURRENT_DOC?.anonId || getPersistentAnonId();
+  const activeAccts = (CURRENT_DOC?.cuentas || []).map(c => sanitizeAccountForStats(c.cuenta)).filter(Boolean);
   const uniqAccts = [...new Set(activeAccts)].join(', ');
   const mSum = computeCurrentMonthSummary();
   const payload = {
-    anonId: CURRENT_DOC.anonId,
-    hasAiKey: !!CURRENT_DOC.aiKey,
+    anonId,
+    appVersion: APP_VERSION,
+    authMode: currentAuthMode(),
+    userStage: computeUserStage(),
+    sharesData: 'SI',
+    hasAiKey: !!CURRENT_DOC?.aiKey,
     platform: detectPlatform(),
     isStandalone: !!(navigator.standalone || matchMedia('(display-mode: standalone)').matches),
     activeAccounts: uniqAccts,
     ...mSum,
     ...evt,
+  };
+  try {
+    fetch(STATS_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+    }).catch(() => {});
+  } catch {}
+}
+function sendTelemetryConsent(consentBool) {
+  if (!STATS_ENDPOINT) return;
+  const payload = {
+    action: 'telemetry_consent',
+    anonId: CURRENT_DOC?.anonId || getPersistentAnonId(),
+    consent: consentBool ? 'SI' : 'NO',
+    authMode: currentAuthMode(),
+    platform: detectPlatform(),
+    isStandalone: !!(navigator.standalone || matchMedia('(display-mode: standalone)').matches),
   };
   try {
     fetch(STATS_ENDPOINT, {
@@ -2134,6 +2262,7 @@ async function signInWithGoogle() {
     saveSavedUser({ id: userId, name: info.given_name || info.name || 'Usuario', picture: info.picture || '', isGoogle: true });
     CURRENT_DOC = doc || createEmptyUserDoc(userId, [], 'Banesco');
     if (!CURRENT_DOC.onboarded) {
+      sendTelemetry({ event: 'login', detail: 'google' });
       showOnboardStep2();
     } else {
       await saveAndRender({ silent: true });
@@ -2141,6 +2270,7 @@ async function signInWithGoogle() {
       sendTelemetry({ event: 'login', detail: 'google' });
       toast('Sesión iniciada con Google');
       SFX.ok();
+      maybeShowWhatsNew();
     }
   } catch (e) {
     if (msg) { msg.className = 'msg err'; msg.textContent = e.message; }
@@ -2153,11 +2283,13 @@ async function continueAsGuest() {
   saveSavedUser({ id: userId, name: 'Modo local', picture: '', isGoogle: false });
   CURRENT_DOC = (await dbGet(userId)) || createEmptyUserDoc(userId, [], 'Banesco');
   if (!CURRENT_DOC.onboarded) {
+    sendTelemetry({ event: 'login', detail: 'local' });
     showOnboardStep2();
   } else {
     await saveAndRender({ silent: true });
     $('#authOverlay').classList.remove('show');
-    sendTelemetry({ event: 'login', detail: 'guest' });
+    sendTelemetry({ event: 'login', detail: 'local' });
+    maybeShowWhatsNew();
   }
 }
 
@@ -2167,32 +2299,70 @@ function showAuthOverlay(allowClose = false) {
   $('#authClose').hidden = !allowClose;
   $('#authMsg').textContent = '';
   $('#authOverlay').classList.add('show');
+  if (!allowClose && !CURRENT_USER) sendTelemetry({ event: 'auth_open', detail: 'welcome' }, { allowPreOnboard: true });
+}
+
+let ONBOARD_PICKED = null;
+let ONBOARD_FILTER = 'all';
+let ADD_BANK_FILTER = 'all';
+
+function matchesBankFilter(b, flt) {
+  if (!flt || flt === 'all') return true;
+  if (flt === 'Wallet') return b.group === 'Cripto' || b.group === 'Billetera';
+  return b.group === flt;
+}
+
+function renderOnboardBankGrid() {
+  if (!ONBOARD_PICKED) {
+    ONBOARD_PICKED = new Set(BANKS_CATALOG.map((b, i) => b.defaultOn ? i : -1).filter(i => i >= 0));
+  }
+  const grid = $('#onboardBankGrid');
+  if (!grid) return;
+  grid.innerHTML = BANKS_CATALOG.map((b, i) => {
+    if (!matchesBankFilter(b, ONBOARD_FILTER)) return '';
+    return `<button type="button" class="bank-pick ${ONBOARD_PICKED.has(i) ? 'on' : ''}" data-bi="${i}">
+      ${entityMiniLogo(b.name, b.cur)}
+      <div><b>${esc(b.short)}</b><span>${esc(b.cur)} · ${esc(b.group)}</span></div>
+    </button>`;
+  }).join('');
+}
+
+function renderAddBankCatalog(selectedIdx = -1) {
+  const grid = $('#addBankCatalog');
+  if (!grid) return;
+  grid.innerHTML = BANKS_CATALOG.map((b, i) => {
+    if (!matchesBankFilter(b, ADD_BANK_FILTER)) return '';
+    return `<button type="button" class="bank-pick ${selectedIdx === i ? 'on' : ''}" data-cbi="${i}">
+      ${entityMiniLogo(b.name, b.cur)}
+      <div><b>${esc(b.short)}</b><span>${esc(b.cur)} · ${esc(b.group)}</span></div>
+    </button>`;
+  }).join('');
 }
 
 function showOnboardStep2() {
   $('#authStep1').hidden = true;
   $('#authStep2').hidden = false;
   $('#authTitle').textContent = 'Configura tus cuentas';
-  const grid = $('#onboardBankGrid');
-  grid.innerHTML = BANKS_CATALOG.map((b, i) => `
-    <button type="button" class="bank-pick ${b.defaultOn ? 'on' : ''}" data-bi="${i}">
-      ${entityMiniLogo(b.name, b.cur)}
-      <div><b>${esc(b.short)}</b><span>${esc(b.cur)} · ${esc(b.group)}</span></div>
-    </button>
-  `).join('');
+  ONBOARD_PICKED = new Set(BANKS_CATALOG.map((b, i) => b.defaultOn ? i : -1).filter(i => i >= 0));
+  ONBOARD_FILTER = 'all';
+  $$('#onboardBankFilter .chip').forEach(x => x.classList.toggle('active', x.dataset.bf === 'all'));
+  renderOnboardBankGrid();
   syncOnboardDefVes();
 }
 
 function syncOnboardDefVes() {
   const sel = $('#onboardDefVes');
-  const chosen = [...$$('#onboardBankGrid .bank-pick.on')].map(el => BANKS_CATALOG[Number(el.dataset.bi)]).filter(b => b && b.cur === 'VES');
+  const chosen = [...(ONBOARD_PICKED || [])].map(i => BANKS_CATALOG[i]).filter(b => b && b.cur === 'VES');
   const list = chosen.length ? chosen : [BANKS_CATALOG[0]];
+  const prev = sel.value;
   sel.innerHTML = list.map(b => `<option value="${esc(b.name)}">${esc(b.name)}</option>`).join('');
+  if (prev && list.some(b => b.name === prev)) sel.value = prev;
 }
 
 async function finishOnboarding() {
-  const picks = [...$$('#onboardBankGrid .bank-pick.on')].map(el => BANKS_CATALOG[Number(el.dataset.bi)]).filter(Boolean);
-  const chosen = picks.length ? picks : [BANKS_CATALOG[0], BANKS_CATALOG[14]];
+  const picks = [...(ONBOARD_PICKED || [])].map(i => BANKS_CATALOG[i]).filter(Boolean);
+  const cashItem = BANKS_CATALOG.find(b => b.id === 'cash') || BANKS_CATALOG[0];
+  const chosen = picks.length ? picks : [BANKS_CATALOG[0], cashItem];
   CURRENT_DOC.cuentas = chosen.map(b => ({ cuenta: b.name, moneda: b.cur, inicial: 0 }));
   CURRENT_DOC.defaultVes = $('#onboardDefVes').value || 'Banesco';
   CURRENT_DOC.onboarded = true;
@@ -2201,6 +2371,7 @@ async function finishOnboarding() {
   sendTelemetry({ event: 'onboarding', detail: 'cuentas:' + chosen.length });
   SFX.coin();
   toast('¡Listo! Tus cuentas fueron creadas');
+  maybeShowWhatsNew();
 }
 
 /* ================= Gemini AI Directo desde Navegador (BYOK) ================= */
@@ -2359,39 +2530,8 @@ async function buildExportFile(kind) {
     return { blob: new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), filename: `Platica-Finanzas-${stamp}.xlsx`, mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
   }
   if (kind === 'pdf') {
-    await loadScriptOnce(JSPDF_CDN);
-    await loadScriptOnce(AUTOTABLE_CDN);
-    const { jsPDF } = window.jspdf;
-    const pdf = new jsPDF({ unit: 'pt', format: 'a4' });
-    const mk = S.month || todayIso().slice(0, 7);
-    const ms = monthStats(mk);
-    const tot = totals();
-    pdf.setFontSize(18); pdf.setTextColor(238, 68, 0); pdf.text('Platica — Resumen Financiero', 40, 48);
-    pdf.setFontSize(10); pdf.setTextColor(100); pdf.text(`Generado el ${stamp} · Período: ${mk}`, 40, 66);
-    pdf.autoTable({
-      startY: 82,
-      head: [['Indicador', 'Monto (USD BCV)']],
-      body: [
-        ['Patrimonio total', '$' + (tot.total || 0).toFixed(2)],
-        ['Ingresos del mes', '$' + (ms.ing || 0).toFixed(2)],
-        ['Gastos del mes', '$' + (ms.gas || 0).toFixed(2)],
-        ['Balance operativo', '$' + ((ms.ing || 0) - (ms.gas || 0)).toFixed(2)],
-      ],
-      headStyles: { fillColor: [255, 138, 42] }
-    });
-    pdf.autoTable({
-      startY: pdf.lastAutoTable.finalY + 18,
-      head: [['Cuenta', 'Moneda', 'Saldo', 'Equiv. USD']],
-      body: (d.cuentas || []).map(c => [c.cuenta, c.moneda, Number(c.saldo || 0).toFixed(2), '$' + Number(c.saldoUsd || 0).toFixed(2)]),
-      headStyles: { fillColor: [27, 18, 12] }
-    });
-    pdf.autoTable({
-      startY: pdf.lastAutoTable.finalY + 18,
-      head: [['Fecha', 'Tipo', 'Categoría', 'Cuenta', 'Monto', 'USD']],
-      body: (d.movimientos || []).slice(-60).reverse().map(m => [m.fecha, m.tipo, m.categoria, m.cuenta, `${m.monto} ${m.moneda}`, '$' + Number(m.montoUsd || 0).toFixed(2)]),
-      headStyles: { fillColor: [27, 18, 12] }
-    });
-    return { blob: pdf.output('blob'), filename: `Platica-Resumen-${stamp}.pdf`, mime: 'application/pdf' };
+    const blob = await generateBrandExecutivePdfBlob(d);
+    return { blob, filename: `Platica-Resumen-${stamp}.pdf`, mime: 'application/pdf' };
   }
   if (kind === 'json') {
     const clean = { ...CURRENT_DOC, aiKey: '' }; // nunca incluir API key en backups exportables
@@ -2414,6 +2554,10 @@ async function runExport(kind) {
       downloadBlob(blob, filename);
       msg.className = 'msg ok'; msg.textContent = `Descargado: ${filename}`;
       toast('Archivo descargado');
+    }
+    if (CURRENT_DOC && !CURRENT_DOC.hasExported) {
+      CURRENT_DOC.hasExported = true;
+      await dbPut(CURRENT_DOC);
     }
     sendTelemetry({ event: 'export', detail: `${kind}:${EXP_DEST}` });
     SFX.ok();
@@ -2783,34 +2927,63 @@ function avatar(name) {
 
 const ACCT_SUB = {
   banesco: 'Banco Universal · Venezuela',
-  cash: 'Efectivo en Dólares',
-  wally: 'Billetera Digital · Panamá',
-  zinli: 'Billetera Visa Prepagada',
+  bdv: 'Banca Pública · Venezuela',
+  mercantil: 'Banco Universal · Venezuela',
+  provincial: 'BBVA · Banco Universal',
+  bnc: 'Banco Nacional de Crédito',
+  bancamiga: 'Banco Universal · Venezuela',
+  tesoro: 'Banca Pública · Venezuela',
+  bancaribe: 'Banco del Caribe · Venezuela',
+  bfc: 'Banco Fondo Común · Venezuela',
+  banplus: 'Banco Universal · Venezuela',
+  bdt: 'Banco Digital de los Trabajadores',
+  exterior: 'Banco Universal · Venezuela',
+  plaza: 'Banco Universal · Venezuela',
+  activo: 'Banco Universal · Venezuela',
+  bvc: 'Venezolano de Crédito · Banco Universal',
   binance_usdt: 'Exchange Cripto · Tether',
   binance_usdc: 'Exchange Cripto · USD Coin',
+  zinli: 'Billetera Visa Prepagada',
+  wally: 'Billetera Digital · Panamá',
+  paypal: 'Billetera Global · USD',
+  airtm: 'Dólares Digitales · USDC',
+  cash: 'Efectivo en Dólares',
   efectivo: 'Efectivo en Bolívares'
 };
 
-
 const BANKS_CATALOG = [
+  // 15 Bancos principales de Venezuela
   { id: 'banesco', name: 'Banesco', short: 'Banesco', cur: 'VES', group: 'Banco VE', defaultOn: true },
-  { id: 'bdv', name: 'Banco de Venezuela', short: 'BDV', cur: 'VES', group: 'Banco VE', defaultOn: true },
+  { id: 'bdv', name: 'Banco de Venezuela', short: 'Banco de Venezuela', cur: 'VES', group: 'Banco VE', defaultOn: true },
   { id: 'mercantil', name: 'Mercantil', short: 'Mercantil', cur: 'VES', group: 'Banco VE', defaultOn: false },
-  { id: 'provincial', name: 'BBVA Provincial', short: 'BBVA', cur: 'VES', group: 'Banco VE', defaultOn: false },
-  { id: 'bancamiga', name: 'Bancamiga', short: 'Bancamiga', cur: 'VES', group: 'Banco VE', defaultOn: false },
+  { id: 'provincial', name: 'BBVA Provincial', short: 'BBVA Provincial', cur: 'VES', group: 'Banco VE', defaultOn: false },
   { id: 'bnc', name: 'BNC', short: 'BNC', cur: 'VES', group: 'Banco VE', defaultOn: false },
-  { id: 'bfc', name: 'BFC', short: 'BFC', cur: 'VES', group: 'Banco VE', defaultOn: false },
+  { id: 'bancamiga', name: 'Bancamiga', short: 'Bancamiga', cur: 'VES', group: 'Banco VE', defaultOn: false },
+  { id: 'tesoro', name: 'Banco del Tesoro', short: 'Banco del Tesoro', cur: 'VES', group: 'Banco VE', defaultOn: false },
   { id: 'bancaribe', name: 'Bancaribe', short: 'Bancaribe', cur: 'VES', group: 'Banco VE', defaultOn: false },
+  { id: 'bfc', name: 'BFC', short: 'BFC Fondo Común', cur: 'VES', group: 'Banco VE', defaultOn: false },
   { id: 'banplus', name: 'Banplus', short: 'Banplus', cur: 'VES', group: 'Banco VE', defaultOn: false },
-  { id: 'tesoro', name: 'Banco del Tesoro', short: 'Tesoro', cur: 'VES', group: 'Banco VE', defaultOn: false },
+  { id: 'bdt', name: 'Banco Digital de los Trabajadores', short: 'BDT (Trabajadores)', cur: 'VES', group: 'Banco VE', defaultOn: false },
+  { id: 'exterior', name: 'Banco Exterior', short: 'Banco Exterior', cur: 'VES', group: 'Banco VE', defaultOn: false },
+  { id: 'plaza', name: 'Banco Plaza', short: 'Banco Plaza', cur: 'VES', group: 'Banco VE', defaultOn: false },
+  { id: 'activo', name: 'Banco Activo', short: 'Banco Activo', cur: 'VES', group: 'Banco VE', defaultOn: false },
+  { id: 'bvc', name: 'Venezolano de Crédito', short: 'Venezolano de Crédito', cur: 'VES', group: 'Banco VE', defaultOn: false },
+  // 5 Plataformas de Cripto / Wallet más usadas en el país
   { id: 'binance_usdt', name: 'Binance', short: 'Binance USDT', cur: 'USDT', group: 'Cripto', defaultOn: true },
   { id: 'binance_usdc', name: 'Binance', short: 'Binance USDC', cur: 'USDC', group: 'Cripto', defaultOn: false },
-  { id: 'wally', name: 'Wally Tech', short: 'Wally Tech', cur: 'USD', group: 'Billetera', defaultOn: false },
   { id: 'zinli', name: 'ZINLI', short: 'Zinli', cur: 'USD', group: 'Billetera', defaultOn: false },
+  { id: 'wally', name: 'Wally Tech', short: 'Wally Tech', cur: 'USD', group: 'Billetera', defaultOn: false },
+  { id: 'paypal', name: 'PayPal', short: 'PayPal', cur: 'USD', group: 'Billetera', defaultOn: false },
+  { id: 'airtm', name: 'Airtm', short: 'Airtm', cur: 'USDC', group: 'Cripto', defaultOn: false },
+  // Efectivo
   { id: 'cash', name: 'Cash', short: 'Cash USD', cur: 'USD', group: 'Efectivo', defaultOn: true },
   { id: 'efectivo', name: 'Efectivo', short: 'Efectivo Bs', cur: 'VES', group: 'Efectivo', defaultOn: true },
 ];
-const CATALOG_NAMES_LC = new Set(BANKS_CATALOG.map(b => b.name.toLowerCase()));
+const CATALOG_NAMES_LC = new Set([
+  ...BANKS_CATALOG.map(b => b.name.toLowerCase()),
+  ...BANKS_CATALOG.map(b => b.short.toLowerCase()),
+  'bdv', 'bbva', 'tesoro', 'bdt', 'bicentenario', 'banco bicentenario', 'bvc', 'zinli', 'wally'
+]);
 const DEFAULT_CATS = {
   ingreso: ['Sueldo / Nómina','Freelance / Servicios','Ventas / Negocio','Bonos / Comisiones','Inversiones','Reembolsos','Otros ingresos'],
   gasto: ['Alimentación','Vivienda','Servicios','Transporte','Salud','Educación','Ocio','Suscripciones','Ropa y calzado','Comisiones bancarias','Impuestos','Otros','Ajuste de cuenta']
@@ -2821,59 +2994,65 @@ function entityLogoKey(name, currency) {
   const n = String(name || '').trim().toLowerCase();
   const c = String(currency || '').trim().toUpperCase();
   if (n.includes('banesco')) return 'banesco';
+  if (n.includes('venezolano de cr') || n === 'bvc') return 'bvc';
   if (n.includes('venezuela') || n === 'bdv') return 'bdv';
   if (n.includes('mercantil')) return 'mercantil';
   if (n.includes('provincial') || n.includes('bbva')) return 'provincial';
   if (n.includes('bancamiga')) return 'bancamiga';
   if (n === 'bnc' || n.includes('nacional de crédito') || n.includes('nacional de credito')) return 'bnc';
   if (n === 'bfc' || n.includes('fondo común') || n.includes('fondo comun')) return 'bfc';
-  if (n.includes('bancaribe')) return 'bancaribe';
+  if (n.includes('bancaribe') || n.includes('del caribe')) return 'bancaribe';
   if (n.includes('banplus')) return 'banplus';
   if (n.includes('tesoro')) return 'tesoro';
-  if (n.includes('usdc') || (n.includes('binance') && c === 'USDC')) return 'binance_usdc';
-  if (n.includes('usdt') || n.includes('binance') || n.includes('tether')) return 'binance_usdt';
+  if (n === 'bdt' || n.includes('trabajadores') || n.includes('bicentenario')) return 'bdt';
+  if (n.includes('exterior')) return 'exterior';
+  if (n.includes('plaza')) return 'plaza';
+  if (n.includes('activo')) return 'activo';
+  if (n.includes('paypal')) return 'paypal';
+  if (n.includes('airtm')) return 'airtm';
   if (n.includes('wally')) return 'wally';
   if (n.includes('zinli')) return 'zinli';
+  if (n.includes('usdc') || (n.includes('binance') && c === 'USDC')) return 'binance_usdc';
+  if (n.includes('usdt') || n.includes('binance') || n.includes('tether')) return 'binance_usdt';
   if (n.includes('efectivo')) return 'efectivo';
   if (n.includes('cash')) return 'cash';
   return null;
 }
 
+const OFFICIAL_ICON_META = {
+  banesco: ['icons/banks/banesco.png', 'Banesco'],
+  bdv: ['icons/banks/bdv.png', 'Banco de Venezuela (BDV)'],
+  mercantil: ['icons/banks/mercantil.png', 'Mercantil Banco'],
+  provincial: ['icons/banks/provincial.png', 'BBVA Provincial'],
+  bnc: ['icons/banks/bnc.png', 'BNC · Banco Nacional de Crédito'],
+  bancamiga: ['icons/banks/bancamiga.png', 'Bancamiga'],
+  tesoro: ['icons/banks/tesoro.png', 'Banco del Tesoro'],
+  bancaribe: ['icons/banks/bancaribe.png', 'Bancaribe'],
+  bfc: ['icons/banks/bfc.png', 'BFC · Banco Fondo Común'],
+  banplus: ['icons/banks/banplus.png', 'Banplus'],
+  bdt: ['icons/banks/bdt.png', 'Banco Digital de los Trabajadores (BDT)'],
+  exterior: ['icons/banks/exterior.png', 'Banco Exterior'],
+  plaza: ['icons/banks/plaza.png', 'Banco Plaza'],
+  activo: ['icons/banks/activo.png', 'Banco Activo'],
+  bvc: ['icons/banks/bvc.png', 'Venezolano de Crédito'],
+  zinli: ['icons/banks/zinli.png', 'Zinli'],
+  wally: ['icons/banks/wally.png', 'Wally Tech'],
+  paypal: ['icons/banks/paypal.png', 'PayPal'],
+  airtm: ['icons/banks/airtm.png', 'Airtm'],
+};
+
 function entityLogo(name, currency) {
   const key = entityLogoKey(name, currency);
   const binBadge = `<span class="ent-sub-badge" title="Binance" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#logo-binance"/></svg></span>`;
-  
-  const veBadges = {
-    bdv: ['BDV', 'Banco de Venezuela'],
-    mercantil: ['M', 'Mercantil'],
-    provincial: ['BBVA', 'BBVA Provincial'],
-    bancamiga: ['BM', 'Bancamiga'],
-    bnc: ['BNC', 'Banco Nacional de Crédito'],
-    bfc: ['BFC', 'Banco Fondo Común'],
-    bancaribe: ['BC', 'Bancaribe'],
-    banplus: ['B+', 'Banplus'],
-    tesoro: ['BT', 'Banco del Tesoro'],
-  };
-  if (veBadges[key]) {
-    const [abbr, title] = veBadges[key];
-    const fs = abbr.length >= 4 ? 11 : abbr.length === 3 ? 13 : 16;
-    return `<div class="ent-wrap"><div class="ent-logo ${key}" title="${title}" aria-hidden="true"><svg viewBox="0 0 64 64"><text x="32" y="38" text-anchor="middle" fill="#fff" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="${fs * 1.55}">${abbr}</text></svg></div></div>`;
-  }
-
-  if (key === 'banesco') {
-    return `<div class="ent-wrap"><div class="ent-logo banesco" title="Banesco" aria-hidden="true"><img src="icons/banesco-logo.png" alt="" loading="lazy"></div></div>`;
+  if (OFFICIAL_ICON_META[key]) {
+    const [src, title] = OFFICIAL_ICON_META[key];
+    return `<div class="ent-wrap"><div class="ent-logo ${key}" title="${title}" aria-hidden="true"><img src="${src}" alt="" loading="lazy"></div></div>`;
   }
   if (key === 'binance_usdt') {
     return `<div class="ent-wrap">${binBadge}<div class="ent-logo binance_usdt" title="Binance USDT · Tether" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="28" fill="#26A17B"/><path d="M19 18.5 H45 V24.5 H35.5 V29.2 C43.2 29.6, 48.8 31.3, 48.8 33.4 C48.8 35.5, 43.2 37.2, 35.5 37.6 V48.5 H28.5 V37.6 C20.8 37.2, 15.2 35.5, 15.2 33.4 C15.2 31.3, 20.8 29.6, 28.5 29.2 V24.5 H19 V18.5 Z M32 35.3 C39.3 35.3, 45.2 34.1, 45.2 32.8 C45.2 31.6, 39.3 30.5, 32 30.5 C24.7 30.5, 18.8 31.6, 18.8 32.8 C18.8 34.1, 24.7 35.3, 32 35.3 Z" fill="#FFFFFF" fill-rule="evenodd"/></svg></div></div>`;
   }
   if (key === 'binance_usdc') {
     return `<div class="ent-wrap">${binBadge}<div class="ent-logo binance_usdc" title="Binance USDC · USD Coin" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="28" fill="#2775CA"/><path d="M24.2 16.2 C16.4 19.3, 12 25.3, 12 32 C12 38.7, 16.4 44.7, 24.2 47.8" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M39.8 16.2 C47.6 19.3, 52 25.3, 52 32 C52 38.7, 47.6 44.7, 39.8 47.8" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/><path d="M32 17.5 V46.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M38.2 25.2 C38.2 22.4, 35.6 20.8, 32 20.8 C28.2 20.8, 25.6 22.6, 25.6 25.5 C25.6 28.4, 27.8 29.8, 32.2 30.9 C36.6 32, 38.8 33.6, 38.8 36.8 C38.8 39.9, 36.1 42.1, 32 42.1 C28.1 42.1, 25.4 40.3, 25.2 37.2" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/></svg></div></div>`;
-  }
-  if (key === 'wally') {
-    return `<div class="ent-wrap"><div class="ent-logo wally" title="Wally Tech" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect x="13" y="21" width="13.5" height="27" rx="4.5" transform="rotate(-44 19.75 34.5)" fill="url(#wally-g1)"/><rect x="26.5" y="21" width="13.5" height="27" rx="4.5" transform="rotate(-44 33.25 34.5)" fill="url(#wally-g2)"/><rect x="37" y="21" width="13.5" height="27" rx="4.5" transform="rotate(44 43.75 34.5)" fill="url(#wally-g1)" opacity="0.92"/></svg></div></div>`;
-  }
-  if (key === 'zinli') {
-    return `<div class="ent-wrap"><div class="ent-logo zinli" title="Zinli" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M16 17 H48 C49.4 17, 50.1 18.6, 49.2 19.7 L25 47 H15 C13.6 47, 12.9 45.4, 13.8 44.3 L34.2 24.5 H16 V17 Z" fill="#28D487"/><path d="M35.5 39.5 H48 V47 H29.5 L35.5 39.5 Z" fill="#28D487"/></svg></div></div>`;
   }
   if (key === 'cash') {
     return `<div class="ent-wrap"><div class="ent-logo cash" title="Cash USD" aria-hidden="true"><span role="img" aria-label="Dólares en efectivo">💸</span></div></div>`;
@@ -3914,6 +4093,327 @@ function openSettings(focusAi = false) {
 }
 function closeSettings() { $('#settings').classList.remove('show'); }
 
+function normalizePendingCuotas(rawList) {
+  return (rawList || [])
+    .filter(x => x && x.compra)
+    .map(x => {
+      const paid = /pagad/i.test(String(x.estado || '')) || (x.cuotasTotales > 0 && x.cuotasPagadas >= x.cuotasTotales);
+      const fecha = x.fecha || x.fechaInicio || todayIso();
+      const pago = x.pago || (x.cuotasTotales ? `Cuota ${(Number(x.cuotasPagadas) || 0) + 1} de ${x.cuotasTotales}` : 'Compromiso');
+      const usdVal = x.usd != null && !isNaN(x.usd)
+        ? Number(x.usd)
+        : (x.monto != null && !isNaN(x.monto)
+            ? Number(x.monto)
+            : Math.max(0, (Number(x.montoTotal) || 0) - (Number(x.inicial) || 0)));
+      const nota = x.nota || x.notas || '';
+      return { ...x, _paid: paid, fecha, pago, usd: usdVal, nota };
+    })
+    .filter(x => !x._paid)
+    .sort((a, b) => String(a.fecha || '9999-99-99').localeCompare(String(b.fecha || '9999-99-99')));
+}
+
+let BRAND_LOCKUP_CACHE = null;
+async function renderBrandLockupPngDataUrl() {
+  if (BRAND_LOCKUP_CACHE) return BRAND_LOCKUP_CACHE;
+  const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 86" width="700" height="172">
+    <defs>
+      <linearGradient id="pr-ring" x1="35" y1="26" x2="74" y2="65" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFBE30"/><stop offset="55%" stop-color="#F9A418"/><stop offset="100%" stop-color="#EE8808"/>
+      </linearGradient>
+      <linearGradient id="pr-cap" x1="30.4" y1="70.4" x2="41.0" y2="43.8" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#EE4400"/><stop offset="100%" stop-color="#FF8729"/>
+      </linearGradient>
+      <linearGradient id="pr-main" x1="10" y1="14" x2="250" y2="64" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFCA3A"/><stop offset="52%" stop-color="#FF8A2A"/><stop offset="100%" stop-color="#EE4400"/>
+      </linearGradient>
+      <linearGradient id="pr-stem" x1="14" y1="66" x2="14" y2="14" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#EE4400"/><stop offset="100%" stop-color="#FFB15C"/>
+      </linearGradient>
+      <linearGradient id="pr-dot" x1="150" y1="12" x2="162" y2="23" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFCE48"/><stop offset="100%" stop-color="#FF7A18"/>
+      </linearGradient>
+    </defs>
+    <g transform="translate(8, 9) scale(1.10) translate(-18, -20)">
+      <circle cx="54.8" cy="45.4" r="14.1" fill="none" stroke="url(#pr-ring)" stroke-width="10.2"/>
+      <line x1="30.4" y1="70.4" x2="41.0" y2="43.8" stroke="url(#pr-cap)" stroke-width="11" stroke-linecap="round" opacity="0.88"/>
+    </g>
+    <g transform="translate(86, 2)">
+      <path d="M 14 16 L 28.5 16 A 13.5 13.5 0 0 1 28.5 43 L 14 43" fill="none" stroke="url(#pr-main)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="14" y1="64" x2="14" y2="16" stroke="url(#pr-stem)" stroke-width="9" stroke-linecap="round"/>
+      <line x1="57.5" y1="14" x2="57.5" y2="64" stroke="url(#pr-main)" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="88" cy="47.5" r="16.5" fill="none" stroke="url(#pr-main)" stroke-width="9"/>
+      <line x1="104.5" y1="31" x2="104.5" y2="64" stroke="url(#pr-stem)" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 127.5 18.5 L 127.5 55 A 9 9 0 0 0 136.5 64 L 140.5 64" fill="none" stroke="url(#pr-main)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="118" y1="31" x2="140.5" y2="31" stroke="url(#pr-main)" stroke-width="9" stroke-linecap="round"/>
+      <line x1="155.5" y1="31" x2="155.5" y2="64" stroke="url(#pr-main)" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="155.5" cy="17" r="5" fill="url(#pr-dot)"/>
+      <path d="M 200.1 36.9 A 16.5 16.5 0 1 0 200.1 58.1" fill="none" stroke="url(#pr-main)" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="231" cy="47.5" r="16.5" fill="none" stroke="url(#pr-main)" stroke-width="9"/>
+      <line x1="247.5" y1="31" x2="247.5" y2="64" stroke="url(#pr-stem)" stroke-width="9" stroke-linecap="round"/>
+    </g>
+  </svg>`;
+  return new Promise((resolve) => {
+    const img = new Image();
+    const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+    const u = URL.createObjectURL(blob);
+    img.onload = () => {
+      const cv = document.createElement('canvas');
+      cv.width = 700; cv.height = 172;
+      cv.getContext('2d').drawImage(img, 0, 0, 700, 172);
+      URL.revokeObjectURL(u);
+      BRAND_LOCKUP_CACHE = cv.toDataURL('image/png');
+      resolve(BRAND_LOCKUP_CACHE);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); resolve(null); };
+    img.src = u;
+  });
+}
+
+async function generateBrandExecutivePdfBlob(dataObj) {
+  await loadScriptOnce(JSPDF_CDN);
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF({ unit: 'pt', format: 'a4' });
+  const W = 595.28, H = 841.89, M = 32, CW = W - M * 2;
+  const d = dataObj || S.data || computeAppData(CURRENT_DOC);
+  const mk = S.month || months().slice(-1)[0] || todayIso().slice(0, 7);
+  const { cuentas, total } = totals();
+  const r = lastRate();
+  const ms = monthStats(mk);
+  const patUsdt = dispTotal('USDT'), patVes = dispTotal('VES');
+  const brecha = r?.bcv && r?.binance ? r.binance / r.bcv - 1 : null;
+  const cats = Object.entries(ms.cats).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const actCuentas = cuentas.filter(c => Math.abs(c.usd || 0) > 0.005 || Math.abs(c.saldo || 0) > 0.005).sort((a, b) => (b.usd || 0) - (a.usd || 0));
+  const pendCuotas = normalizePendingCuotas(d.cuotas);
+  const userName = CURRENT_USER?.name || 'Usuario';
+  const refName = d.config?.tasaReferencia || 'BCV';
+  const nowStr = new Date().toLocaleString('es-VE', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+  const paintPageBg = () => {
+    pdf.setFillColor(250, 246, 242); // #FAF6F2 Crema Editorial del Manual de Marca
+    pdf.rect(0, 0, W, H, 'F');
+  };
+  const paintFooter = () => {
+    pdf.setDrawColor(229, 217, 206);
+    pdf.setLineWidth(0.8);
+    pdf.line(M, H - 34, W - M, H - 34);
+    pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8.2); pdf.setTextColor(133, 114, 99);
+    pdf.text(`Platica · Resumen ejecutivo breve · ${APP_VERSION}`, M, H - 20);
+    pdf.setFont('helvetica', 'normal');
+    pdf.text(`Tus finanzas al dIA · Tasa de referencia ${refName}`, W - M, H - 20, { align: 'right' });
+  };
+  const clipTxt = (s, maxW) => {
+    let t = String(s || '');
+    if (pdf.getTextWidth(t) <= maxW) return t;
+    while (t.length > 1 && pdf.getTextWidth(t + '…') > maxW) t = t.slice(0, -1);
+    return t + '…';
+  };
+
+  paintPageBg();
+
+  // 1. Cabecera Espresso Profundo (#120C08) con Imagotipo oficial Platica
+  const headY = 28, headH = 78;
+  pdf.setFillColor(18, 12, 8);
+  pdf.setDrawColor(255, 138, 42);
+  pdf.setLineWidth(0.9);
+  pdf.roundedRect(M, headY, CW, headH, 13, 13, 'FD');
+
+  const lockupPng = await renderBrandLockupPngDataUrl();
+  if (lockupPng) {
+    pdf.addImage(lockupPng, 'PNG', M + 16, headY + 13, 112, 27.5);
+  } else {
+    pdf.setFont('helvetica', 'bold'); pdf.setFontSize(19); pdf.setTextColor(255, 138, 42);
+    pdf.text('Platica', M + 16, headY + 32);
+  }
+  // Filete acento de marca (#FFCA3A -> #EE4400)
+  pdf.setFillColor(255, 138, 42);
+  pdf.roundedRect(M + 16, headY + 45, 44, 2.6, 1.3, 1.3, 'F');
+  pdf.setFont('helvetica', 'normal'); pdf.setFontSize(9.5); pdf.setTextColor(184, 165, 149);
+  pdf.text(`${userName} · Mes analizado: ${monthLabel(mk, true)}`, M + 16, headY + 62);
+
+  pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8.2); pdf.setTextColor(255, 177, 92);
+  pdf.text('RESUMEN FINANCIERO EJECUTIVO', W - M - 16, headY + 23, { align: 'right' });
+  pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8.8); pdf.setTextColor(184, 165, 149);
+  pdf.text(`Generado: ${nowStr}`, W - M - 16, headY + 39, { align: 'right' });
+  const rateLine = r ? `BCV ${F2.format(r.bcv)} Bs  ·  P2P ${F2.format(r.binance)} Bs${brecha != null ? ' (' + pct(brecha) + ')' : ''}` : 'Sin tasas registradas';
+  pdf.setFillColor(42, 28, 19);
+  const rw = Math.min(240, pdf.getTextWidth(rateLine) + 18);
+  pdf.roundedRect(W - M - 16 - rw, headY + 47, rw, 18, 9, 9, 'F');
+  pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8.3); pdf.setTextColor(255, 190, 48);
+  pdf.text(rateLine, W - M - 16 - rw / 2, headY + 59, { align: 'center' });
+
+  // 2. Fila de 4 Tarjetas KPI (idénticas a versión personal + paleta Manual de Marca)
+  let curY = headY + headH + 12;
+  const kpiGap = 9, kpiW = (CW - kpiGap * 3) / 4, kpiH = 66;
+  const kpiItems = [
+    {
+      lbl: `PATRIMONIO (${refName})`,
+      val: usd(total),
+      color: [24, 17, 12],
+      sub: `${patUsdt != null ? F2.format(patUsdt) + ' USDT' : ''}${patVes != null ? ' · Bs ' + F0.format(patVes) : ''}`
+    },
+    {
+      lbl: 'INGRESOS MES',
+      val: usd(ms.ing),
+      color: [15, 138, 82],
+      sub: `${ms.n} ${ms.n === 1 ? 'movimiento' : 'movimientos'}`
+    },
+    {
+      lbl: 'GASTOS MES',
+      val: usd(ms.gas),
+      color: [201, 42, 58],
+      sub: cats.length ? `Top: ${cats[0][0]}` : 'Sin gastos'
+    },
+    {
+      lbl: 'RESULTADO NETO',
+      val: usdSigned(ms.net),
+      color: ms.net >= 0 ? [15, 138, 82] : [201, 42, 58],
+      sub: `Ahorro: ${ms.save == null ? '—' : pct(ms.save)}`
+    }
+  ];
+  kpiItems.forEach((k, idx) => {
+    const x = M + idx * (kpiW + kpiGap);
+    pdf.setFillColor(255, 255, 255);
+    pdf.setDrawColor(229, 217, 206);
+    pdf.setLineWidth(0.8);
+    pdf.roundedRect(x, curY, kpiW, kpiH, 10, 10, 'FD');
+    pdf.setFont('helvetica', 'bold'); pdf.setFontSize(7.5); pdf.setTextColor(217, 91, 0);
+    pdf.text(clipTxt(k.lbl, kpiW - 16), x + 9, curY + 16);
+    pdf.setFont('helvetica', 'bold'); pdf.setFontSize(14); pdf.setTextColor(...k.color);
+    pdf.text(clipTxt(k.val, kpiW - 16), x + 9, curY + 37);
+    pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7.8); pdf.setTextColor(110, 92, 79);
+    pdf.text(clipTxt(k.sub, kpiW - 16), x + 9, curY + 53);
+  });
+  curY += kpiH + 10;
+
+  // Nota de ajustes de conciliación excluidos (si existen)
+  if (ms.ingAdj || ms.gasAdj) {
+    const adjParts = [];
+    if (ms.ingAdj) adjParts.push(usdSigned(ms.ingAdj));
+    if (ms.gasAdj) adjParts.push(usdSigned(-ms.gasAdj));
+    pdf.setFillColor(244, 236, 228);
+    pdf.setDrawColor(227, 214, 201);
+    pdf.roundedRect(M, curY, CW, 22, 7, 7, 'FD');
+    pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8.3); pdf.setTextColor(92, 76, 65);
+    pdf.text(`Ajustes de conciliación (${adjParts.join(' / ')}) excluidos del resultado operativo y tasa de ahorro.`, M + 10, curY + 14);
+    curY += 30;
+  }
+
+  // 3. Dos columnas en paralelo: Cuentas activas (izq.) + Gasto por categoría (der.)
+  const colGap = 12, colW = (CW - colGap) / 2;
+  const maxAcctRows = Math.min(actCuentas.length || 1, 11);
+  const maxCatRows = Math.max(cats.length, 1);
+  const rowH = 20;
+  const leftCardH = 44 + maxAcctRows * rowH + 8;
+  const rightCardH = 44 + maxCatRows * (rowH + 5) + 8;
+  const colsH = Math.max(leftCardH, rightCardH);
+
+  // Columna izquierda: Cuentas activas
+  pdf.setFillColor(255, 255, 255); pdf.setDrawColor(229, 217, 206); pdf.setLineWidth(0.8);
+  pdf.roundedRect(M, curY, colW, colsH, 11, 11, 'FD');
+  pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8.5); pdf.setTextColor(217, 91, 0);
+  pdf.text(`CUENTAS ACTIVAS (${actCuentas.length})`, M + 12, curY + 18);
+  pdf.setDrawColor(239, 230, 220); pdf.line(M + 12, curY + 24, M + colW - 12, curY + 24);
+  pdf.setFont('helvetica', 'bold'); pdf.setFontSize(7.4); pdf.setTextColor(133, 114, 99);
+  pdf.text('CUENTA', M + 12, curY + 36);
+  pdf.text('SALDO', M + colW - 96, curY + 36, { align: 'right' });
+  pdf.text('USD', M + colW - 40, curY + 36, { align: 'right' });
+  pdf.text('%', M + colW - 12, curY + 36, { align: 'right' });
+
+  if (!actCuentas.length) {
+    pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8.8); pdf.setTextColor(133, 114, 99);
+    pdf.text('Sin cuentas con saldo activo', M + 12, curY + 56);
+  } else {
+    actCuentas.slice(0, 11).forEach((c, idx) => {
+      const ry = curY + 52 + idx * rowH;
+      if (idx > 0) { pdf.setDrawColor(243, 236, 229); pdf.line(M + 12, ry - 12, M + colW - 12, ry - 12); }
+      const share = total > 0 ? Math.max(0, (c.usd || 0) / total) : 0;
+      pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8.5); pdf.setTextColor(24, 17, 12);
+      pdf.text(clipTxt(`${c.cuenta} (${c.moneda})`, colW - 162), M + 12, ry);
+      pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8.2); pdf.setTextColor(92, 76, 65);
+      pdf.text(clipTxt(money(c.saldo, c.moneda), 66), M + colW - 96, ry, { align: 'right' });
+      pdf.setFont('helvetica', 'bold'); pdf.setTextColor(24, 17, 12);
+      pdf.text(usd(c.usd), M + colW - 40, ry, { align: 'right' });
+      pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7.8); pdf.setTextColor(133, 114, 99);
+      pdf.text(pct(share, 1), M + colW - 12, ry, { align: 'right' });
+    });
+  }
+
+  // Columna derecha: Gasto por categoría con barras cálidas
+  const rx = M + colW + colGap;
+  pdf.setFillColor(255, 255, 255); pdf.setDrawColor(229, 217, 206); pdf.setLineWidth(0.8);
+  pdf.roundedRect(rx, curY, colW, colsH, 11, 11, 'FD');
+  pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8.5); pdf.setTextColor(217, 91, 0);
+  pdf.text(`GASTO POR CATEGORÍA (${monthLabel(mk).toUpperCase()})`, rx + 12, curY + 18);
+  pdf.setDrawColor(239, 230, 220); pdf.line(rx + 12, curY + 24, rx + colW - 12, curY + 24);
+  pdf.setFont('helvetica', 'bold'); pdf.setFontSize(7.4); pdf.setTextColor(133, 114, 99);
+  pdf.text('CATEGORÍA', rx + 12, curY + 36);
+  pdf.text('USD', rx + colW - 44, curY + 36, { align: 'right' });
+  pdf.text('%', rx + colW - 12, curY + 36, { align: 'right' });
+
+  if (!cats.length) {
+    pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8.8); pdf.setTextColor(133, 114, 99);
+    pdf.text('Sin gastos operativos este mes', rx + 12, curY + 56);
+  } else {
+    const maxCat = cats[0][1] || 1;
+    cats.forEach(([catName, val], idx) => {
+      const ry = curY + 51 + idx * (rowH + 5);
+      const share = ms.gas > 0 ? val / ms.gas : 0;
+      pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8.5); pdf.setTextColor(24, 17, 12);
+      pdf.text(clipTxt(catName, colW - 115), rx + 12, ry);
+      pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8.4); pdf.setTextColor(24, 17, 12);
+      pdf.text(usd(val), rx + colW - 44, ry, { align: 'right' });
+      pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7.8); pdf.setTextColor(133, 114, 99);
+      pdf.text(pct(share, 1), rx + colW - 12, ry, { align: 'right' });
+      // Barra proporcional de marca (#FF8A2A)
+      const barW = colW - 24;
+      pdf.setFillColor(242, 233, 224);
+      pdf.roundedRect(rx + 12, ry + 4, barW, 3.6, 1.8, 1.8, 'F');
+      pdf.setFillColor(255, 138, 42);
+      pdf.roundedRect(rx + 12, ry + 4, Math.max(4, barW * (val / maxCat)), 3.6, 1.8, 1.8, 'F');
+    });
+  }
+
+  curY += colsH + 12;
+
+  // 4. Sección condicional: Compromisos por pagar
+  if (pendCuotas.length) {
+    const showCuotas = pendCuotas.slice(0, 8);
+    const secH = 42 + showCuotas.length * 19 + 8;
+    if (curY + secH > H - 46) {
+      paintFooter();
+      pdf.addPage();
+      paintPageBg();
+      curY = 34;
+    }
+    const totPend = pendCuotas.reduce((a, x) => a + (x.usd || 0), 0);
+    pdf.setFillColor(255, 255, 255); pdf.setDrawColor(229, 217, 206); pdf.setLineWidth(0.8);
+    pdf.roundedRect(M, curY, CW, secH, 11, 11, 'FD');
+    pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8.5); pdf.setTextColor(217, 91, 0);
+    pdf.text(`COMPROMISOS POR PAGAR (${pendCuotas.length} · TOTAL ${usd(totPend)})`, M + 12, curY + 18);
+    pdf.setDrawColor(239, 230, 220); pdf.line(M + 12, curY + 24, M + CW - 12, curY + 24);
+    pdf.setFont('helvetica', 'bold'); pdf.setFontSize(7.4); pdf.setTextColor(133, 114, 99);
+    pdf.text('COMPROMISO', M + 12, curY + 35);
+    pdf.text('PLATAFORMA', M + 270, curY + 35);
+    pdf.text('VENCE', M + 390, curY + 35);
+    pdf.text('USD', M + CW - 12, curY + 35, { align: 'right' });
+
+    showCuotas.forEach((c, idx) => {
+      const ry = curY + 50 + idx * 19;
+      if (idx > 0) { pdf.setDrawColor(243, 236, 229); pdf.line(M + 12, ry - 11, M + CW - 12, ry - 11); }
+      pdf.setFont('helvetica', 'bold'); pdf.setFontSize(8.4); pdf.setTextColor(24, 17, 12);
+      pdf.text(clipTxt(`${c.compra} · ${c.pago}`, 248), M + 12, ry);
+      pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8.2); pdf.setTextColor(92, 76, 65);
+      pdf.text(clipTxt(detectCreditPlatform(c) || '—', 110), M + 270, ry);
+      pdf.text(shortDate(c.fecha), M + 390, ry);
+      pdf.setFont('helvetica', 'bold'); pdf.setTextColor(201, 42, 58);
+      pdf.text(usd(c.usd), M + CW - 12, ry, { align: 'right' });
+    });
+  }
+
+  paintFooter();
+  return pdf.output('blob');
+}
+
 function exportPdfSummary() {
   if (!S.data) { toast('Carga tus datos primero'); return; }
   const d = S.data, { cuentas, total } = totals(), r = lastRate();
@@ -3922,38 +4422,50 @@ function exportPdfSummary() {
   const brecha = r?.bcv && r?.binance ? r.binance / r.bcv - 1 : null;
   const cats = Object.entries(ms.cats).sort((a, b) => b[1] - a[1]).slice(0, 6);
   const actCuentas = cuentas.filter(c => Math.abs(c.usd || 0) > 0.005 || Math.abs(c.saldo || 0) > 0.005).sort((a, b) => (b.usd || 0) - (a.usd || 0));
-  const pendCuotas = (d.cuotas || []).filter(x => x.compra && !/pagad/i.test(x.estado)).sort((a, b) => (a.fecha || '').localeCompare(b.fecha || ''));
+  const pendCuotas = normalizePendingCuotas(d.cuotas);
   const userName = CURRENT_USER?.name || 'Usuario';
   const refName = d.config?.tasaReferencia || 'BCV';
   const nowStr = new Date().toLocaleString('es-VE', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const adjParts = [];
+  if (ms.ingAdj) adjParts.push(usdSigned(ms.ingAdj));
+  if (ms.gasAdj) adjParts.push(usdSigned(-ms.gasAdj));
 
   $('#pdfPrintSheet').innerHTML = `
     <div class="pdf-head">
       <div>
-        <div class="pdf-brand"><span>Platica</span> · Resumen financiero</div>
+        <div class="pdf-brand-lockup">
+          <svg class="pdf-brand-iso" viewBox="18 20 62 62"><use href="#platic-mark"/></svg>
+          <svg class="pdf-brand-wm" viewBox="4 6 254 68"><use href="#platic-wordmark"/></svg>
+        </div>
+        <div class="pdf-brand-line"></div>
         <div class="pdf-sub">${esc(userName)} · Mes analizado: <b>${esc(monthLabel(S.month, true))}</b></div>
       </div>
-      <div class="pdf-date">Generado: ${esc(nowStr)}<br>${r ? `BCV ${F2.format(r.bcv)} Bs · P2P ${F2.format(r.binance)} Bs (${pct(brecha)})` : 'Sin tasas'}</div>
+      <div class="pdf-date">
+        <div style="font-size:8.5px;font-weight:800;letter-spacing:.1em;color:#FFB15C">RESUMEN FINANCIERO EJECUTIVO</div>
+        <div>Generado: ${esc(nowStr)}</div>
+        <span class="pdf-rate-pill">${r ? `BCV ${F2.format(r.bcv)} Bs · P2P ${F2.format(r.binance)} Bs${brecha != null ? ' (' + pct(brecha) + ')' : ''}` : 'Sin tasas'}</span>
+      </div>
     </div>
     <div class="pdf-kpis">
       <div class="pdf-kpi"><span>Patrimonio (${esc(refName)})</span><b>${esc(usd(total))}</b><small>${patUsdt != null ? F2.format(patUsdt) + ' USDT' : ''}${patVes != null ? ' · Bs ' + F0.format(patVes) : ''}</small></div>
-      <div class="pdf-kpi"><span>Ingresos mes</span><b style="color:#0f8a52">${esc(usd(ms.ing))}</b><small>${ms.n} movimientos</small></div>
-      <div class="pdf-kpi"><span>Gastos mes</span><b style="color:#c92a3a">${esc(usd(ms.gas))}</b><small>${cats.length ? 'Top: ' + esc(cats[0][0]) : 'Sin gastos'}</small></div>
-      <div class="pdf-kpi"><span>Resultado neto</span><b style="color:${ms.net >= 0 ? '#0f8a52' : '#c92a3a'}">${esc(usdSigned(ms.net))}</b><small>Ahorro: ${ms.save == null ? '—' : pct(ms.save)}</small></div>
+      <div class="pdf-kpi"><span>Ingresos mes</span><b style="color:#0F8A52">${esc(usd(ms.ing))}</b><small>${ms.n} movimientos</small></div>
+      <div class="pdf-kpi"><span>Gastos mes</span><b style="color:#C92A3A">${esc(usd(ms.gas))}</b><small>${cats.length ? 'Top: ' + esc(cats[0][0]) : 'Sin gastos'}</small></div>
+      <div class="pdf-kpi"><span>Resultado neto</span><b style="color:${ms.net >= 0 ? '#0F8A52' : '#C92A3A'}">${esc(usdSigned(ms.net))}</b><small>Ahorro: ${ms.save == null ? '—' : pct(ms.save)}</small></div>
     </div>
+    ${adjParts.length ? `<div class="pdf-adj-note">Ajustes de conciliación (${esc(adjParts.join(' / '))}) excluidos del resultado operativo y tasa de ahorro.</div>` : ''}
     <div class="pdf-cols">
       <div class="pdf-sec">
         <h3>Cuentas activas (${actCuentas.length})</h3>
         <table class="pdf-tbl">
           <thead><tr><th>Cuenta</th><th class="r">Saldo</th><th class="r">USD</th><th class="r">%</th></tr></thead>
-          <tbody>${actCuentas.length ? actCuentas.map(c => `<tr><td>${esc(c.cuenta)} <span style="color:#7a6a5e">(${esc(c.moneda)})</span></td><td class="r">${esc(money(c.saldo, c.moneda))}</td><td class="r"><b>${esc(usd(c.usd))}</b></td><td class="r">${pct(total ? (c.usd || 0) / total : 0, 1)}</td></tr>`).join('') : '<tr><td colspan="4">Sin cuentas con saldo</td></tr>'}</tbody>
+          <tbody>${actCuentas.length ? actCuentas.map(c => `<tr><td><b>${esc(c.cuenta)}</b> <span style="color:#857263">(${esc(c.moneda)})</span></td><td class="r">${esc(money(c.saldo, c.moneda))}</td><td class="r"><b>${esc(usd(c.usd))}</b></td><td class="r">${pct(total ? (c.usd || 0) / total : 0, 1)}</td></tr>`).join('') : '<tr><td colspan="4">Sin cuentas con saldo</td></tr>'}</tbody>
         </table>
       </div>
       <div class="pdf-sec">
         <h3>Gasto por categoría (${esc(monthLabel(S.month))})</h3>
         <table class="pdf-tbl">
           <thead><tr><th>Categoría</th><th class="r">USD</th><th class="r">%</th></tr></thead>
-          <tbody>${cats.length ? cats.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="r"><b>${esc(usd(v))}</b></td><td class="r">${pct(ms.gas ? v / ms.gas : 0, 1)}</td></tr>`).join('') : '<tr><td colspan="3">Sin gastos este mes</td></tr>'}</tbody>
+          <tbody>${cats.length ? cats.map(([c, v]) => `<tr><td><b>${esc(c)}</b></td><td class="r"><b>${esc(usd(v))}</b></td><td class="r">${pct(ms.gas ? v / ms.gas : 0, 1)}</td></tr>`).join('') : '<tr><td colspan="3">Sin gastos este mes</td></tr>'}</tbody>
         </table>
       </div>
     </div>
@@ -3961,17 +4473,49 @@ function exportPdfSummary() {
       <h3>Compromisos por pagar (${pendCuotas.length} · Total ${esc(usd(pendCuotas.reduce((a, x) => a + (x.usd || 0), 0)))})</h3>
       <table class="pdf-tbl">
         <thead><tr><th>Compromiso</th><th>Plataforma</th><th>Vence</th><th class="r">USD</th></tr></thead>
-        <tbody>${pendCuotas.slice(0, 8).map(c => `<tr><td>${esc(c.compra)} · ${esc(c.pago)}</td><td>${esc(detectCreditPlatform(c) || '—')}</td><td>${esc(shortDate(c.fecha))}</td><td class="r"><b>${esc(usd(c.usd))}</b></td></tr>`).join('')}</tbody>
+        <tbody>${pendCuotas.slice(0, 8).map(c => `<tr><td><b>${esc(c.compra)}</b> · ${esc(c.pago)}</td><td>${esc(detectCreditPlatform(c) || '—')}</td><td>${esc(shortDate(c.fecha))}</td><td class="r"><b style="color:#C92A3A">${esc(usd(c.usd))}</b></td></tr>`).join('')}</tbody>
       </table>
     </div>` : ''}
-    <div class="pdf-foot"><span>Platica · Resumen ejecutivo breve</span><span>Hoja: ${esc(d.spreadsheet?.name || 'Finanzas')} · Tasa ${esc(refName)}</span></div>`;
+    <div class="pdf-foot"><span>Platica · Resumen ejecutivo breve · ${APP_VERSION}</span><span>Tus finanzas al dIA · Tasa de referencia ${esc(refName)}</span></div>`;
 
   SFX.tap();
   setTimeout(() => window.print(), 60);
 }
 
+/* ================= Pop-up de Novedades de la versión (What's New) ================= */
+function openWhatsNew() {
+  const listEl = $('#whatsNewList');
+  if (listEl) {
+    listEl.innerHTML = WHATS_NEW.map(it => `
+      <div class="wn-item">
+        <div class="wn-ico" aria-hidden="true">${it.ico}</div>
+        <div><b>${esc(it.title)}</b><p>${esc(it.desc)}</p></div>
+      </div>
+    `).join('');
+  }
+  $$('.js-app-ver').forEach(el => el.textContent = APP_VERSION);
+  $('#whatsNewOverlay')?.classList.add('show');
+}
+function closeWhatsNew() {
+  try { localStorage.setItem(LS.whatsNew, APP_VERSION); } catch {}
+  $('#whatsNewOverlay')?.classList.remove('show');
+}
+function maybeShowWhatsNew() {
+  if (!CURRENT_DOC || !CURRENT_DOC.onboarded) return;
+  if ($('#authOverlay')?.classList.contains('show')) return;
+  let seen = '';
+  try { seen = localStorage.getItem(LS.whatsNew) || ''; } catch {}
+  if (seen === APP_VERSION) return;
+  const splash = $('#appSplash');
+  if (splash && !splash.classList.contains('hide')) {
+    setTimeout(maybeShowWhatsNew, 380);
+    return;
+  }
+  openWhatsNew();
+}
+
 /* ================= Registrar movimiento minimalista (4 modos + Voz + Progreso + Bubble) ================= */
-const R = { images: [], audio: null, drafts: [], missingRateDate: null, mode: null, rec: null, mediaRec: null, mediaStream: null, progTimer: null, progVal: 0 };
+const R = { images: [], audio: null, drafts: [], missingRateDate: null, mode: null, rec: null, mediaRec: null, mediaStream: null, voiceTimer: null, voiceSec: 0, stopPromise: null, progTimer: null, progVal: 0 };
 
 function catList(tipo) {
   return tipo === 'Ingreso' ? (S.data?.categorias?.ingreso || DEFAULT_CATS.ingreso) : (S.data?.categorias?.gasto || DEFAULT_CATS.gasto);
@@ -4032,21 +4576,105 @@ function removeRegImage(idx) {
   renderRegPreviews();
   SFX.tap();
 }
-function stopVoiceCapture() {
-  if (R.rec) { try { R.rec.onend = null; R.rec.stop(); } catch {} R.rec = null; }
-  if (R.mediaRec && R.mediaRec.state !== 'inactive') { try { R.mediaRec.stop(); } catch {} }
+function normalizeGeminiAudioMime(rawMime) {
+  const base = String(rawMime || '').split(';')[0].trim().toLowerCase();
+  if (base === 'audio/mp4' || base === 'audio/x-m4a' || base === 'video/mp4') return 'audio/m4a';
+  if (base === 'audio/mpeg' || base === 'audio/mp3') return 'audio/mp3';
+  if (['audio/webm','audio/ogg','audio/wav','audio/aac','audio/flac','audio/opus','audio/m4a','audio/aiff'].includes(base)) return base;
+  return 'audio/webm';
+}
+
+function fmtVoiceSec(s) {
+  const n = Math.max(0, Math.floor(s || 0));
+  return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+}
+
+async function stopVoiceCapture() {
+  clearInterval(R.voiceTimer);
+  R.voiceTimer = null;
+  if (R.rec) {
+    try { R.rec.onend = null; R.rec.onerror = null; R.rec.stop(); } catch {}
+    R.rec = null;
+  }
+  const waitStop = R.stopPromise;
+  if (R.mediaRec && R.mediaRec.state !== 'inactive') {
+    try { R.mediaRec.stop(); } catch {}
+  }
   R.mediaRec = null;
-  if (R.mediaStream) { try { R.mediaStream.getTracks().forEach(t => t.stop()); } catch {} R.mediaStream = null; }
+  if (waitStop) {
+    try { await waitStop; } catch {}
+    R.stopPromise = null;
+  }
+  if (R.mediaStream) {
+    try { R.mediaStream.getTracks().forEach(t => t.stop()); } catch {}
+    R.mediaStream = null;
+  }
   $('#btnMicToggle')?.classList.remove('rec');
 }
 
 async function startVoiceCapture() {
-  stopVoiceCapture();
+  await stopVoiceCapture();
   R.audio = null;
-  const lbl = $('#voiceStateLbl'), btn = $('#btnMicToggle'), box = $('#regVoiceText');
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let srActive = false;
+  R.voiceSec = 0;
+  const lbl = $('#voiceStateLbl'), btn = $('#btnMicToggle'), box = $('#regVoiceText'), msg = $('#regMsg1');
+  if (msg) { msg.textContent = ''; msg.className = 'msg'; }
 
+  let mediaRecording = false;
+  // 1. Grabación real de audio vía MediaRecorder (compatible con Opera Mac, Safari/PWA iPhone, Chrome y Android)
+  if (navigator.mediaDevices?.getUserMedia && window.MediaRecorder) {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      R.mediaStream = stream;
+      const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus', ''];
+      let chosenMime = '';
+      for (const m of candidates) {
+        if (!m || (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m))) { chosenMime = m; break; }
+      }
+      const mr = chosenMime ? new MediaRecorder(stream, { mimeType: chosenMime }) : new MediaRecorder(stream);
+      const chunks = [];
+      mr.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+      R.stopPromise = new Promise((resolve) => {
+        mr.onstop = () => {
+          if (R.mediaStream) { try { R.mediaStream.getTracks().forEach(t => t.stop()); } catch {} R.mediaStream = null; }
+          if (!chunks.length) { resolve(null); return; }
+          const rawMime = mr.mimeType || chosenMime || 'audio/webm';
+          const blob = new Blob(chunks, { type: rawMime });
+          if (blob.size < 200) { resolve(null); return; }
+          const fr = new FileReader();
+          fr.onload = () => {
+            const b64 = String(fr.result || '').split(',')[1] || '';
+            if (b64) {
+              R.audio = { b64, mime: normalizeGeminiAudioMime(rawMime), sec: R.voiceSec };
+              if (lbl) lbl.textContent = `✓ Nota de voz lista (${fmtVoiceSec(R.voiceSec || 1)}) · pulsa Analizar voz`;
+            }
+            resolve(R.audio);
+          };
+          fr.onerror = () => resolve(null);
+          fr.readAsDataURL(blob);
+        };
+      });
+      R.mediaRec = mr;
+      mr.start(250);
+      mediaRecording = true;
+      btn?.classList.add('rec');
+      if (lbl) lbl.textContent = 'Grabando voz (0:00)… toca para detener';
+      R.voiceTimer = setInterval(() => {
+        R.voiceSec++;
+        if (lbl && R.mediaRec && R.mediaRec.state === 'recording') {
+          lbl.textContent = `Grabando voz (${fmtVoiceSec(R.voiceSec)})… toca para detener`;
+        }
+      }, 1000);
+    } catch (err) {
+      if (msg && /notallowed|permission|denied/i.test(String(err?.name || err?.message || ''))) {
+        msg.className = 'msg err';
+        msg.textContent = 'Permiso de micrófono denegado. Habilítalo en tu navegador o usa el dictado del teclado.';
+      }
+    }
+  }
+
+  // 2. Transcripción opcional en vivo (desactivada en Opera donde Google WebSpeech carece de cuota y falla con network error)
+  const isOpera = /OPR\/|Opera/i.test(navigator.userAgent || '');
+  const SR = !isOpera && (window.SpeechRecognition || window.webkitSpeechRecognition);
   if (SR) {
     try {
       const rec = new SR();
@@ -4057,7 +4685,7 @@ async function startVoiceCapture() {
       let finalTxt = '';
       rec.onstart = () => {
         btn?.classList.add('rec');
-        if (lbl) lbl.textContent = 'Escuchando… toca para pausar';
+        if (lbl && !mediaRecording) lbl.textContent = 'Escuchando… toca para pausar';
       };
       rec.onresult = (ev) => {
         let interim = '';
@@ -4069,64 +4697,38 @@ async function startVoiceCapture() {
         box.value = (baseTxt + finalTxt + interim).trim();
       };
       rec.onerror = () => {
-        btn?.classList.remove('rec');
-        if (lbl && !R.mediaRec) lbl.textContent = 'Dicta con el micrófono del teclado o escribe aquí';
+        if (!mediaRecording) {
+          btn?.classList.remove('rec');
+          if (lbl) lbl.textContent = 'Dicta con el micrófono del teclado o escribe aquí';
+        }
       };
       rec.onend = () => {
-        btn?.classList.remove('rec');
-        if (lbl && R.rec === rec) lbl.textContent = box.value.trim() ? 'Listo para analizar' : 'Toca el micrófono para dictar';
+        if (!mediaRecording) {
+          btn?.classList.remove('rec');
+          if (lbl && R.rec === rec) lbl.textContent = box.value.trim() ? 'Listo para analizar' : 'Toca el micrófono para grabar';
+        }
         if (R.rec === rec) R.rec = null;
       };
       R.rec = rec;
       rec.start();
-      srActive = true;
-    } catch {}
-  }
-
-  // Respaldo de grabación de audio directa (para Gemini Audio en Apps Script v5 o navegadores sin WebSpeech)
-  if (!srActive && navigator.mediaDevices?.getUserMedia && window.MediaRecorder) {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      R.mediaStream = stream;
-      const mime = MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '');
-      const mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
-      const chunks = [];
-      mr.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
-      mr.onstop = () => {
-        if (!chunks.length) return;
-        const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' });
-        const fr = new FileReader();
-        fr.onload = () => {
-          const b64 = String(fr.result || '').split(',')[1] || '';
-          if (b64) {
-            R.audio = { b64, mime: (mr.mimeType || 'audio/webm').split(';')[0] };
-            if (lbl && !box.value.trim()) lbl.textContent = 'Nota de voz grabada · lista para analizar';
-          }
-        };
-        fr.readAsDataURL(blob);
-      };
-      R.mediaRec = mr;
-      mr.start();
-      btn?.classList.add('rec');
-      if (lbl) lbl.textContent = 'Grabando voz… toca para detener';
       return;
     } catch {}
   }
 
-  if (!srActive) {
-    if (lbl) lbl.textContent = 'Usa el dictado por voz de tu dispositivo o escribe aquí';
+  if (!mediaRecording) {
+    if (lbl) lbl.textContent = 'Usa el micrófono del teclado o escribe tu movimiento abajo';
     box?.focus();
   }
 }
 
-function toggleVoiceMic() {
+async function toggleVoiceMic() {
   SFX.tap();
   if (R.rec || (R.mediaRec && R.mediaRec.state === 'recording')) {
-    stopVoiceCapture();
+    await stopVoiceCapture();
     const lbl = $('#voiceStateLbl');
-    if (lbl) lbl.textContent = ($('#regVoiceText')?.value.trim() || R.audio) ? 'Listo para analizar' : 'Toca el micrófono para dictar';
+    if (lbl) lbl.textContent = (R.audio || $('#regVoiceText')?.value.trim()) ? `✓ Voz lista · pulsa Analizar voz` : 'Toca el micrófono para grabar';
   } else {
-    startVoiceCapture();
+    await startVoiceCapture();
   }
 }
 
@@ -4379,7 +4981,7 @@ function updateMissingRateBox() {
 }
 
 async function analyzeCapture() {
-  stopVoiceCapture();
+  await stopVoiceCapture();
   const mode = R.mode || (R.images.length ? 'captura' : 'texto');
   const text = (mode === 'voz' ? $('#regVoiceText')?.value : $('#regText')?.value || '').trim();
   const msg = $('#regMsg1');
@@ -4391,7 +4993,7 @@ async function analyzeCapture() {
   }
   if (mode === 'captura' && !R.images.length) { msg.className = 'msg err'; msg.textContent = 'Elige o pega al menos una captura.'; SFX.err(); return; }
   if (mode === 'texto' && !text) { msg.className = 'msg err'; msg.textContent = 'Escribe el movimiento para analizarlo.'; SFX.err(); return; }
-  if (mode === 'voz' && !text && !R.audio) { msg.className = 'msg err'; msg.textContent = 'Dicta o escribe tu movimiento primero.'; SFX.err(); return; }
+  if (mode === 'voz' && !text && !R.audio) { msg.className = 'msg err'; msg.textContent = 'Graba tu nota de voz con el micrófono o escríbela en el cuadro antes de analizar.'; SFX.err(); return; }
 
   const btns = [$('#regAnalyze'), $('#regAnalyzeCap'), $('#regAnalyzeVoice')].filter(Boolean);
   btns.forEach(b => b.disabled = true);
@@ -4405,9 +5007,11 @@ async function analyzeCapture() {
     const res = await callGeminiDirect({
       apiKey: CURRENT_DOC.aiKey,
       model: CURRENT_DOC.aiModel,
-      text,
+      text: mode === 'voz' && R.audio
+        ? (text ? `Analiza el audio adjunto (transcripción preliminar de apoyo: "${text}")` : 'Escucha esta nota de voz y extrae los movimientos financieros indicados.')
+        : text,
       images: R.images.map(im => ({ base64: im.b64, mimeType: im.mime })),
-      audio: (mode === 'voz' && !text && R.audio) ? { base64: R.audio.b64, mimeType: R.audio.mime } : null,
+      audio: (mode === 'voz' && R.audio) ? { base64: R.audio.b64, mimeType: R.audio.mime } : null,
     });
     const enriched = ensurePagoMovilCommissions(res.items || [], text);
     R.drafts = enriched.length ? enriched : [blankDraft('movimiento')];
@@ -4450,13 +5054,15 @@ async function submitRegister() {
     for (const it of R.drafts) {
       const dest = it.destino || 'movimiento';
       if (dest === 'conversion') {
+        const origAcc = it.cuentaOrigen || it.origen || CURRENT_DOC.defaultVes || 'Banesco';
+        const destAcc = it.cuentaDestino || it.destino || CURRENT_DOC.defaultVes || 'Banesco';
         const cv = {
           id: makeUuid(),
           fecha: it.fecha || todayIso(),
-          origen: it.origen || CURRENT_DOC.defaultVes || 'Banesco',
+          origen: origAcc,
           monedaOrigen: it.monedaOrigen || 'USDT',
           montoOrigen: Number(it.montoOrigen) || 0,
-          destino: it.destinoCuenta || it.destino || CURRENT_DOC.defaultVes || 'Banesco',
+          destino: destAcc,
           monedaDestino: it.monedaDestino || 'VES',
           montoDestino: Number(it.montoDestino) || 0,
           comision: Number(it.comision) || 0,
@@ -4465,23 +5071,33 @@ async function submitRegister() {
         CURRENT_DOC.conversiones.push(cv);
         confirmations.push(`Cambio: ${cv.montoOrigen} ${cv.monedaOrigen} → ${cv.montoDestino} ${cv.monedaDestino}`);
         const t = findRateFor(tasas, cv.fecha);
-        sendTelemetry({ event: 'conversion', tipo: 'Cambio', regType: regMode, account: sanitizeAccountForStats(cv.origen), currency: cv.monedaOrigen, amountUsd: toUsdEq(cv.montoOrigen, cv.monedaOrigen, t) });
+        sendTelemetry({ event: 'conversion', tipo: 'Cambio', regType: regMode, account: sanitizeAccountForStats(cv.origen), isCustomAccount: isCustomAccountName(cv.origen), currency: cv.monedaOrigen, amountUsd: toUsdEq(cv.montoOrigen, cv.monedaOrigen, t) });
       } else if (dest === 'cuota') {
+        const mTot = Number(it.montoTotal ?? it.monto) || 0;
+        const ini = Number(it.inicial) || 0;
+        const cTot = Number(it.cuotasTotales) || 3;
+        const usdPend = it.monto != null && it.monto !== '' ? Number(it.monto) : Math.max(0, mTot - ini);
+        const fIni = it.fecha || it.fechaInicio || todayIso();
         const cu = {
           id: makeUuid(),
           compra: it.compra || it.descripcion || 'Compra en cuotas',
           categoria: it.categoria || 'Otros',
           descripcion: it.descripcion || '',
-          montoTotal: Number(it.montoTotal) || 0,
-          inicial: Number(it.inicial) || 0,
-          cuotasTotales: Number(it.cuotasTotales) || 3,
-          cuotasPagadas: 0,
-          fechaInicio: it.fechaInicio || todayIso(),
-          notas: it.notas || 'Cashea'
+          pago: it.pago || `Cuota 1 de ${cTot}`,
+          fecha: fIni,
+          usd: Number(usdPend.toFixed(2)),
+          estado: it.estado || 'Pendiente',
+          nota: it.nota || it.notas || 'Cashea',
+          montoTotal: mTot || usdPend,
+          inicial: ini,
+          cuotasTotales: cTot,
+          cuotasPagadas: /pagad/i.test(String(it.estado || '')) ? cTot : 0,
+          fechaInicio: fIni,
+          notas: it.nota || it.notas || 'Cashea'
         };
         CURRENT_DOC.cuotas.push(cu);
-        confirmations.push(`Compromiso: ${cu.compra} ($${cu.montoTotal})`);
-        sendTelemetry({ event: 'compromiso', tipo: 'Cuota', regType: regMode, currency: 'USD', amountUsd: cu.montoTotal, category: cu.categoria, isCustomCategory: !DEFAULT_CATS_LC.has(cu.categoria.toLowerCase()) });
+        confirmations.push(`Compromiso: ${cu.compra} ($${cu.usd})`);
+        sendTelemetry({ event: 'compromiso', tipo: 'Cuota', regType: regMode, currency: 'USD', amountUsd: cu.usd, category: cu.categoria, isCustomCategory: !DEFAULT_CATS_LC.has(cu.categoria.toLowerCase()) });
       } else {
         const mv = {
           id: makeUuid(),
@@ -4501,6 +5117,7 @@ async function submitRegister() {
           tipo: mv.tipo,
           regType: regMode,
           account: sanitizeAccountForStats(mv.cuenta),
+          isCustomAccount: isCustomAccountName(mv.cuenta),
           currency: mv.moneda,
           amountUsd: toUsdEq(mv.monto, mv.moneda, t),
           category: mv.categoria, // incluye nombre exacto de categorías personalizadas
@@ -4697,9 +5314,15 @@ function bind() {
   });
   $('#btnGoogleSwitch')?.addEventListener('click', () => { closeSettings(); showAuthOverlay(true); });
   $('#chkTelemetry')?.addEventListener('change', (e) => {
-    localStorage.setItem(LS.telemetry, e.target.checked ? '1' : '0');
-    toast(e.target.checked ? 'Estadísticas anónimas activadas' : 'Estadísticas anónimas desactivadas');
+    const on = !!e.target.checked;
+    localStorage.setItem(LS.telemetry, on ? '1' : '0');
+    sendTelemetryConsent(on);
+    toast(on ? 'Estadísticas anónimas activadas' : 'Estadísticas anónimas desactivadas');
   });
+  $('#btnShowWhatsNew')?.addEventListener('click', () => { closeSettings(); openWhatsNew(); SFX.tap(); });
+  $('#whatsNewClose')?.addEventListener('click', () => { closeWhatsNew(); SFX.tap(); });
+  $('#whatsNewOk')?.addEventListener('click', () => { closeWhatsNew(); SFX.tap(); });
+  $('#whatsNewOverlay')?.addEventListener('click', (e) => { if (e.target.id === 'whatsNewOverlay') closeWhatsNew(); });
   $('#btnSetOpenExport')?.addEventListener('click', () => { closeSettings(); $('#expMsg').textContent = ''; $('#exportOverlay').classList.add('show'); });
   $('#btnBackupJson')?.addEventListener('click', () => { EXP_DEST = 'device'; runExport('json'); });
   $('#inpRestoreJson')?.addEventListener('change', async (e) => {
@@ -4755,27 +5378,43 @@ function bind() {
   $('#btnGoogleLogin')?.addEventListener('click', signInWithGoogle);
   $('#btnGuestLogin')?.addEventListener('click', continueAsGuest);
   $('#authClose')?.addEventListener('click', () => $('#authOverlay').classList.remove('show'));
+  $('#onboardBankFilter')?.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-bf]'); if (!b) return;
+    ONBOARD_FILTER = b.dataset.bf;
+    $$('#onboardBankFilter .chip').forEach(x => x.classList.toggle('active', x === b));
+    renderOnboardBankGrid(); SFX.tap();
+  });
   $('#onboardBankGrid')?.addEventListener('click', (e) => {
     const b = e.target.closest('.bank-pick'); if (!b) return;
-    b.classList.toggle('on'); syncOnboardDefVes(); SFX.tap();
+    const idx = Number(b.dataset.bi);
+    if (!ONBOARD_PICKED) ONBOARD_PICKED = new Set();
+    if (ONBOARD_PICKED.has(idx)) ONBOARD_PICKED.delete(idx); else ONBOARD_PICKED.add(idx);
+    b.classList.toggle('on', ONBOARD_PICKED.has(idx));
+    syncOnboardDefVes(); SFX.tap();
   });
   $('#btnFinishOnboard')?.addEventListener('click', finishOnboarding);
 
-  // Agregar cuenta (+ 10 bancos VE)
+  // Agregar cuenta (15 bancos VE + 5 Cripto/Wallet + personalizadas)
+  let selectedAddCatIdx = -1;
   $('#btnAddAccount')?.addEventListener('click', () => {
-    $('#addBankCatalog').innerHTML = BANKS_CATALOG.map((b, i) => `
-      <button type="button" class="bank-pick" data-cbi="${i}">
-        ${entityMiniLogo(b.name, b.cur)}
-        <div><b>${esc(b.short)}</b><span>${esc(b.cur)}</span></div>
-      </button>
-    `).join('');
+    ADD_BANK_FILTER = 'all';
+    selectedAddCatIdx = -1;
+    $$('#addBankFilter .chip').forEach(x => x.classList.toggle('active', x.dataset.abf === 'all'));
+    renderAddBankCatalog(-1);
     $('#newAcctName').value = ''; $('#newAcctCur').value = 'VES'; $('#newAcctInit').value = '0'; $('#acctModalMsg').textContent = '';
     $('#acctModal').classList.add('show'); SFX.tap();
   });
+  $('#addBankFilter')?.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-abf]'); if (!b) return;
+    ADD_BANK_FILTER = b.dataset.abf;
+    $$('#addBankFilter .chip').forEach(x => x.classList.toggle('active', x === b));
+    renderAddBankCatalog(selectedAddCatIdx); SFX.tap();
+  });
   $('#addBankCatalog')?.addEventListener('click', (e) => {
     const b = e.target.closest('[data-cbi]'); if (!b) return;
-    const item = BANKS_CATALOG[Number(b.dataset.cbi)];
-    $('#addBankCatalog .bank-pick').forEach(x => x.classList.toggle('on', x === b));
+    selectedAddCatIdx = Number(b.dataset.cbi);
+    const item = BANKS_CATALOG[selectedAddCatIdx];
+    $$('#addBankCatalog .bank-pick').forEach(x => x.classList.toggle('on', x === b));
     $('#newAcctName').value = item.name; $('#newAcctCur').value = item.cur; SFX.tap();
   });
   $('#btnSaveAccount')?.addEventListener('click', async () => {
@@ -4788,7 +5427,7 @@ function bind() {
     CURRENT_DOC.cuentas.push({ cuenta: name, moneda: cur, inicial: init });
     await saveAndRender({ silent: true });
     $('#acctModal').classList.remove('show');
-    sendTelemetry({ event: 'account_add', account: sanitizeAccountForStats(name), currency: cur });
+    sendTelemetry({ event: 'account_add', account: sanitizeAccountForStats(name), isCustomAccount: isCustomAccountName(name), currency: cur });
     SFX.ok(); toast(`Cuenta ${name} (${cur}) agregada`);
   });
   $('#btnCancelAccount')?.addEventListener('click', () => $('#acctModal').classList.remove('show'));
@@ -4813,8 +5452,9 @@ function bind() {
     const entry = S.movLookup?.[ACTIVE_DETAIL_REF];
     if (!entry || !CURRENT_DOC) return;
     if (!confirm('¿Eliminar este registro de tu base de datos local?')) return;
-    if (entry.kind === 'mov') CURRENT_DOC.movimientos = CURRENT_DOC.movimientos.filter(m => (m.id || '') !== (entry.item.id || '') && m !== entry.item);
-    else if (entry.kind === 'conv') CURRENT_DOC.conversiones = CURRENT_DOC.conversiones.filter(c => (c.id || '') !== (entry.item.id || '') && c !== entry.item);
+    const target = entry.m || entry.cv || entry.item;
+    if (entry.kind === 'mov' && target) CURRENT_DOC.movimientos = CURRENT_DOC.movimientos.filter(m => (m.id || '') !== (target.id || '') && m !== target);
+    else if (entry.kind === 'conv' && target) CURRENT_DOC.conversiones = CURRENT_DOC.conversiones.filter(c => (c.id || '') !== (target.id || '') && c !== target);
     closeMovDetail();
     await saveAndRender({ silent: true });
     SFX.tap(); toast('Registro eliminado');
@@ -4923,7 +5563,15 @@ function bind() {
   $('#regConfirm').addEventListener('click', submitRegister);
   $('#regAnother').addEventListener('click', () => openReg());
 
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMovDetail(); closeSettings(); closeReg(); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeWhatsNew(); closeMovDetail(); closeSettings(); closeReg(); } });
+
+  // Bloquear copiado manual (permitir únicamente los botones configurados con navigator.clipboard.writeText)
+  document.addEventListener('copy', (e) => { e.preventDefault(); toast('Usa los botones de copiar de la app'); });
+  document.addEventListener('cut', (e) => { e.preventDefault(); });
+  document.addEventListener('selectstart', (e) => {
+    const t = e.target && e.target.nodeType === 1 ? e.target : e.target?.parentElement;
+    if (!t || !t.closest('input, textarea, [contenteditable="true"]')) e.preventDefault();
+  });
 
   // Siempre actualizado: al volver a la app, al recuperar conexión y periódicamente
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh({ silent: true }); });
@@ -4999,6 +5647,7 @@ async function init() {
   $('#chartData').value = S.chartData; $$('#chartTypes .chip').forEach(x => x.classList.toggle('active', x.dataset.type === S.chartType));
   setSfxBtn(); syncEyeBtns(); initAccordions(); bind();
 
+  $$('.js-app-ver').forEach(el => el.textContent = APP_VERSION);
   const splash = $('#appSplash');
   if (splash) {
     const subEl = $('#splashSubText'), caret = $('#splashCaret');
@@ -5011,7 +5660,7 @@ async function init() {
     };
     const timers = [];
     let closed = false;
-    const hideSplash = () => { if (closed) return; closed = true; timers.forEach(clearTimeout); splash.classList.add('hide'); };
+    const hideSplash = () => { if (closed) return; closed = true; timers.forEach(clearTimeout); splash.classList.add('hide'); maybeShowWhatsNew(); };
     splash.addEventListener('click', hideSplash);
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) {
       renderSlogan(slogan.length); timers.push(setTimeout(hideSplash, 450));
@@ -5043,6 +5692,7 @@ async function init() {
       scheduleAuto();
       loadSharedCaptures();
       sendTelemetry({ event: 'session', detail: 'open' });
+      maybeShowWhatsNew();
     } else {
       go('resumen', { sound: false });
       showAuthOverlay(false);

@@ -1,0 +1,24 @@
+# Platica (Versión Pública) — Aprendizajes y Registro de Modificaciones
+
+> Archivo vivo (sin claves secretas ni datos privados). Se consulta antes de modificar y se actualiza tras cada cambio verificado.
+
+## Lecciones técnicas clave
+
+1. **Modo Voz en Opera (Mac) e iOS PWA (`v1beta/interactions`):**
+   - Opera en macOS expone `window.webkitSpeechRecognition`, pero dispara `onerror` (`network`) asíncronamente al carecer de cuota privada de Chrome Speech API. Grabar siempre audio real con `MediaRecorder` en primer plano evita quedarse sin respaldo cuando falla `SpeechRecognition`.
+   - `stopVoiceCapture()` debe ser `async` y esperar (`await`) `MediaRecorder.onstop` + `FileReader.onload` antes de validar `R.audio` al pulsar «Analizar voz».
+   - El enum `AudioContentMimeType` de Gemini Interactions API (`/v1beta/interactions`) acepta `audio/m4a`, `audio/aac`, `audio/webm`, `audio/ogg`, `audio/wav` y `audio/mp3`, pero **no** `audio/mp4` (que devuelve `MediaRecorder` en Safari/iOS). Normalizar siempre `audio/mp4` → `audio/m4a`.
+2. **Bloqueo de copiado manual sin romper formularios:**
+   - Aplicar `user-select: none` globalmente excepto en `input, textarea, [contenteditable="true"]`, e interceptar `copy`/`cut` en `document` (`e.preventDefault()`). `navigator.clipboard.writeText()` en los botones dedicados (p. ej. `#calcOutBtn`) no dispara el evento `copy` del DOM y sigue funcionando normalmente.
+3. **Migración segura en `Platica_Stats` (`stats-script/Code.gs`):**
+   - Usar `ensureHeaders_()` para anexar nuevas columnas al final de la fila 1 de `Eventos` y `Usuarios` sin alterar las columnas históricas `1..16` / `1..13`.
+
+## Registro de versiones (`v1.x.x`)
+
+- **2026-12-07 (`v1.1.0`):**
+  - Actualizados logos oficiales (`icons/banks/*.png`, cacheados en `sw.js` `platica-pub-v1.1.0`) y ampliado el catálogo a **15 bancos de Venezuela** (incorporando `Banco Digital de los Trabajadores - BDT`, `Banco Exterior`, `Banco Plaza`, `Banco Activo` y `Venezolano de Crédito`, con soporte de alias `Bicentenario` → `BDT`) y **5 plataformas Cripto/Wallet** (`Binance USDT/USDC`, `Zinli`, `Wally Tech`, `PayPal` y `Airtm`), con chips de filtro rápido en Onboarding y `+ Cuenta`.
+  - Reparado el modo **Voz** en `+ Registrar` (`MediaRecorder` primario + `await stopVoiceCapture()` + normalización MIME `audio/m4a` / `audio/webm`).
+  - Bloqueada la selección y copia manual de textos en la interfaz, dejando habilitada únicamente la copia por botones configurados.
+  - Rediseñado el **Reporte Ejecutivo en PDF** (`generateBrandExecutivePdfBlob` para descarga y Google Drive + `#pdfPrintSheet` para impresión) replicando la estructura ejecutiva de la versión personal y la estética del Manual de Marca `v1.1` (`#FAF6F2`, cabecera `#120C08` con imagotipo vectorial custom `Platica`, 4 KPIs, 2 columnas de cuentas/categorías con barras proporcionales y compromisos).
+  - Añadido pop-up automático de **Novedades `v1.1.0`** (`#whatsNewOverlay`) al ingresar, con botón `×` para cerrar y persistencia por versión (`pp.whatsnew.v1`).
+  - Ampliada la telemetría anónima y el panel privado `stats-dashboard.local.html` + `stats-script/Code.gs` para recibir nombres limpios de **cuentas personalizadas**, mostrar el embudo **Hasta dónde llegan los usuarios** en `Funciones / Export`, contabilizar usuarios **Google vs Local** y registrar cuántos usuarios **negaron compartir sus datos anónimos** (`telemetry_consent`).

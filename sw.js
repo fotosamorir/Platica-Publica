@@ -1,6 +1,6 @@
 /* Service worker de Platica Publica:
    Carcasa offline + tasas.json siempre network-first. Nunca cachea APIs de Google ni Gemini. */
-const VERSION = 'platica-pub-v3';
+const VERSION = 'platica-pub-v1.1.0';
 const SHELL = [
   './',
   './index.html',
@@ -11,7 +11,26 @@ const SHELL = [
   './icons/apple-touch-icon.png',
   './icons/bolivar-coin.png',
   './icons/banesco-logo.png',
-  './icons/bcv-logo.png'
+  './icons/bcv-logo.png',
+  './icons/banks/banesco.png',
+  './icons/banks/bdv.png',
+  './icons/banks/mercantil.png',
+  './icons/banks/provincial.png',
+  './icons/banks/bnc.png',
+  './icons/banks/bancamiga.png',
+  './icons/banks/tesoro.png',
+  './icons/banks/bancaribe.png',
+  './icons/banks/bfc.png',
+  './icons/banks/banplus.png',
+  './icons/banks/bdt.png',
+  './icons/banks/exterior.png',
+  './icons/banks/plaza.png',
+  './icons/banks/activo.png',
+  './icons/banks/bvc.png',
+  './icons/banks/zinli.png',
+  './icons/banks/wally.png',
+  './icons/banks/paypal.png',
+  './icons/banks/airtm.png'
 ];
 const CDN = 'https://cdn.jsdelivr.net/';
 

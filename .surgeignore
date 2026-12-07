@@ -4,6 +4,8 @@
 .surgeignore
 .DS_Store
 README.md
+AGENTS.md
+LEARNINGS.md
 scripts
 stats-script
 guia

@@ -1,7 +1,7 @@
 {
   "name": "Platica · Finanzas Personales",
   "short_name": "Platica",
-  "description": "App PWA de finanzas personales 100% privada en tu dispositivo, con tasas BCV/Binance, 10 bancos de Venezuela y exportación a Excel, CSV, PDF y Google Drive.",
+  "description": "App PWA de finanzas personales 100% privada en tu dispositivo, con tasas BCV/Binance, 15 bancos de Venezuela, 5 billeteras cripto/digitales y exportación a Excel, CSV, PDF y Google Drive.",
   "lang": "es",
   "display": "standalone",
   "orientation": "any",
