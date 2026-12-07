@@ -12,6 +12,9 @@
    - Aplicar `user-select: none` globalmente excepto en `input, textarea, [contenteditable="true"]`, e interceptar `copy`/`cut` en `document` (`e.preventDefault()`). `navigator.clipboard.writeText()` en los botones dedicados (p. ej. `#calcOutBtn`) no dispara el evento `copy` del DOM y sigue funcionando normalmente.
 3. **Migración segura en `Platica_Stats` (`stats-script/Code.gs`):**
    - Usar `ensureHeaders_()` para anexar nuevas columnas al final de la fila 1 de `Eventos` y `Usuarios` sin alterar las columnas históricas `1..16` / `1..13`.
+4. **Panel privado `Platica Stats` como PWA en iPhone (`stats-web/` + `#c=`):**
+   - Mantener cero claves y cero URLs en `stats-web/index.html` (publicado en `platica-stats-carlos.surge.sh`), omitir `"start_url"` en `stats-web/manifest.webmanifest` y escuchar también `hashchange` para que Safari conserve el hash `#c=` al usar *Añadir a pantalla de inicio* (dado que iOS aísla `localStorage` entre Safari y la PWA instalada).
+   - El enlace privado `#c=` vive únicamente en local dentro de `SECRETS.local.md` (excluido por `.gitignore` y `.surgeignore`).
 
 ## Registro de versiones (`v1.x.x`)
 

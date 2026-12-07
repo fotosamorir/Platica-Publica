@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#120c08">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Platica Stats">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>Platica Stats — Panel Privado (v1.1.0)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#120c08; --card:#1b130d; --card2:#241911; --line:rgba(255,220,190,.1); --line2:rgba(255,157,59,.28);
+    --text:#f7efe8; --muted:#b59f8e; --dim:#7f6a5a;
+    --accent:#ff8a2a; --accent2:#ffca3a; --green:#3ddc97; --red:#ff5d6c; --blue:#5ab0ff; --purple:#c084fc;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+    touch-action:pan-x pan-y;overscroll-behavior-y:none;
+  }
+  input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;
+    background:radial-gradient(circle at 85% 0%,rgba(255,138,42,.12),transparent 42%), var(--bg);
+    color:var(--text); min-height:100vh;
+    padding:calc(16px + env(safe-area-inset-top, 0px)) 16px calc(38px + env(safe-area-inset-bottom, 0px));
+  }
+  .wrap{max-width:1280px;margin:0 auto}
+  header{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+    padding:15px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line);margin-bottom:14px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .logo{
+    width:40px;height:40px;border-radius:12px;background:#261a12;border:1px solid var(--line2);
+    display:grid;place-items:center;flex-shrink:0;
+  }
+  .brand h1{margin:0;font-size:19px;letter-spacing:-.02em;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .brand h1 span{color:var(--accent)}
+  .brand p{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:1.35}
+  .controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .btn, select, input{
+    height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--text);
+    padding:0 12px;font-size:13px;font-weight:600;outline:0;
+  }
+  select{padding-right:26px}
+  .btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s,border-color .15s;white-space:nowrap}
+  .btn:hover{border-color:var(--accent)}
+  .btn:active{transform:scale(.97)}
+  .btn.pri{background:linear-gradient(135deg,#ff9d3b,#ee4400);border:0;color:#120c08;font-weight:800}
+  .btn.icon-only{width:38px;padding:0;font-size:15px}
+  .pill-live{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:700;background:rgba(61,220,151,.12);color:var(--green);border:1px solid rgba(61,220,151,.3);white-space:nowrap}
+  .pill-live.demo{background:rgba(255,202,58,.12);color:var(--accent2);border-color:rgba(255,202,58,.3)}
+  .pill-live.lock{background:rgba(255,93,108,.12);color:var(--red);border-color:rgba(255,93,108,.3)}
+  .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+
+  .conn-bar{
+    display:flex;flex-direction:column;gap:10px;padding:15px 16px;border-radius:18px;
+    background:rgba(255,138,42,.08);border:1px solid var(--line2);margin-bottom:16px;font-size:12.5px;
+  }
+  .conn-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+  .conn-row input{flex:1 1 220px;min-width:0;font-size:16px} /* 16px evita auto-zoom en iOS */
+  .conn-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .ios-tip{
+    padding:10px 12px;border-radius:12px;background:rgba(255,202,58,.08);border:1px solid rgba(255,202,58,.24);
+    color:var(--muted);font-size:12px;line-height:1.45;
+  }
+  .ios-tip b{color:var(--accent2)}
+
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:12px;margin-bottom:16px}
+  .kpi{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 17px;
+    display:flex;flex-direction:column;gap:4px;min-width:0;
+  }
+  .kpi .lbl{font-size:11.5px;color:var(--muted);font-weight:600}
+  .kpi .val{font-size:24px;font-weight:850;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kpi .sub{font-size:11px;color:var(--dim);line-height:1.3}
+  .kpi.accent .val{color:var(--accent2)}
+  .kpi.green .val{color:var(--green)}
+  .kpi.red .val{color:var(--red)}
+  .kpi.blue .val{color:var(--blue)}
+  .kpi.purple .val{color:var(--purple)}
+
+  .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+  .grid > *{min-width:0}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;
+    display:flex;flex-direction:column;min-width:0;
+  }
+  .c-12{grid-column:span 12}
+  .c-8{grid-column:span 8}
+  .c-6{grid-column:span 6}
+  .c-4{grid-column:span 4}
+  @media (max-width:960px){.c-8,.c-6,.c-4{grid-column:span 12}}
+
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .card-head h2{margin:0;font-size:15px;font-weight:750;line-height:1.25}
+  .card-head span{font-size:11.5px;color:var(--muted)}
+  .chart-box{position:relative;height:260px;width:100%}
+  .chart-box.tall{height:295px}
+
+  .chips{display:flex;gap:6px;flex-wrap:wrap;max-width:100%}
+  .chip{
+    padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;
+    background:var(--card2);border:1px solid var(--line);color:var(--muted);
+  }
+  .chip.active{background:var(--accent);color:#120c08;border-color:var(--accent)}
+
+  .sub-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .sub-pill{padding:4px 9px;border-radius:8px;background:var(--card2);border:1px solid var(--line);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .sub-pill b{color:var(--text)}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{color:var(--muted);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.03em}
+  tr:last-child td{border-bottom:0}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700}
+  .tag.custom{background:rgba(192,132,252,.16);color:var(--purple);border:1px solid rgba(192,132,252,.35)}
+  .tag.std{background:rgba(255,255,255,.06);color:var(--muted)}
+  .tbl-wrap{overflow-x:auto;max-height:330px;-webkit-overflow-scrolling:touch}
+  .empty{padding:32px 12px;text-align:center;color:var(--muted);font-size:13px}
+  .toast{
+    position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);
+    background:#261a12;color:var(--text);border:1px solid var(--line2);padding:9px 16px;border-radius:999px;
+    font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;
+    box-shadow:0 10px 28px rgba(0,0,0,.45);white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  [hidden]{display:none!important}
+
+  @media (max-width:600px){
+    body{padding:calc(10px + env(safe-area-inset-top, 0px)) 12px calc(28px + env(safe-area-inset-bottom, 0px))}
+    header{padding:13px 14px;border-radius:18px;gap:10px}
+    .brand p{display:none}
+    .controls{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+    .controls .pill-live{grid-column:1 / 2;justify-self:start;align-self:center}
+    .controls .hdr-btns{grid-column:2 / 3;justify-self:end;display:flex;gap:6px}
+    .controls select{width:100%;min-width:0;padding:0 22px 0 10px;font-size:12px;height:36px}
+    .controls .btn{height:36px;font-size:12px;padding:0 11px}
+    .controls .btn.icon-only{width:36px;padding:0}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:13px}
+    .kpi{padding:12px 13px;border-radius:16px}
+    .kpi .val{font-size:19.5px}
+    .kpi .sub{font-size:10.5px}
+    .card{padding:14px;border-radius:18px}
+    .chart-box{height:235px}
+    .chart-box.tall{height:275px}
+    #catSearch{width:100%!important;font-size:16px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+          <circle cx="15.5" cy="12.8" r="5.6" fill="none" stroke="#ff9d3b" stroke-width="3.2"/>
+          <path d="M10.3 11.6 L7.5 22.5" stroke="#ffca3a" stroke-width="3.2" stroke-linecap="round"/>
+          <rect x="16.5" y="20.5" width="2.6" height="4.5" rx="1" fill="#ffca3a"/>
+          <rect x="20.3" y="18" width="2.6" height="7" rx="1" fill="#ff8a2a"/>
+          <rect x="24.1" y="14.8" width="2.6" height="10.2" rx="1" fill="#3ddc97"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Platica <span>Stats</span> <small style="font-size:11.5px;color:var(--muted);font-weight:600">v1.1.0</small></h1>
+        <p>Panel privado de estadísticas anónimas · Cuentas custom, embudo de uso, Google vs Local y privacidad</p>
+      </div>
+    </div>
+    <div class="controls">
+      <span class="pill-live lock" id="modeBadge"><span class="dot"></span>Bloqueado</span>
+      <div class="hdr-btns" style="display:flex;gap:7px">
+        <button class="btn pri" id="btnLive" type="button" title="Actualizar datos en vivo">Actualizar</button>
+        <button class="btn icon-only" id="btnToggleConn" type="button" title="Ajustes de conexión y enlace iPhone" aria-label="Conexión">🔑</button>
+      </div>
+      <select id="fltRange" aria-label="Rango de tiempo">
+        <option value="all">Todo el histórico</option>
+        <option value="30">Últimos 30 días</option>
+        <option value="7">Últimos 7 días</option>
+        <option value="month">Mes actual</option>
+      </select>
+      <select id="fltPlat" aria-label="Plataforma">
+        <option value="all">Todas las plataformas</option>
+        <option value="iOS">iOS</option>
+        <option value="Android">Android</option>
+        <option value="Desktop">Desktop</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="conn-bar" id="connBox">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+      <span><b>🔒 Conexión privada a Platica_Stats</b></span>
+      <span id="connStatus" style="color:var(--muted)">Abre tu enlace privado <code>#c=</code> o ingresa tus credenciales.</span>
+    </div>
+    <div class="conn-row">
+      <input id="inpUrl" type="url" value="" placeholder="URL /exec de Platica_Stats" autocomplete="off">
+      <input id="inpKey" type="password" value="" placeholder="ADMIN_KEY privada" autocomplete="off">
+    </div>
+    <div class="conn-actions">
+      <button class="btn pri" id="btnConnect" type="button">Conectar en vivo</button>
+      <button class="btn" id="btnCopyIphone" type="button">📱 Copiar enlace iPhone</button>
+      <button class="btn" id="btnDemo" type="button">Vista Demo</button>
+      <button class="btn" id="btnClearConn" type="button" style="color:var(--muted)">Desconectar</button>
+    </div>
+    <div class="ios-tip" id="iosInstallTip" hidden>
+      <b>📲 Instalar como App en tu iPhone:</b> toca el botón <b>Compartir</b> de Safari (abajo) → <b>Añadir a pantalla de inicio</b>. Tu conexión privada quedará guardada dentro del icono.
+    </div>
+  </div>
+
+  <div id="dashBody" hidden>
+    <section class="kpis" id="kpiRow"></section>
+
+    <section class="grid">
+      <div class="card c-8">
+        <div class="card-head">
+          <h2>Distribución de ingresos y egresos por tramos (USD)</h2>
+          <span id="tramoSummary">Promedio y mediana mensual por usuario</span>
+        </div>
+        <div class="chart-box"><canvas id="chTramos"></canvas></div>
+      </div>
+
+      <div class="card c-4">
+        <div class="card-head">
+          <h2>Tipo de registro más usado</h2>
+          <span>Captura · Voz · Texto · Manual</span>
+        </div>
+        <div class="chart-box"><canvas id="chRegType"></canvas></div>
+      </div>
+
+      <div class="card c-6">
+        <div class="card-head">
+          <h2>Top cuentas y bancos (incluye personalizadas)</h2>
+          <div class="chips" id="acctFilterSeg">
+            <button type="button" class="chip active" data-af="all">Todas</button>
+            <button type="button" class="chip" data-af="custom">Personalizadas ★</button>
+            <button type="button" class="chip" data-af="std">Catálogo</button>
+          </div>
+        </div>
+        <div class="chart-box tall"><canvas id="chAccounts"></canvas></div>
+      </div>
+
+      <div class="card c-6">
+        <div class="card-head">
+          <h2 id="mixTitle">Hasta dónde llegan los usuarios en la app</h2>
+          <div class="chips" id="subChartSeg">
+            <button type="button" class="chip active" data-sc="features">Funciones / Export</button>
+            <button type="button" class="chip" data-sc="auth">Google vs Local</button>
+            <button type="button" class="chip" data-sc="currency">Monedas</button>
+            <button type="button" class="chip" data-sc="platform">Plataformas</button>
+          </div>
+        </div>
+        <div class="chart-box tall"><canvas id="chMix"></canvas></div>
+        <div class="sub-pills" id="mixExtra" hidden></div>
+      </div>
+
+      <div class="card c-6">
+        <div class="card-head">
+          <h2>Top categorías (incluye personalizadas)</h2>
+          <div class="chips" id="catFilterSeg">
+            <button type="button" class="chip active" data-cf="all">Todas</button>
+            <button type="button" class="chip" data-cf="custom">Personalizadas ★</button>
+            <button type="button" class="chip" data-cf="std">Catálogo</button>
+          </div>
+        </div>
+        <div class="chart-box tall"><canvas id="chCats"></canvas></div>
+      </div>
+
+      <div class="card c-6">
+        <div class="card-head">
+          <h2>Actividad diaria (eventos y usuarios activos)</h2>
+          <span>Evolución en el tiempo</span>
+        </div>
+        <div class="chart-box tall"><canvas id="chTimeline"></canvas></div>
+      </div>
+
+      <div class="card c-12">
+        <div class="card-head">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <h2 id="customTblTitle">Detalle de cuentas y categorías</h2>
+            <div class="chips" id="tblTabSeg">
+              <button type="button" class="chip active" data-tt="accounts">Cuentas</button>
+              <button type="button" class="chip" data-tt="cats">Categorías</button>
+            </div>
+          </div>
+          <input id="catSearch" type="search" placeholder="Buscar cuenta o categoría…" style="height:34px;width:240px">
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead id="customTblHead"></thead>
+            <tbody id="catTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const LS_URL = 'pp.stats.url';
+const LS_KEY = 'pp.stats.key';
+const PALETTE = ['#ff8a2a','#ffca3a','#3ddc97','#5ab0ff','#c084fc','#ff5d6c','#2dd4bf','#f472b6','#a3e635','#fb923c','#94a3b8'];
+const BUCKETS = ['<$100','+$100','+$300','+$500','+$1000','+$2000'];
+
+const CATALOG_ACCTS_LC = new Set([
+  'banesco','banco de venezuela','bdv','mercantil','bbva provincial','provincial','bbva',
+  'bnc','bancamiga','banco del tesoro','tesoro','bancaribe','bfc','bfc fondo común','banplus',
+  'banco digital de los trabajadores','bdt','bdt (trabajadores)','bicentenario','banco bicentenario',
+  'banco exterior','banco plaza','banco activo','venezolano de crédito','venezolano de credito','bvc',
+  'binance','binance usdt','binance usdc','zinli','wally tech','wally','paypal','airtm',
+  'cash','cash usd','efectivo','efectivo bs'
+]);
+
+const JOURNEY_STAGES = [
+  '1. Solo bienvenida (sin onboarding)',
+  '2. Solo en onboarding (0 movs)',
+  '3. Configuró IA / cuentas / categ.',
+  '4. Registró movimientos (1–2)',
+  '5. Uso recurrente (3+ movs)',
+  '6. Exportó o respaldó datos'
+];
+
+const JOURNEY_SHORT = [
+  '1. Solo bienvenida',
+  '2. Solo onboarding',
+  '3. Configuró IA/ctas',
+  '4. Registró (1–2)',
+  '5. Recurrente (3+)',
+  '6. Exportó datos'
+];
+
+const STATE = {
+  mode: 'locked',
+  raw: { eventos: [], usuarios: [] },
+  range: 'all',
+  platform: 'all',
+  acctFilter: 'all',
+  subChart: 'features',
+  catFilter: 'all',
+  tblTab: 'accounts',
+  catQuery: '',
+  charts: {},
+  fetching: false
+};
+
+let toastTimer = null;
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+}
+
+// Bloquear copiado manual (solo botones configurados) y zoom táctil iOS
+document.addEventListener('copy', (e) => { e.preventDefault(); });
+document.addEventListener('cut', (e) => {
+  const t = e.target;
+  if (!(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA'))) e.preventDefault();
+});
+const blockZoom = (e) => e.preventDefault();
+document.addEventListener('gesturestart', blockZoom, { passive: false });
+document.addEventListener('gesturechange', blockZoom, { passive: false });
+document.addEventListener('gestureend', blockZoom, { passive: false });
+document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+
+const isStandalone = () => Boolean(navigator.standalone || matchMedia('(display-mode: standalone)').matches);
+const isIosSafari = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) && !isStandalone();
+
+/** Lee #c=<base64url({"u":url,"k":key})> sin enviar nunca el hash al servidor */
+function readHashConn() {
+  const m = location.hash.match(/[#&]c=([A-Za-z0-9_\-]+)/);
+  if (!m) return null;
+  try {
+    const pad = m[1].replace(/-/g, '+').replace(/_/g, '/');
+    const json = decodeURIComponent(escape(atob(pad + '==='.slice((pad.length + 3) % 4))));
+    const o = JSON.parse(json);
+    if (o && /^https:\/\/script\.google(usercontent)?\.com\//.test(o.u) && o.k) {
+      return { url: o.u.trim(), key: String(o.k).trim() };
+    }
+  } catch {}
+  return null;
+}
+
+function buildPrivateLink(url, key) {
+  const payload = JSON.stringify({ u: url.trim(), k: key.trim() });
+  const b64 = btoa(unescape(encodeURIComponent(payload))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const base = location.origin && location.origin !== 'null' && !location.protocol.startsWith('file')
+    ? `${location.origin}${location.pathname}`
+    : 'https://platica-stats-carlos.surge.sh/';
+  return `${base}#c=${b64}`;
+}
+
+function bucketOf(v) {
+  const n = Number(v) || 0;
+  if (n >= 2000) return '+$2000';
+  if (n >= 1000) return '+$1000';
+  if (n >= 500) return '+$500';
+  if (n >= 300) return '+$300';
+  if (n >= 100) return '+$100';
+  return '<$100';
+}
+
+function isCustomAcct(name, explicitFlag) {
+  if (String(explicitFlag || '').toUpperCase() === 'SI') return true;
+  if (String(explicitFlag || '').toUpperCase() === 'NO') return false;
+  const lc = String(name || '').trim().toLowerCase();
+  if (!lc) return false;
+  return !CATALOG_ACCTS_LC.has(lc);
+}
+
+function inferUserAuth(u, userEvents) {
+  const m = String(u.modo_acceso || '').trim().toLowerCase();
+  if (m === 'google') return 'Google';
+  if (m === 'local' || m === 'guest') return 'Local';
+  for (const e of userEvents) {
+    const em = String(e.modo_acceso || '').trim().toLowerCase();
+    if (em === 'google') return 'Google';
+    if (em === 'local' || em === 'guest') return 'Local';
+    if (String(e.evento) === 'login') {
+      if (String(e.detalle).toLowerCase().includes('google')) return 'Google';
+      if (/guest|local/i.test(String(e.detalle))) return 'Local';
+    }
+    if (String(e.evento) === 'export' && String(e.detalle).includes(':drive')) return 'Google';
+  }
+  if (String(u.cuentas_activas || '').trim() || (Number(u.eventos_totales) || 0) > 0) return 'Local';
+  return 'Sin elegir';
+}
+
+function inferUserStage(u, userEvents) {
+  const hasExp = userEvents.some(e => e.evento === 'export') || /export/i.test(String(u.etapa_max || ''));
+  if (hasExp) return JOURNEY_STAGES[5];
+  const regCount = userEvents.filter(e => ['registro', 'conversion', 'compromiso'].includes(String(e.evento))).length;
+  if (regCount >= 3 || /recurrente|3\+/i.test(String(u.etapa_max || ''))) return JOURNEY_STAGES[4];
+  if (regCount >= 1 || /registr/i.test(String(u.etapa_max || '')) || (Number(u.ingresos_mes_usd) || 0) > 0 || (Number(u.egresos_mes_usd) || 0) > 0) return JOURNEY_STAGES[3];
+  const customized = u.usa_ia === 'SI' || userEvents.some(e => ['ai_config', 'account_add', 'category_add'].includes(String(e.evento))) || /personaliz/i.test(String(u.etapa_max || ''));
+  if (customized) return JOURNEY_STAGES[2];
+  const onboarded = Boolean(String(u.cuentas_activas || '').trim()) || userEvents.some(e => e.evento === 'onboarding') || /onboarding/i.test(String(u.etapa_max || ''));
+  if (onboarded) return JOURNEY_STAGES[1];
+  return JOURNEY_STAGES[0];
+}
+
+function makeDemoData() {
+  const bancos = [
+    ['Banesco','VES','NO'], ['Banco de Venezuela','VES','NO'], ['Binance','USDT','NO'],
+    ['Mercantil','VES','NO'], ['PayPal','USD','NO'], ['Airtm','USDC','NO'],
+    ['BDT (Trabajadores)','VES','NO'], ['Wally Tech','USD','NO'], ['ZINLI','USD','NO'],
+    ['Banesco Panamá','USD','SI'], ['Facebank','USD','SI'], ['Bank of America','USD','SI'], ['Caja Chica','USD','SI']
+  ];
+  const modos = ['captura','captura','captura','manual','manual','voz','voz','texto'];
+  const plats = ['iOS','iOS','Android','Android','Desktop'];
+  const cats = [
+    ['Alimentación','Gasto','NO'],['Servicios','Gasto','NO'],['Transporte','Gasto','NO'],
+    ['Comisiones bancarias','Gasto','NO'],['Café','Gasto','SI'],['Gym','Gasto','SI'],
+    ['Mascotas','Gasto','SI'],['Delivery','Gasto','SI'],['Sueldo / Nómina','Ingreso','NO'],
+    ['Freelance / Servicios','Ingreso','NO'],['Ventas / Negocio','Ingreso','NO'],['Propinas','Ingreso','SI']
+  ];
+  const usuarios = [], eventos = [];
+  const today = new Date();
+  const iso = (daysAgo) => new Date(today.getTime() - daysAgo * 86400000).toISOString().slice(0, 10);
+
+  for (let u = 1; u <= 72; u++) {
+    const firstAgo = (u * 3) % 27;
+    const lastAgo = u % (firstAgo + 1 || 1);
+    const plat = plats[u % plats.length];
+    const isOptOut = u % 12 === 0;
+    const modoAcceso = u % 10 === 0 ? '' : (u % 5 < 3 ? 'Google' : 'Local');
+
+    if (isOptOut) {
+      usuarios.push({
+        anon_id: 'demo-u-' + u, primera_vez: iso(firstAgo), ultima_actividad: iso(lastAgo),
+        eventos_totales: 0, cuentas_activas: '', usa_ia: 'NO', plataforma: plat, pwa_instalada: u % 3 === 0 ? 'SI' : 'NO',
+        mes_resumen: iso(0).slice(0, 7), ingresos_mes_usd: 0, tramo_ingresos: '<$100', egresos_mes_usd: 0, tramo_egresos: '<$100',
+        modo_acceso: modoAcceso || 'Local', etapa_max: '1. Solo bienvenida', comparte_datos: 'NO'
+      });
+      continue;
+    }
+
+    let stageCode = '5. Uso recurrente (3+ movs)';
+    let nMovs = 4;
+    if (u <= 7) { stageCode = '1. Solo bienvenida'; nMovs = 0; }
+    else if (u <= 18) { stageCode = '2. Solo en onboarding (0 movs)'; nMovs = 0; }
+    else if (u <= 25) { stageCode = '3. Personalizó IA / cuentas / categorías'; nMovs = 0; }
+    else if (u <= 40) { stageCode = '4. Registró movimientos (1-2)'; nMovs = (u % 2) + 1; }
+    else if (u <= 58) { stageCode = '5. Uso recurrente (3+ movs)'; nMovs = 3 + (u % 4); }
+    else { stageCode = '6. Exportó o respaldó datos'; nMovs = 4 + (u % 3); }
+
+    const inc = nMovs > 0 ? ([95, 185, 340, 540, 790, 1280, 2350][u % 7] + (u * 7) % 80) : 0;
+    const exp = nMovs > 0 ? Math.round(inc * 0.68) : 0;
+    const usaIa = (stageCode.startsWith('3.') || u % 2 === 0) && !stageCode.startsWith('1.') ? 'SI' : 'NO';
+    const pwa = u % 3 !== 0 ? 'SI' : 'NO';
+    const b1 = bancos[u % bancos.length], b2 = bancos[(u + 3) % bancos.length];
+    const cuentasAct = stageCode.startsWith('1.') ? '' : `${b1[0]}, ${b2[0]}`;
+
+    usuarios.push({
+      anon_id: 'demo-u-' + u, primera_vez: iso(firstAgo), ultima_actividad: iso(lastAgo),
+      eventos_totales: Math.max(1, nMovs + 1), cuentas_activas: cuentasAct, usa_ia: usaIa,
+      plataforma: plat, pwa_instalada: pwa, mes_resumen: iso(0).slice(0, 7),
+      ingresos_mes_usd: inc, tramo_ingresos: bucketOf(inc), egresos_mes_usd: exp, tramo_egresos: bucketOf(exp),
+      modo_acceso: stageCode.startsWith('1.') ? '' : (modoAcceso || 'Local'),
+      etapa_max: stageCode, comparte_datos: 'SI'
+    });
+
+    if (stageCode.startsWith('1.')) {
+      eventos.push({ fecha_ve: iso(lastAgo), anon_id: 'demo-u-' + u, evento: 'auth_open', detalle: 'welcome', plataforma: plat, pwa_instalada: pwa, modo_acceso: '', etapa: stageCode });
+      continue;
+    }
+    eventos.push({ fecha_ve: iso(firstAgo), anon_id: 'demo-u-' + u, evento: 'onboarding', detalle: 'cuentas:2', plataforma: plat, pwa_instalada: pwa, usa_ia: usaIa, modo_acceso: modoAcceso || 'Local', etapa: stageCode });
+    if (b1[2] === 'SI') {
+      eventos.push({ fecha_ve: iso(firstAgo), anon_id: 'demo-u-' + u, evento: 'account_add', cuenta: b1[0], moneda: b1[1], es_cuenta_custom: 'SI', plataforma: plat, pwa_instalada: pwa, usa_ia: usaIa, modo_acceso: modoAcceso || 'Local', etapa: stageCode });
+    }
+    for (let k = 0; k < nMovs; k++) {
+      const c = cats[(u + k * 3) % cats.length];
+      const bk = bancos[(u + k) % bancos.length];
+      const day = iso((u + k) % 14);
+      eventos.push({
+        fecha_ve: day, anon_id: 'demo-u-' + u, evento: k === 2 && u % 5 === 0 ? 'conversion' : 'registro',
+        tipo: c[1], tipo_registro: usaIa === 'SI' ? modos[(u + k) % modos.length] : 'manual',
+        cuenta: bk[0], moneda: bk[1], es_cuenta_custom: bk[2],
+        monto_usd: Number((12 + ((u * 13 + k * 29) % 135)).toFixed(2)),
+        categoria: c[0], es_cat_custom: c[2], usa_ia: usaIa, plataforma: plat, pwa_instalada: pwa,
+        modo_acceso: modoAcceso || 'Local', etapa: stageCode, detalle: ''
+      });
+    }
+    if (stageCode.startsWith('6.')) {
+      eventos.push({
+        fecha_ve: iso(lastAgo), anon_id: 'demo-u-' + u, evento: 'export',
+        detalle: ['pdf:device','pdf:drive','xlsx:drive','csv:device','json:device'][u % 5],
+        plataforma: plat, pwa_instalada: pwa, usa_ia: usaIa, modo_acceso: modoAcceso || 'Google', etapa: stageCode
+      });
+    }
+  }
+  return { eventos, usuarios };
+}
+
+function median(arr) {
+  const a = arr.filter(n => Number.isFinite(n) && n > 0).sort((x, y) => x - y);
+  if (!a.length) return 0;
+  const m = Math.floor(a.length / 2);
+  return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+}
+function avg(arr) {
+  const a = arr.filter(n => Number.isFinite(n) && n > 0);
+  return a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0;
+}
+const fmtUsd = (n) => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+const clip = (s, max) => (s.length > max ? s.slice(0, max - 1) + '…' : s);
+
+function filtered() {
+  const now = new Date();
+  const cut = (days) => new Date(now.getTime() - days * 86400000).toISOString().slice(0, 10);
+  const minDate = STATE.range === '7' ? cut(7) : STATE.range === '30' ? cut(30) : STATE.range === 'month' ? now.toISOString().slice(0, 7) + '-01' : '';
+  const plat = STATE.platform;
+
+  const eventos = (STATE.raw.eventos || []).filter(e => {
+    if (plat !== 'all' && String(e.plataforma || '') !== plat) return false;
+    if (minDate && String(e.fecha_ve || '') < minDate) return false;
+    return true;
+  });
+  const usuarios = (STATE.raw.usuarios || []).filter(u => {
+    if (plat !== 'all' && String(u.plataforma || '') !== plat) return false;
+    if (minDate && String(u.ultima_actividad || '') < minDate) return false;
+    return true;
+  });
+  return { eventos, usuarios };
+}
+
+function drawChart(id, cfg) {
+  if (STATE.charts[id]) STATE.charts[id].destroy();
+  STATE.charts[id] = new Chart($('#' + id), cfg);
+}
+
+function render() {
+  if (STATE.mode === 'locked') {
+    $('#dashBody').hidden = true;
+    return;
+  }
+  $('#dashBody').hidden = false;
+
+  const narrow = window.innerWidth < 520;
+  const { eventos, usuarios } = filtered();
+  const today = new Date().toISOString().slice(0, 10);
+  const d7 = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+  const d30 = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+
+  const evByUser = new Map();
+  eventos.forEach(e => {
+    const id = String(e.anon_id || '');
+    if (!id) return;
+    if (!evByUser.has(id)) evByUser.set(id, []);
+    evByUser.get(id).push(e);
+  });
+
+  const totalUsers = usuarios.length;
+  const optOutUsers = usuarios.filter(u => String(u.comparte_datos || 'SI').toUpperCase() === 'NO').length;
+  const sharingUsers = Math.max(0, totalUsers - optOutUsers);
+  const optOutPct = totalUsers ? (optOutUsers / totalUsers) * 100 : 0;
+
+  let googleUsers = 0, localUsers = 0, unchosenUsers = 0;
+  const stageCounts = Object.fromEntries(JOURNEY_STAGES.map(s => [s, 0]));
+
+  usuarios.forEach(u => {
+    const uEvs = evByUser.get(String(u.anon_id || '')) || [];
+    const auth = inferUserAuth(u, uEvs);
+    if (auth === 'Google') googleUsers++;
+    else if (auth === 'Local') localUsers++;
+    else unchosenUsers++;
+
+    if (String(u.comparte_datos || 'SI').toUpperCase() !== 'NO') {
+      const st = inferUserStage(u, uEvs);
+      stageCounts[st] = (stageCounts[st] || 0) + 1;
+    }
+  });
+
+  const authBase = Math.max(1, googleUsers + localUsers);
+  const googlePct = ((googleUsers / authBase) * 100).toFixed(0);
+  const localPct = ((localUsers / authBase) * 100).toFixed(0);
+
+  const dau = usuarios.filter(u => String(u.ultima_actividad) === today).length;
+  const wau = usuarios.filter(u => String(u.ultima_actividad) >= d7).length;
+  const mau = usuarios.filter(u => String(u.ultima_actividad) >= d30).length;
+  const aiPct = sharingUsers ? (usuarios.filter(u => u.usa_ia === 'SI').length / sharingUsers) * 100 : 0;
+  const pwaPct = totalUsers ? (usuarios.filter(u => u.pwa_instalada === 'SI').length / totalUsers) * 100 : 0;
+
+  const incs = usuarios.map(u => Number(u.ingresos_mes_usd) || 0);
+  const exps = usuarios.map(u => Number(u.egresos_mes_usd) || 0);
+  const avgInc = avg(incs), medInc = median(incs);
+  const avgExp = avg(exps), medExp = median(exps);
+
+  $('#kpiRow').innerHTML = [
+    ['Usuarios únicos', totalUsers, `DAU ${dau} · WAU ${wau} · MAU ${mau}`, 'accent'],
+    ['Google vs Local', `${googleUsers}G · ${localUsers}L`, `Google ${googlePct}% · Local ${localPct}%${unchosenUsers ? ` · Sin elegir ${unchosenUsers}` : ''}`, 'blue'],
+    ['Negaron datos', optOutUsers, `${optOutPct.toFixed(1)}% del total · ${sharingUsers} comparten`, 'purple'],
+    ['Prom. Ingresos', fmtUsd(avgInc), `Mediana: ${fmtUsd(medInc)}`, 'green'],
+    ['Prom. Egresos', fmtUsd(avgExp), `Mediana: ${fmtUsd(medExp)}`, 'red'],
+    ['IA Gemini / PWA', `${aiPct.toFixed(0)}% / ${pwaPct.toFixed(0)}%`, `IA · PWA (${eventos.length} ev.)`, ''],
+  ].map(([l, v, s, cls]) => `<div class="kpi ${cls}"><div class="lbl">${l}</div><div class="val">${v}</div><div class="sub">${s}</div></div>`).join('');
+
+  $('#tramoSummary').textContent = `Ingresos prom. ${fmtUsd(avgInc)} (med. ${fmtUsd(medInc)}) · Egresos prom. ${fmtUsd(avgExp)} (med. ${fmtUsd(medExp)})`;
+
+  const activeFinUsers = usuarios.filter(u => String(u.comparte_datos || 'SI').toUpperCase() !== 'NO');
+  const incBuckets = BUCKETS.map(b => activeFinUsers.filter(u => (u.tramo_ingresos || bucketOf(u.ingresos_mes_usd)) === b).length);
+  const expBuckets = BUCKETS.map(b => activeFinUsers.filter(u => (u.tramo_egresos || bucketOf(u.egresos_mes_usd)) === b).length);
+  drawChart('chTramos', {
+    type: 'bar',
+    data: {
+      labels: BUCKETS,
+      datasets: [
+        { label: 'Ingresos', data: incBuckets, backgroundColor: '#3ddc97', borderRadius: 6 },
+        { label: 'Egresos', data: expBuckets, backgroundColor: '#ff5d6c', borderRadius: 6 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#cbb8a8' } } }, scales: { x: { ticks: { color: '#cbb8a8', font: { size: narrow ? 10.5 : 12 } }, grid: { display: false } }, y: { ticks: { color: '#9c8675' }, grid: { color: 'rgba(255,255,255,.06)' } } } }
+  });
+
+  const regMap = {};
+  eventos.forEach(e => { const k = String(e.tipo_registro || '').trim(); if (k) regMap[k] = (regMap[k] || 0) + 1; });
+  const regKeys = Object.keys(regMap).sort((a, b) => regMap[b] - regMap[a]);
+  drawChart('chRegType', {
+    type: 'doughnut',
+    data: { labels: regKeys.map(k => k[0].toUpperCase() + k.slice(1)), datasets: [{ data: regKeys.map(k => regMap[k]), backgroundColor: ['#ff8a2a','#5ab0ff','#c084fc','#3ddc97'], borderWidth: 0 }] },
+    options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { color: '#cbb8a8', padding: 12 } } } }
+  });
+
+  const acctStats = new Map();
+  eventos.forEach(e => {
+    const name = String(e.cuenta || '').trim();
+    if (!name || name === '[redacted]') return;
+    const isCustom = isCustomAcct(name, e.es_cuenta_custom);
+    const cur = acctStats.get(name) || { name, cur: e.moneda || '—', isCustom, ops: 0, users: new Set(), usd: 0 };
+    if (e.evento !== 'account_add') cur.ops++;
+    if (e.moneda && cur.cur === '—') cur.cur = e.moneda;
+    if (e.anon_id) cur.users.add(String(e.anon_id));
+    cur.usd += Number(e.monto_usd) || 0;
+    acctStats.set(name, cur);
+  });
+  usuarios.forEach(u => {
+    String(u.cuentas_activas || '').split(',').map(s => s.trim()).filter(Boolean).forEach(name => {
+      if (name === 'Personalizada' || name === '[redacted]') return;
+      const isCustom = isCustomAcct(name, '');
+      const cur = acctStats.get(name) || { name, cur: '—', isCustom, ops: 0, users: new Set(), usd: 0 };
+      if (u.anon_id) cur.users.add(String(u.anon_id));
+      acctStats.set(name, cur);
+    });
+  });
+
+  const acctFiltered = [...acctStats.values()].filter(a => {
+    if (STATE.acctFilter === 'custom' && !a.isCustom) return false;
+    if (STATE.acctFilter === 'std' && a.isCustom) return false;
+    return true;
+  }).sort((a, b) => (b.ops - a.ops) || (b.users.size - a.users.size));
+
+  const acctTop = acctFiltered.slice(0, 12);
+  drawChart('chAccounts', {
+    type: 'bar',
+    data: {
+      labels: acctTop.map(a => {
+        const raw = a.isCustom ? a.name + ' ★' : a.name;
+        return narrow ? clip(raw, 17) : raw;
+      }),
+      datasets: [{
+        label: 'Operaciones',
+        data: acctTop.map(a => a.ops || a.users.size),
+        backgroundColor: acctTop.map(a => a.isCustom ? '#c084fc' : '#ff9d3b'),
+        borderRadius: 6
+      }]
+    },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#9c8675' }, grid: { color: 'rgba(255,255,255,.06)' } }, y: { ticks: { color: '#f1e4d9', font: { size: narrow ? 10.5 : 12 } }, grid: { display: false } } } }
+  });
+
+  const mixTitle = $('#mixTitle'), mixExtra = $('#mixExtra');
+  if (STATE.subChart === 'features') {
+    mixTitle.textContent = 'Hasta dónde llegan los usuarios en la app';
+    const stageVals = JOURNEY_STAGES.map(s => stageCounts[s] || 0);
+    const baseU = Math.max(1, sharingUsers);
+    const stageLabels = narrow ? JOURNEY_SHORT : JOURNEY_STAGES;
+    drawChart('chMix', {
+      type: 'bar',
+      data: {
+        labels: stageLabels.map((s, i) => `${s} (${((stageVals[i] / baseU) * 100).toFixed(0)}%)`),
+        datasets: [{
+          label: 'Usuarios',
+          data: stageVals,
+          backgroundColor: ['#94a3b8', '#ffca3a', '#c084fc', '#5ab0ff', '#ff8a2a', '#3ddc97'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { x: { ticks: { color: '#9c8675', precision: 0 }, grid: { color: 'rgba(255,255,255,.06)' } }, y: { ticks: { color: '#f1e4d9', font: { size: narrow ? 10.5 : 11.5 } }, grid: { display: false } } }
+      }
+    });
+    const expMap = {};
+    eventos.forEach(e => {
+      if (e.evento === 'export') {
+        const k = `Export ${e.detalle || 'archivo'}`;
+        expMap[k] = (expMap[k] || 0) + 1;
+      } else if (['conversion', 'compromiso', 'ai_config', 'category_add', 'account_add'].includes(String(e.evento))) {
+        const names = { conversion: 'Cambios divisa', compromiso: 'Cuotas/Cashea', ai_config: 'Configuró IA', category_add: 'Cat. custom', account_add: 'Cuenta agregada' };
+        const k = names[e.evento] || e.evento;
+        expMap[k] = (expMap[k] || 0) + 1;
+      }
+    });
+    const expEntries = Object.entries(expMap).sort((a, b) => b[1] - a[1]);
+    mixExtra.hidden = false;
+    mixExtra.innerHTML = expEntries.length
+      ? expEntries.map(([k, v]) => `<span class="sub-pill">${esc(k)}: <b>${v}</b></span>`).join('')
+      : '<span class="sub-pill">Sin exportaciones registradas aún en este filtro</span>';
+  } else {
+    mixExtra.hidden = true;
+    const mixMap = {};
+    if (STATE.subChart === 'auth') {
+      mixTitle.textContent = 'Google vs Local vs Negaron datos';
+      if (googleUsers) mixMap['Con Google'] = googleUsers;
+      if (localUsers) mixMap['Modo Local'] = localUsers;
+      if (unchosenUsers) mixMap['Solo bienvenida'] = unchosenUsers;
+      if (optOutUsers) mixMap['Negaron datos'] = optOutUsers;
+    } else if (STATE.subChart === 'currency') {
+      mixTitle.textContent = 'Predominancia de moneda';
+      eventos.forEach(e => { const k = String(e.moneda || '').trim(); if (k) mixMap[k] = (mixMap[k] || 0) + 1; });
+    } else {
+      mixTitle.textContent = 'Distribución por plataforma';
+      usuarios.forEach(u => { const k = String(u.plataforma || 'Otro').trim(); mixMap[k] = (mixMap[k] || 0) + 1; });
+    }
+    const mixTop = Object.entries(mixMap).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    drawChart('chMix', {
+      type: 'doughnut',
+      data: { labels: mixTop.map(x => x[0]), datasets: [{ data: mixTop.map(x => x[1]), backgroundColor: PALETTE, borderWidth: 0 }] },
+      options: { responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: { legend: { position: 'bottom', labels: { color: '#cbb8a8' } } } }
+    });
+  }
+
+  const catStats = new Map();
+  eventos.forEach(e => {
+    const name = String(e.categoria || '').trim(); if (!name) return;
+    const isCustom = String(e.es_cat_custom || '').toUpperCase() === 'SI';
+    if (STATE.catFilter === 'custom' && !isCustom) return;
+    if (STATE.catFilter === 'std' && isCustom) return;
+    const cur = catStats.get(name) || { name, tipo: e.tipo || 'Gasto', isCustom, count: 0, usd: 0 };
+    cur.count++; cur.usd += Number(e.monto_usd) || 0;
+    catStats.set(name, cur);
+  });
+  const catSorted = [...catStats.values()].sort((a, b) => b.count - a.count);
+  const catTop = catSorted.slice(0, 12);
+  drawChart('chCats', {
+    type: 'bar',
+    data: {
+      labels: catTop.map(c => {
+        const raw = c.isCustom ? c.name + ' ★' : c.name;
+        return narrow ? clip(raw, 17) : raw;
+      }),
+      datasets: [{ label: 'Usos', data: catTop.map(c => c.count), backgroundColor: catTop.map(c => c.isCustom ? '#c084fc' : '#5ab0ff'), borderRadius: 6 }]
+    },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#9c8675' }, grid: { color: 'rgba(255,255,255,.06)' } }, y: { ticks: { color: '#f1e4d9', font: { size: narrow ? 10.5 : 12 } }, grid: { display: false } } } }
+  });
+
+  const dayMap = {};
+  eventos.forEach(e => {
+    const d = String(e.fecha_ve || '').slice(0, 10); if (!d) return;
+    if (!dayMap[d]) dayMap[d] = { ev: 0, users: new Set() };
+    dayMap[d].ev++; dayMap[d].users.add(e.anon_id);
+  });
+  const days = Object.keys(dayMap).sort();
+  drawChart('chTimeline', {
+    type: 'line',
+    data: {
+      labels: days.map(d => narrow ? d.slice(5) : d),
+      datasets: [
+        { label: 'Eventos', data: days.map(d => dayMap[d].ev), borderColor: '#ff8a2a', backgroundColor: 'rgba(255,138,42,.15)', fill: true, tension: .32 },
+        { label: 'Usuarios activos', data: days.map(d => dayMap[d].users.size), borderColor: '#3ddc97', backgroundColor: 'transparent', tension: .32 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#cbb8a8' } } }, scales: { x: { ticks: { color: '#9c8675', font: { size: narrow ? 10 : 12 } }, grid: { display: false } }, y: { ticks: { color: '#9c8675' }, grid: { color: 'rgba(255,255,255,.06)' } } } }
+  });
+
+  const q = STATE.catQuery.trim().toLowerCase();
+  const thead = $('#customTblHead'), tbody = $('#catTableBody');
+  if (STATE.tblTab === 'accounts') {
+    thead.innerHTML = '<tr><th>Cuenta / Banco</th><th>Moneda</th><th>Origen</th><th>Usuarios</th><th>Operaciones</th><th>Volumen (USD)</th></tr>';
+    const allAccts = [...acctStats.values()]
+      .sort((a, b) => (Number(b.isCustom) - Number(a.isCustom)) || (b.ops - a.ops) || (b.users.size - a.users.size))
+      .filter(a => !q || a.name.toLowerCase().includes(q));
+    tbody.innerHTML = allAccts.length
+      ? allAccts.map(a => `<tr><td><b>${esc(a.name)}</b></td><td>${esc(a.cur)}</td><td><span class="tag ${a.isCustom ? 'custom' : 'std'}">${a.isCustom ? 'Personalizada ★' : 'Catálogo'}</span></td><td>${a.users.size}</td><td>${a.ops}</td><td>${fmtUsd(a.usd)}</td></tr>`).join('')
+      : '<tr><td colspan="6" class="empty">Sin cuentas registradas para este filtro.</td></tr>';
+  } else {
+    thead.innerHTML = '<tr><th>Categoría</th><th>Tipo</th><th>Origen</th><th>Usos</th><th>Monto (USD)</th></tr>';
+    const rows = catSorted.filter(c => !q || c.name.toLowerCase().includes(q));
+    tbody.innerHTML = rows.length
+      ? rows.map(c => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.tipo)}</td><td><span class="tag ${c.isCustom ? 'custom' : 'std'}">${c.isCustom ? 'Personalizada ★' : 'Catálogo'}</span></td><td>${c.count}</td><td>${fmtUsd(c.usd)}</td></tr>`).join('')
+      : '<tr><td colspan="5" class="empty">Sin categorías registradas para este filtro.</td></tr>';
+  }
+}
+
+async function fetchLive({ silent = false } = {}) {
+  if (STATE.fetching) return;
+  const url = $('#inpUrl').value.trim();
+  const key = $('#inpKey').value.trim();
+  const st = $('#connStatus');
+  if (!url || !key) {
+    $('#connBox').hidden = false;
+    st.style.color = 'var(--red)';
+    st.textContent = 'Ingresa tu URL /exec y tu ADMIN_KEY privada.';
+    return;
+  }
+  STATE.fetching = true;
+  localStorage.setItem(LS_URL, url);
+  localStorage.setItem(LS_KEY, key);
+  if (!silent) {
+    st.style.color = 'var(--accent2)';
+    st.textContent = 'Consultando Platica_Stats en vivo…';
+    $('#modeBadge').className = 'pill-live demo';
+    $('#modeBadge').innerHTML = '<span class="dot"></span>Actualizando…';
+  }
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'admin_read', adminKey: key })
+    });
+    const j = await r.json();
+    if (!j.ok || !Array.isArray(j.eventos)) throw new Error(j.error || 'Clave inválida o falta publicar Nueva versión en Apps Script.');
+    STATE.mode = 'live';
+    STATE.raw = { eventos: j.eventos, usuarios: j.usuarios || [] };
+    $('#modeBadge').className = 'pill-live';
+    $('#modeBadge').innerHTML = '<span class="dot"></span>En vivo · ' + new Date().toLocaleTimeString('es-VE', { hour:'2-digit', minute:'2-digit' });
+    st.style.color = 'var(--green)';
+    st.textContent = `Conectado: ${(j.usuarios || []).length} usuarios y ${j.eventos.length} eventos.`;
+    // En iOS Safari mostrar consejo de Añadir a pantalla de inicio la primera vez; en app instalada ocultar barra
+    if (isIosSafari() && !sessionStorage.getItem('pp.stats.tip')) {
+      $('#iosInstallTip').hidden = false;
+      $('#connBox').hidden = false;
+      sessionStorage.setItem('pp.stats.tip', '1');
+    } else {
+      $('#connBox').hidden = true;
+    }
+    render();
+    if (!silent) toast('Estadísticas actualizadas en vivo');
+  } catch (err) {
+    $('#connBox').hidden = false;
+    $('#modeBadge').className = 'pill-live lock';
+    $('#modeBadge').innerHTML = '<span class="dot"></span>Error';
+    st.style.color = 'var(--red)';
+    st.textContent = err.message;
+  } finally {
+    STATE.fetching = false;
+  }
+}
+
+function loadDemo() {
+  STATE.mode = 'demo';
+  STATE.raw = makeDemoData();
+  $('#modeBadge').className = 'pill-live demo';
+  $('#modeBadge').innerHTML = '<span class="dot"></span>Modo Demo';
+  $('#connStatus').style.color = 'var(--muted)';
+  $('#connStatus').textContent = 'Mostrando datos demostrativos ficticios.';
+  $('#connBox').hidden = true;
+  render();
+}
+
+// Bindings
+$('#fltRange').addEventListener('change', (e) => { STATE.range = e.target.value; render(); });
+$('#fltPlat').addEventListener('change', (e) => { STATE.platform = e.target.value; render(); });
+$('#acctFilterSeg').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-af]'); if (!b) return;
+  STATE.acctFilter = b.dataset.af;
+  $$('#acctFilterSeg .chip').forEach(x => x.classList.toggle('active', x === b));
+  render();
+});
+$('#subChartSeg').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-sc]'); if (!b) return;
+  STATE.subChart = b.dataset.sc;
+  $$('#subChartSeg .chip').forEach(x => x.classList.toggle('active', x === b));
+  render();
+});
+$('#catFilterSeg').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-cf]'); if (!b) return;
+  STATE.catFilter = b.dataset.cf;
+  $$('#catFilterSeg .chip').forEach(x => x.classList.toggle('active', x === b));
+  render();
+});
+$('#tblTabSeg').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tt]'); if (!b) return;
+  STATE.tblTab = b.dataset.tt;
+  $$('#tblTabSeg .chip').forEach(x => x.classList.toggle('active', x === b));
+  render();
+});
+$('#catSearch').addEventListener('input', (e) => { STATE.catQuery = e.target.value; render(); });
+$('#btnToggleConn').addEventListener('click', () => { $('#connBox').hidden = !$('#connBox').hidden; });
+$('#btnDemo').addEventListener('click', loadDemo);
+$('#btnConnect').addEventListener('click', () => fetchLive());
+$('#btnLive').addEventListener('click', () => fetchLive());
+$('#btnCopyIphone').addEventListener('click', async () => {
+  const url = $('#inpUrl').value.trim();
+  const key = $('#inpKey').value.trim();
+  if (!url || !key) { toast('Ingresa primero URL /exec y ADMIN_KEY'); return; }
+  try {
+    await navigator.clipboard.writeText(buildPrivateLink(url, key));
+    toast('Enlace privado para iPhone copiado');
+  } catch {
+    toast('No se pudo copiar al portapapeles');
+  }
+});
+$('#btnClearConn').addEventListener('click', () => {
+  localStorage.removeItem(LS_URL);
+  localStorage.removeItem(LS_KEY);
+  $('#inpUrl').value = '';
+  $('#inpKey').value = '';
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  STATE.mode = 'locked';
+  $('#modeBadge').className = 'pill-live lock';
+  $('#modeBadge').innerHTML = '<span class="dot"></span>Bloqueado';
+  $('#connStatus').style.color = 'var(--muted)';
+  $('#connStatus').textContent = 'Credenciales borradas de este dispositivo.';
+  $('#connBox').hidden = false;
+  render();
+});
+
+// Auto-refresh al volver a abrir la app en iPhone
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && STATE.mode === 'live') fetchLive({ silent: true });
+});
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted && STATE.mode === 'live') fetchLive({ silent: true });
+});
+let rzTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(rzTimer);
+  rzTimer = setTimeout(() => { if (STATE.mode !== 'locked') render(); }, 220);
+});
+
+// Init: leer #c= (conservándolo en Safari para Añadir a pantalla de inicio, limpiándolo en standalone)
+function applyHashIfPresent() {
+  const h = readHashConn();
+  if (!h) return false;
+  localStorage.setItem(LS_URL, h.url);
+  localStorage.setItem(LS_KEY, h.key);
+  $('#inpUrl').value = h.url;
+  $('#inpKey').value = h.key;
+  if (isStandalone()) history.replaceState(null, '', location.pathname);
+  fetchLive();
+  return true;
+}
+
+window.addEventListener('hashchange', () => { applyHashIfPresent(); });
+
+if (!applyHashIfPresent()) {
+  const savedUrl = localStorage.getItem(LS_URL) || '';
+  const savedKey = localStorage.getItem(LS_KEY) || '';
+  if (savedUrl) $('#inpUrl').value = savedUrl;
+  if (savedKey) $('#inpKey').value = savedKey;
+  if (savedUrl && savedKey) fetchLive();
+  else render();
+}
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+})();
+</script>
+</body>
+</html>
