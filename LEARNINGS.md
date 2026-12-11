@@ -16,6 +16,10 @@
    - Mantener cero claves y cero URLs en `stats-web/index.html` (publicado en `platica-stats-carlos.surge.sh`), omitir `"start_url"` en `stats-web/manifest.webmanifest` y escuchar también `hashchange` para que Safari conserve el hash `#c=` al usar *Añadir a pantalla de inicio* (dado que iOS aísla `localStorage` entre Safari y la PWA instalada).
    - El enlace privado `#c=` vive únicamente en local dentro de `SECRETS.local.md` (excluido por `.gitignore` y `.surgeignore`).
 
+5. **Liquid Glass GPU-safe (`v1.2.0`) y selector `$$` en segmentos:**
+   - Evitar `backdrop-filter: url(#svg-displacement)` con `<feImage>` en `<svg width="0" height="0">` y exceso de capas simultáneas con `backdrop-filter` (bloquea el compositor Skia en Chromium WebView). Reservar `backdrop-filter` real para cromo flotante y modales (`.topbar`, `.tabbar`, `.sidebar`, `.card.hero`, `.fab`, `.overlay`/`.sheet`), aplicar biseles Fresnel multicapa + cáustica reactiva al puntero en tarjetas, y dormir `requestAnimationFrame` en reposo (`SpringGlassLens`).
+   - En `#expDestSeg`, usar siempre `$$('#expDestSeg button').forEach(...)` (no `$('#expDestSeg button')`, que devuelve un único nodo).
+
 ## Registro de versiones (`v1.x.x`)
 
 - **2026-12-07 (`v1.1.0`):**
@@ -25,3 +29,7 @@
   - Rediseñado el **Reporte Ejecutivo en PDF** (`generateBrandExecutivePdfBlob` para descarga y Google Drive + `#pdfPrintSheet` para impresión) replicando la estructura ejecutiva de la versión personal y la estética del Manual de Marca `v1.1` (`#FAF6F2`, cabecera `#120C08` con imagotipo vectorial custom `Platica`, 4 KPIs, 2 columnas de cuentas/categorías con barras proporcionales y compromisos).
   - Añadido pop-up automático de **Novedades `v1.1.0`** (`#whatsNewOverlay`) al ingresar, con botón `×` para cerrar y persistencia por versión (`pp.whatsnew.v1`).
   - Ampliada la telemetría anónima y el panel privado `stats-dashboard.local.html` + `stats-script/Code.gs` para recibir nombres limpios de **cuentas personalizadas**, mostrar el embudo **Hasta dónde llegan los usuarios** en `Funciones / Export`, contabilizar usuarios **Google vs Local** y registrar cuántos usuarios **negaron compartir sus datos anónimos** (`telemetry_consent`).
+- **2026-12-10 (`v1.2.0`):**
+  - Incorporado el motor **Liquid Glass** nativo (mismo de la versión personal `fz-v13`): cromo de cristal en topbar/tabbar/sidebar/hero/FAB/modales, biseles Fresnel en tarjetas, onboarding y exportación, lentes con física de resorte en `#tabbar`, `#resCurSeg`, `#calcPairSeg`, `#histModeSeg` y `#expDestSeg`, y riel **«Desliza el cristal para borrar →»** dentro de la nueva confirmación en dos pasos `#movDetConfirmBox` (reemplaza `confirm()` nativo).
+  - Pop-up `#whatsNewOverlay` rediseñado como **«Nuevo diseño Liquid Glass»** (`APP_VERSION`/`WHATS_NEW` `v1.2.0`, banner `.wn-lg-banner`, botón `Explorar Liquid Glass` y `×`), mostrado automáticamente una vez por versión (`pp.whatsnew.v1`) y desde Ajustes → «Ver novedades».
+  - Corregido `$` → `$$` en `#expDestSeg`. `sw.js` subido a `platica-pub-v1.2.0`. Verificado en `390×844` y `1280×900` con `0` errores JS y `0 px` de overflow.

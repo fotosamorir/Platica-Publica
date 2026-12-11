@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-lg="on">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -915,6 +915,360 @@ select.sel:focus{border-color:var(--accent)}
 .switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);margin-top:8px}
 .switch-row input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:pointer}
 
+.mov-del-box{margin-top:12px;padding:13px 14px;border-radius:16px;border:1px solid rgba(255,93,108,.38);background:linear-gradient(180deg,rgba(255,93,108,.11),rgba(26,15,13,.92));animation:fade .2s ease}
+.mov-del-box b{display:block;font-size:13.5px;font-weight:750;color:#ffb3ba;margin-bottom:3px}
+.mov-del-box p{margin:0 0 11px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.btn.danger-solid{background:linear-gradient(180deg,#ff5d6c,#e03e4e);border:1px solid rgba(255,140,152,.35);color:#fff;box-shadow:0 6px 18px rgba(224,62,78,.32)}
+.btn-ico{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn-ico svg{width:17px;height:17px;flex:none}
+
+/* ==================== LIQUID GLASS NATIVE ENGINE (v1.2.0 - GPU SAFE 120FPS) ==================== */
+.lg-ambient{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;
+  background:
+    radial-gradient(540px 420px at 14% 12%,rgba(255,144,48,.22),transparent 72%),
+    radial-gradient(480px 420px at 88% 36%,rgba(255,190,98,.15),transparent 70%),
+    radial-gradient(520px 380px at 42% 92%,rgba(61,220,151,.09),transparent 72%);
+  transition:opacity .35s ease;
+}
+html[data-lg="on"] .lg-ambient{opacity:1}
+html[data-lg="on"] .app{position:relative;z-index:1}
+
+/* 1) Cabecera y Barra lateral Liquid Glass (con backdrop-filter real) */
+html[data-lg="on"] .topbar{
+  background:linear-gradient(180deg,rgba(38,25,17,.54),rgba(18,12,8,.40));
+  backdrop-filter:saturate(1.9) blur(24px);
+  -webkit-backdrop-filter:saturate(1.9) blur(24px);
+  border-bottom:1px solid rgba(255,238,220,.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),
+    inset 0 -1px 0 rgba(255,152,64,.14),
+    0 10px 28px rgba(0,0,0,.28);
+}
+
+/* 2) Barra inferior flotante tipo cápsula de cristal líquido + lente viajera */
+html[data-lg="on"] .tabbar{
+  position:fixed;
+  background:linear-gradient(180deg,rgba(52,36,25,.54),rgba(20,13,9,.62));
+  backdrop-filter:saturate(2) blur(26px);
+  -webkit-backdrop-filter:saturate(2) blur(26px);
+  border:1px solid rgba(255,242,228,.24);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,.36),
+    inset 0 -1.5px 2.5px rgba(255,146,52,.24),
+    inset 1px 0 1px rgba(255,255,255,.12),
+    inset -1px 0 1px rgba(255,180,105,.12),
+    0 18px 42px rgba(0,0,0,.64),
+    0 2px 12px rgba(255,138,42,.10);
+}
+@media (min-width:1024px){
+  html[data-lg="on"] .sidebar{
+    background:linear-gradient(180deg,rgba(36,24,16,.58),rgba(16,11,7,.68));
+    backdrop-filter:saturate(1.85) blur(26px);
+    -webkit-backdrop-filter:saturate(1.85) blur(26px);
+    border-right:1px solid rgba(255,235,215,.15);
+    box-shadow:inset -1px 0 0 rgba(255,255,255,.10),10px 0 32px rgba(0,0,0,.28);
+  }
+  html[data-lg="on"] .tabbar{
+    position:relative;
+    background:transparent;border:0;box-shadow:none;
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+  }
+}
+
+/* 3) Lente de cristal líquido con física de resorte (GlassLens) */
+.lg-lens{
+  position:absolute;left:0;top:0;pointer-events:none;z-index:0;
+  border-radius:999px;opacity:0;
+  background:
+    radial-gradient(120% 100% at 50% 0%,rgba(255,255,255,.34) 0%,rgba(255,210,164,.14) 48%,rgba(255,138,42,.17) 100%);
+  border:1px solid rgba(255,246,236,.40);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,.62),
+    inset 0 -2px 4px rgba(255,140,42,.38),
+    inset 2px 0 3px rgba(255,255,255,.18),
+    inset -2px 0 3px rgba(255,177,92,.18),
+    0 6px 18px rgba(0,0,0,.36),
+    0 0 16px rgba(255,146,52,.20);
+  transform-origin:center center;
+  will-change:transform,width,height;
+  transition:opacity .2s ease;
+}
+html[data-lg="on"] .lg-lens.ready{opacity:1}
+@media (min-width:1024px){
+  #tabbar > .lg-lens{border-radius:14px}
+}
+#expDestSeg > .lg-lens{border-radius:10px}
+html[data-lg="on"] .tab{position:relative;z-index:1}
+html[data-lg="on"] .tab.active{
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#fff8f2;
+  text-shadow:0 1px 8px rgba(255,150,55,.45);
+}
+html[data-lg="on"] .tab.active svg{
+  color:var(--accent2);
+  filter:drop-shadow(0 0 6px rgba(255,148,52,.45));
+}
+
+/* 4) Selectores segmentados USD / USDT / Bs y Destino Exportación estilo GlassTabs */
+html[data-lg="on"] #resCurSeg{
+  position:relative;padding:4px;gap:4px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(14,9,6,.48),rgba(38,25,16,.40));
+  border:1px solid rgba(255,238,220,.18);
+  box-shadow:inset 0 1.5px 3px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.12);
+}
+html[data-lg="on"] #resCurSeg .cur-btn{
+  position:relative;z-index:1;background:transparent!important;border-color:transparent!important;
+  box-shadow:none!important;
+}
+html[data-lg="on"] #resCurSeg .cur-btn.active{
+  color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35);
+}
+html[data-lg="on"] .cur-seg.sm,
+html[data-lg="on"] .dest-seg{
+  position:relative;padding:3px;
+  background:linear-gradient(180deg,rgba(14,9,6,.54),rgba(34,22,14,.42));
+  border:1px solid rgba(255,235,215,.18);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.10);
+}
+html[data-lg="on"] .cur-seg.sm .cur-btn,
+html[data-lg="on"] .dest-seg button{position:relative;z-index:1}
+html[data-lg="on"] .cur-seg.sm .cur-btn.active,
+html[data-lg="on"] .dest-seg button.active{
+  background:transparent!important;color:#fff8f2!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.45);
+}
+
+/* 5) Tarjetas GlassCard con bisel Fresnel multicapa + cáustica reactiva al puntero */
+html[data-lg="on"] .card,
+html[data-lg="on"] .flowbox,
+html[data-lg="on"] .hb-card,
+html[data-lg="on"] .acct-card,
+html[data-lg="on"] .net,
+html[data-lg="on"] .acc-bar,
+html[data-lg="on"] .wn-item,
+html[data-lg="on"] .exp-btn,
+html[data-lg="on"] .user-chip{
+  position:relative;
+  background:
+    radial-gradient(230px circle at var(--lg-x,50%) var(--lg-y,0%),rgba(255,230,204,calc(var(--lg-hot,0) * .14)),transparent 72%),
+    linear-gradient(162deg,rgba(54,37,25,.66) 0%,rgba(27,18,12,.58) 54%,rgba(36,23,15,.68) 100%);
+  border:1px solid rgba(255,240,224,.16);
+  box-shadow:
+    inset 0 1.2px 0.6px rgba(255,255,255,.25),
+    inset 1px 0 0.5px rgba(255,255,255,.09),
+    inset 0 -1.2px 2px rgba(255,146,54,.14),
+    0 12px 30px rgba(0,0,0,.30);
+}
+html[data-lg="on"] .card.hero{
+  background:
+    radial-gradient(280px circle at var(--lg-x,50%) var(--lg-y,20%),rgba(255,216,172,calc(var(--lg-hot,0) * .17)),transparent 70%),
+    radial-gradient(115% 115% at 50% -12%,rgba(255,152,54,.34),rgba(58,32,16,.52) 54%,rgba(24,16,11,.66) 100%);
+  backdrop-filter:saturate(1.7) blur(18px);
+  -webkit-backdrop-filter:saturate(1.7) blur(18px);
+  border-color:rgba(255,216,178,.30);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,.36),
+    inset 1px 0 1px rgba(255,255,255,.12),
+    inset 0 -1.5px 3px rgba(255,142,46,.24),
+    0 18px 44px rgba(0,0,0,.40);
+}
+html[data-lg="on"] .bank-pick{
+  background:linear-gradient(160deg,rgba(52,35,24,.58),rgba(24,16,11,.62));
+  border:1px solid rgba(255,238,220,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+}
+html[data-lg="on"] .bank-pick.on{
+  background:linear-gradient(155deg,rgba(255,148,54,.24),rgba(44,26,15,.68));
+  border-color:rgba(255,192,130,.54);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.34),0 6px 16px rgba(0,0,0,.25);
+}
+html[data-lg="on"] .wn-ico{
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.28),rgba(255,142,48,.22));
+  border:1px solid rgba(255,224,190,.38);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 4px 12px rgba(0,0,0,.24);
+}
+.wn-lg-banner{
+  margin:10px 0 12px;padding:12px 14px;border-radius:16px;
+  background:radial-gradient(120% 120% at 0% 0%,rgba(255,168,76,.26),rgba(48,28,16,.55) 65%,rgba(24,15,10,.72));
+  border:1px solid rgba(255,220,185,.28);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.32),inset 0 -1px 2px rgba(255,142,46,.18);
+  font-size:12.5px;line-height:1.45;color:var(--text);
+}
+.wn-lg-banner b{color:#ffd2a4}
+
+/* Tarjetas de movimientos translúcidas con bisel de cristal semántico */
+html[data-lg="on"] .mov-card{
+  box-shadow:
+    inset 0 1px 0.5px rgba(255,255,255,.18),
+    inset 0 -1px 1.5px rgba(0,0,0,.22),
+    0 6px 18px rgba(0,0,0,.22);
+}
+html[data-lg="on"] .mov-card.out{
+  background:linear-gradient(95deg,rgba(244,72,88,.18),rgba(34,22,15,.64) 58%);
+  border-color:rgba(255,138,150,.28);
+}
+html[data-lg="on"] .mov-card.in{
+  background:linear-gradient(95deg,rgba(48,214,142,.18),rgba(34,22,15,.64) 58%);
+  border-color:rgba(104,240,180,.28);
+}
+html[data-lg="on"] .mov-card.conv{
+  background:linear-gradient(95deg,rgba(56,189,248,.19),rgba(34,22,15,.64) 58%);
+  border-color:rgba(125,211,252,.30);
+}
+
+/* 6) Botones circulares y píldoras con hinchado elástico (GlassButton Swell) */
+html[data-lg="on"] .iconbtn,
+html[data-lg="on"] .usr-pill,
+html[data-lg="on"] .eye-btn,
+html[data-lg="on"] .qa-ico,
+html[data-lg="on"] .rate-chip,
+html[data-lg="on"] .chip,
+html[data-lg="on"] .reg-mode-btn,
+html[data-lg="on"] .xbtn{
+  background:linear-gradient(155deg,rgba(255,255,255,.15),rgba(255,220,190,.05) 54%,rgba(255,142,48,.10));
+  border:1px solid rgba(255,244,232,.22);
+  box-shadow:
+    inset 0 1.2px 0.8px rgba(255,255,255,.38),
+    inset 0 -1px 1.8px rgba(255,148,54,.20),
+    0 6px 18px rgba(0,0,0,.25);
+  transition:
+    transform .30s cubic-bezier(.22,1.4,.36,1),
+    box-shadow .22s ease,
+    border-color .20s ease,
+    background-color .20s ease,
+    color .18s ease;
+}
+html[data-lg="on"] .iconbtn:hover,
+html[data-lg="on"] .usr-pill:hover,
+html[data-lg="on"] .eye-btn:hover,
+html[data-lg="on"] .qa-btn:hover .qa-ico,
+html[data-lg="on"] .reg-mode-btn:hover{
+  transform:scale(1.065) translateY(-1px);
+  border-color:rgba(255,226,196,.46);
+  box-shadow:
+    inset 0 1.5px 1.2px rgba(255,255,255,.55),
+    inset 0 -1.5px 3px rgba(255,148,54,.34),
+    0 10px 24px rgba(0,0,0,.35),
+    0 0 16px rgba(255,148,54,.18);
+}
+html[data-lg="on"] .iconbtn:active,
+html[data-lg="on"] .usr-pill:active,
+html[data-lg="on"] .qa-btn:active .qa-ico,
+html[data-lg="on"] .reg-mode-btn:active{
+  transform:scale(.93);
+}
+html[data-lg="on"] .chip.active{
+  background:linear-gradient(145deg,rgba(255,180,94,.86),rgba(240,104,16,.76));
+  border-color:rgba(255,240,220,.56);
+  color:#180d05;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,.62),
+    inset 0 -1.5px 2px rgba(140,42,0,.36),
+    0 6px 18px rgba(240,109,18,.34);
+}
+html[data-lg="on"] .iconbtn.on{
+  background:linear-gradient(155deg,rgba(255,160,68,.32),rgba(255,120,24,.18));
+  border-color:rgba(255,196,136,.50);
+  color:#ffd09e;
+}
+html[data-lg="on"] .btn:not(.ghost):not(.danger):not(.danger-solid){
+  background:linear-gradient(180deg,#ffa44e,#ee7316);
+  border:1px solid rgba(255,236,214,.42);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.52),inset 0 -2px 3px rgba(130,38,0,.34),0 8px 20px rgba(240,104,16,.28);
+}
+
+/* 7) Botón flotante "+" como Gota de Cristal Ámbar Refractivo (GlassActionButton) */
+html[data-lg="on"] .fab{
+  background:
+    radial-gradient(92% 92% at 28% 22%,rgba(255,255,255,.52) 0%,rgba(255,198,132,.38) 32%,rgba(255,132,36,.56) 68%,rgba(224,84,8,.70) 100%);
+  backdrop-filter:saturate(2.1) blur(14px);
+  -webkit-backdrop-filter:saturate(2.1) blur(14px);
+  border:1px solid rgba(255,246,234,.56);
+  color:#fffaf5;
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.74),
+    inset 0 -3px 6px rgba(175,52,0,.50),
+    0 14px 32px rgba(240,104,16,.48),
+    0 4px 12px rgba(0,0,0,.45);
+  transition:transform .32s cubic-bezier(.22,1.45,.36,1),box-shadow .24s ease;
+}
+html[data-lg="on"] .fab svg{
+  filter:drop-shadow(0 1px 3px rgba(90,26,0,.48));
+}
+html[data-lg="on"] .fab:hover{
+  transform:scale(1.09) translateY(-2px);
+  box-shadow:
+    inset 0 2.5px 3px rgba(255,255,255,.85),
+    inset 0 -3px 7px rgba(175,52,0,.52),
+    0 18px 38px rgba(255,126,32,.56),
+    0 6px 14px rgba(0,0,0,.5);
+}
+html[data-lg="on"] .fab:active{
+  transform:scale(.91);
+}
+
+/* 8) Hojas modales (Bottom Sheets / Dialogs) en cristal esmerilado profundo */
+html[data-lg="on"] .overlay{
+  background:rgba(10,6,4,.52);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+html[data-lg="on"] .sheet{
+  background:linear-gradient(170deg,rgba(46,32,22,.76),rgba(20,13,9,.82));
+  backdrop-filter:blur(28px) saturate(1.9);
+  -webkit-backdrop-filter:blur(28px) saturate(1.9);
+  border:1px solid rgba(255,240,224,.22);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,.32),
+    0 -12px 44px rgba(0,0,0,.58);
+}
+
+/* 9) Slide-to-Confirm de Cristal Líquido para borrar registros (GlassSlideToConfirm) */
+.lg-slide-wrap{display:none;margin-bottom:10px}
+html[data-lg="on"] .lg-slide-wrap{display:block}
+html[data-lg="on"] #movDetDelConfirm{display:none}
+.lg-slide-track{
+  position:relative;height:50px;border-radius:999px;padding:4px;
+  background:linear-gradient(90deg,rgba(255,75,92,.14),rgba(255,75,92,.26));
+  border:1px solid rgba(255,140,152,.34);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  user-select:none;touch-action:none;
+}
+.lg-slide-fill{
+  position:absolute;left:0;top:0;bottom:0;width:0%;border-radius:inherit;
+  background:linear-gradient(90deg,rgba(255,93,108,.24),rgba(255,93,108,.52));
+  pointer-events:none;
+}
+.lg-slide-lbl{
+  position:relative;z-index:1;font-size:13px;font-weight:750;color:#ffd0d5;
+  letter-spacing:.01em;pointer-events:none;padding-left:34px;transition:opacity .15s ease;
+}
+.lg-slide-thumb{
+  position:absolute;left:4px;top:4px;width:42px;height:42px;border-radius:50%;z-index:2;
+  display:grid;place-items:center;cursor:grab;color:#fff;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.58),rgba(255,120,132,.48) 46%,rgba(224,52,70,.76) 100%);
+  border:1px solid rgba(255,235,238,.64);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255,255,255,.76),
+    inset 0 -2px 4px rgba(140,14,28,.45),
+    0 4px 14px rgba(0,0,0,.42);
+  transition:box-shadow .2s ease;
+  will-change:transform;
+}
+.lg-slide-thumb.dragging{
+  cursor:grabbing;
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.88),
+    inset 0 -2px 5px rgba(140,14,28,.4),
+    0 8px 22px rgba(255,75,92,.55);
+}
+.lg-slide-thumb svg{width:18px;height:18px}
+@media print{
+  .lg-ambient{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -1013,6 +1367,9 @@ select.sel:focus{border-color:var(--accent)}
     <symbol id="ico-bell" viewBox="0 0 24 24">
       <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
+    <symbol id="ico-trash" viewBox="0 0 24 24">
+      <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14ZM10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -1023,6 +1380,7 @@ select.sel:focus{border-color:var(--accent)}
   <div class="splash-sub" aria-label="Tus finanzas al día"><span id="splashSubText"></span><span class="splash-caret" id="splashCaret" aria-hidden="true"></span></div>
 </div>
 
+<div class="lg-ambient" aria-hidden="true"></div>
 <div class="app" id="app">
 
   <aside class="sidebar">
@@ -1598,7 +1956,7 @@ select.sel:focus{border-color:var(--accent)}
     </div>
 
     <div class="ver-foot">
-      <span>Platica <b style="color:var(--muted)" class="js-app-ver">v1.1.0</b></span>
+      <span>Platica <b style="color:var(--muted)" class="js-app-ver">v1.2.0</b></span>
       <button type="button" id="btnShowWhatsNew">Ver novedades de esta versión</button>
     </div>
 
@@ -1609,21 +1967,24 @@ select.sel:focus{border-color:var(--accent)}
   </div>
 </div>
 
-<!-- Pop-up de Novedades de la versión (con botón × para cerrar) -->
+<!-- Pop-up de Novedades de la versión: Adición de Liquid Glass (con botón × para cerrar) -->
 <div class="overlay" id="whatsNewOverlay" role="dialog" aria-modal="true" aria-labelledby="wnTitle">
   <div class="sheet">
     <div class="sheet-head">
       <div style="display:flex;align-items:center;gap:9px;min-width:0">
         <div class="logo" style="width:30px;height:30px" aria-hidden="true"><svg><use href="#platic-mark"/></svg></div>
         <div>
-          <h2 id="wnTitle" style="margin:0;font-size:17.5px">Novedades en Platica</h2>
-          <div class="muted" style="font-size:11.5px">Actualización <span class="pill js-app-ver" style="padding:1px 7px;font-size:10.5px;margin-left:3px">v1.1.0</span></div>
+          <h2 id="wnTitle" style="margin:0;font-size:17.5px">Nuevo diseño Liquid Glass</h2>
+          <div class="muted" style="font-size:11.5px">Actualización visual <span class="pill js-app-ver" style="padding:1px 7px;font-size:10.5px;margin-left:3px">v1.2.0</span></div>
         </div>
       </div>
       <button class="xbtn" id="whatsNewClose" type="button" aria-label="Cerrar novedades">×</button>
     </div>
+    <div class="wn-lg-banner">
+      Incorporamos <b>Liquid Glass</b> en toda la interfaz de Platica: cristal translúcido, biseles refractivos y controles con física táctil fluida.
+    </div>
     <div class="wn-list" id="whatsNewList"></div>
-    <button class="btn" id="whatsNewOk" type="button">Entendido</button>
+    <button class="btn" id="whatsNewOk" type="button">Explorar Liquid Glass</button>
   </div>
 </div>
 
@@ -1722,8 +2083,25 @@ select.sel:focus{border-color:var(--accent)}
       <button class="xbtn" id="movDetClose" type="button" aria-label="Cerrar">×</button>
     </div>
     <div id="movDetBody"></div>
-    <div class="row" style="margin-top:14px">
-      <button class="btn danger" id="movDetDelete" type="button" hidden style="width:auto">Eliminar</button>
+    <div class="mov-del-box" id="movDetConfirmBox" hidden>
+      <b>¿Eliminar este registro?</b>
+      <p>Se borrará de tu base de datos local en este dispositivo y se recalculará el saldo de la cuenta.</p>
+      <div class="lg-slide-wrap" id="lgSlideWrap">
+        <div class="lg-slide-track" id="lgSlideTrack">
+          <div class="lg-slide-fill" id="lgSlideFill"></div>
+          <span class="lg-slide-lbl" id="lgSlideLbl">Desliza el cristal para borrar →</span>
+          <div class="lg-slide-thumb" id="lgSlideThumb" role="slider" tabindex="0" aria-label="Deslizar para confirmar borrado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <svg aria-hidden="true"><use href="#ico-trash"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="movDetDelCancel" type="button" style="height:42px;font-size:14px">Cancelar</button>
+        <button class="btn danger-solid btn-ico" id="movDetDelConfirm" type="button" style="height:42px;font-size:14px"><svg aria-hidden="true"><use href="#ico-trash"/></svg><span>Sí, borrar</span></button>
+      </div>
+    </div>
+    <div class="row" id="movDetActions" style="margin-top:14px">
+      <button class="btn danger btn-ico" id="movDetDelete" type="button" hidden style="width:auto"><svg aria-hidden="true"><use href="#ico-trash"/></svg><span>Eliminar</span></button>
       <button class="btn ghost" id="movDetDone" type="button">Cerrar</button>
     </div>
   </div>
@@ -1735,12 +2113,11 @@ select.sel:focus{border-color:var(--accent)}
 'use strict';
 
 /* ================= Config ================= */
-const APP_VERSION = 'v1.1.0';
+const APP_VERSION = 'v1.2.0';
 const WHATS_NEW = [
-  { ico: '🏦', title: '15 bancos y 5 billeteras con logos oficiales', desc: 'Ampliamos el catálogo nacional (incluyendo BDT, Exterior, Plaza, Activo y Venezolano de Crédito) junto a Binance, Zinli, Wally Tech, PayPal y Airtm con sus iconos actualizados.' },
-  { ico: '🎙️', title: 'Registro por Voz reparado', desc: 'Ahora puedes grabar o dictar tus movimientos con IA de forma continua en iPhone y escritorio.' },
-  { ico: '📄', title: 'Nuevo Reporte Ejecutivo en PDF', desc: 'Resumen mensual rediseñado con la identidad del Manual de Marca para descargar o enviar a tu Google Drive.' },
-  { ico: '🔒', title: 'Protección de textos en pantalla', desc: 'Experiencia táctil más limpia: la copia al portapapeles funciona únicamente desde los botones configurados.' }
+  { ico: '✨', title: 'Nueva interfaz Liquid Glass', desc: 'Superficies translúcidas con biseles refractivos tipo cristal, reflejos especulares reactivos al tacto y profundidad atmosférica cálida en móvil y escritorio.' },
+  { ico: '💧', title: 'Lentes líquidas con física de resorte', desc: 'La barra de navegación y los selectores de moneda (USD · USDT · Bs) ahora deslizan una cápsula de cristal elástica al tocar o arrastrar el dedo.' },
+  { ico: '🟠', title: 'Esfera + en cristal ámbar y riel deslizante', desc: 'Botones táctiles con hinchado elástico (swell), hojas modales en vidrio esmerilado y nuevo riel deslizante de cristal líquido al eliminar registros.' }
 ];
 const GOOGLE_CLIENT_ID = '37146441416-b69eva5vn22epht0ao9b08irq0hvjdun.apps.googleusercontent.com'; // Se completa con el OAuth Client ID de Google Cloud
 const STATS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzy4XC_kxLWufOexE55zORHSlSA3OiXZcz1bkqKz-4--vkr-qiCfg8BQexdKb1VrMsX/exec';   // Se completa con la URL /exec de Platica_Stats
@@ -3340,6 +3717,9 @@ function openMovDetail(refIdx) {
       <div class="mov-det-desc">${esc(m.descripcion || 'Sin descripción adicional')}</div>`;
   }
   const delBtn = $('#movDetDelete'); if (delBtn) delBtn.hidden = !(entry && (entry.kind === 'mov' || entry.kind === 'conv'));
+  const cBox = $('#movDetConfirmBox'), actsRow = $('#movDetActions');
+  if (cBox) cBox.hidden = true;
+  if (actsRow) actsRow.hidden = false;
   $('#movDetailOverlay').classList.add('show');
   SFX.tap();
 }
@@ -5440,18 +5820,31 @@ function bind() {
   $('#expDestSeg')?.addEventListener('click', (e) => {
     const b = e.target.closest('[data-dest]'); if (!b) return;
     EXP_DEST = b.dataset.dest;
-    $('#expDestSeg button').forEach(x => x.classList.toggle('active', x === b));
+    $$('#expDestSeg button').forEach(x => x.classList.toggle('active', x === b));
     SFX.tap();
   });
   $('#exportOverlay')?.addEventListener('click', (e) => {
     const b = e.target.closest('[data-exp]'); if (b) runExport(b.dataset.exp);
   });
 
-  // Eliminar movimiento desde modal de detalle
-  $('#movDetDelete')?.addEventListener('click', async () => {
+  // Eliminar movimiento desde modal de detalle (con confirmación en dos pasos + riel Liquid Glass)
+  $('#movDetDelete')?.addEventListener('click', () => {
     const entry = S.movLookup?.[ACTIVE_DETAIL_REF];
     if (!entry || !CURRENT_DOC) return;
-    if (!confirm('¿Eliminar este registro de tu base de datos local?')) return;
+    const actsRow = $('#movDetActions'), cBox = $('#movDetConfirmBox');
+    if (actsRow) actsRow.hidden = true;
+    if (cBox) cBox.hidden = false;
+    SFX.tap();
+  });
+  $('#movDetDelCancel')?.addEventListener('click', () => {
+    const actsRow = $('#movDetActions'), cBox = $('#movDetConfirmBox');
+    if (cBox) cBox.hidden = true;
+    if (actsRow) actsRow.hidden = false;
+    SFX.tap();
+  });
+  $('#movDetDelConfirm')?.addEventListener('click', async () => {
+    const entry = S.movLookup?.[ACTIVE_DETAIL_REF];
+    if (!entry || !CURRENT_DOC) return;
     const target = entry.m || entry.cv || entry.item;
     if (entry.kind === 'mov' && target) CURRENT_DOC.movimientos = CURRENT_DOC.movimientos.filter(m => (m.id || '') !== (target.id || '') && m !== target);
     else if (entry.kind === 'conv' && target) CURRENT_DOC.conversiones = CURRENT_DOC.conversiones.filter(c => (c.id || '') !== (target.id || '') && c !== target);
@@ -5709,6 +6102,288 @@ async function init() {
 
 }
 init();
+})();
+</script>
+<script>
+/* ==================== MOTOR LIQUID GLASS NATIVO (v1.2.0) ==================== */
+(() => {
+  const root = document.documentElement;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Física de resortes (Hooke's Law + Idle Sleep) para lentes viajeras (GlassTabs / GlassLens)
+  class SpringGlassLens {
+    constructor(container, itemSelector, activeSelector, opts = {}) {
+      this.el = container;
+      this.itemSel = itemSelector;
+      this.activeSel = activeSelector;
+      this.stiffness = opts.stiffness || 340;
+      this.damping = opts.damping || 26;
+      this.allowScrub = opts.allowScrub !== false;
+
+      this.lens = document.createElement('div');
+      this.lens.className = 'lg-lens';
+      this.lens.setAttribute('aria-hidden', 'true');
+      this.el.prepend(this.lens);
+
+      this.x = 0; this.y = 0; this.w = 0; this.h = 0;
+      this.tx = 0; this.ty = 0; this.tw = 0; this.th = 0;
+      this.vx = 0; this.vy = 0; this.vw = 0; this.vh = 0;
+      this.press = 0; this.tPress = 0; this.vPress = 0;
+      this.raf = 0; this.lastTs = 0; this.initialized = false;
+      this.lastAct = null;
+
+      this.sync(true);
+      this.bind();
+    }
+
+    items() { return [...this.el.querySelectorAll(this.itemSel)]; }
+    activeItem() { return this.el.querySelector(this.activeSel) || this.items()[0]; }
+
+    measureTarget(item) {
+      if (!item) return false;
+      const cr = this.el.getBoundingClientRect();
+      const ir = item.getBoundingClientRect();
+      if (!cr.width || !ir.width) return false;
+      this.tx = ir.left - cr.left - this.el.clientLeft;
+      this.ty = ir.top - cr.top - this.el.clientTop;
+      this.tw = ir.width;
+      this.th = ir.height;
+      return true;
+    }
+
+    sync(instant = false) {
+      const act = this.activeItem();
+      if (!instant && act === this.lastAct && this.initialized) return;
+      if (!this.measureTarget(act)) return;
+      this.lastAct = act;
+      if (instant || !this.initialized || reducedMotion) {
+        this.x = this.tx; this.y = this.ty; this.w = this.tw; this.h = this.th;
+        this.vx = this.vy = this.vw = this.vh = 0;
+        this.initialized = true;
+        if (!this.lens.classList.contains('ready')) this.lens.classList.add('ready');
+        this.paint();
+        return;
+      }
+      this.wake();
+    }
+
+    wake() {
+      if (this.raf) return;
+      this.lastTs = performance.now();
+      this.raf = requestAnimationFrame((ts) => this.step(ts));
+    }
+
+    step(ts) {
+      const dt = Math.min(0.032, Math.max(0.001, (ts - this.lastTs) / 1000));
+      this.lastTs = ts;
+      const k = this.stiffness, c = this.damping;
+
+      const ax = (this.tx - this.x) * k - this.vx * c;
+      const ay = (this.ty - this.y) * k - this.vy * c;
+      const aw = (this.tw - this.w) * k - this.vw * c;
+      const ah = (this.th - this.h) * k - this.vh * c;
+      const ap = (this.tPress - this.press) * 420 - this.vPress * 28;
+
+      this.vx += ax * dt; this.x += this.vx * dt;
+      this.vy += ay * dt; this.y += this.vy * dt;
+      this.vw += aw * dt; this.w += this.vw * dt;
+      this.vh += ah * dt; this.h += this.vh * dt;
+      this.vPress += ap * dt; this.press += this.vPress * dt;
+
+      this.paint();
+
+      const settled =
+        Math.abs(this.tx - this.x) < 0.12 && Math.abs(this.vx) < 0.6 &&
+        Math.abs(this.ty - this.y) < 0.12 && Math.abs(this.vy) < 0.6 &&
+        Math.abs(this.tw - this.w) < 0.12 && Math.abs(this.th - this.h) < 0.12 &&
+        Math.abs(this.tPress - this.press) < 0.008 && Math.abs(this.vPress) < 0.05;
+
+      if (settled) {
+        this.x = this.tx; this.y = this.ty; this.w = this.tw; this.h = this.th; this.press = this.tPress;
+        this.vx = this.vy = this.vw = this.vh = this.vPress = 0;
+        this.paint();
+        this.raf = 0;
+      } else {
+        this.raf = requestAnimationFrame((t) => this.step(t));
+      }
+    }
+
+    paint() {
+      const stretchX = Math.min(0.18, Math.abs(this.vx) * 0.00022);
+      const stretchY = Math.min(0.14, Math.abs(this.vy) * 0.00022);
+      const swell = 1 + this.press * 0.055;
+      const sx = (1 + stretchX - stretchY * 0.35) * swell;
+      const sy = (1 + stretchY - stretchX * 0.35) * swell;
+      this.lens.style.width = this.w.toFixed(1) + 'px';
+      this.lens.style.height = this.h.toFixed(1) + 'px';
+      this.lens.style.transform = `translate3d(${this.x.toFixed(2)}px,${this.y.toFixed(2)}px,0) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+    }
+
+    bind() {
+      if (!this.allowScrub) return;
+      let dragging = false;
+      let hoveredItem = null;
+
+      const pickNearest = (clientX, clientY) => {
+        let best = null, bestDist = Infinity;
+        for (const it of this.items()) {
+          const r = it.getBoundingClientRect();
+          const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          const d = Math.hypot(clientX - cx, clientY - cy);
+          if (d < bestDist) { bestDist = d; best = it; }
+        }
+        return best;
+      };
+
+      this.el.addEventListener('pointerdown', (e) => {
+        if (root.dataset.lg !== 'on' || e.button > 0) return;
+        const hit = e.target.closest(this.itemSel);
+        if (!hit) return;
+        dragging = true;
+        hoveredItem = hit;
+        this.tPress = 1;
+        this.measureTarget(hit);
+        this.wake();
+      }, { passive: true });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const near = pickNearest(e.clientX, e.clientY);
+        if (near && near !== hoveredItem) {
+          hoveredItem = near;
+          this.measureTarget(near);
+          this.wake();
+        }
+      }, { passive: true });
+
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        this.tPress = 0;
+        if (hoveredItem && !hoveredItem.classList.contains('active')) {
+          hoveredItem.click();
+        } else {
+          this.lastAct = null;
+          this.sync(false);
+        }
+        this.wake();
+      };
+      window.addEventListener('pointerup', endDrag, { passive: true });
+      window.addEventListener('pointercancel', endDrag, { passive: true });
+    }
+  }
+
+  const lenses = [];
+  const mountLens = (id, itemSel, activeSel, opts) => {
+    const el = document.getElementById(id);
+    if (el) lenses.push(new SpringGlassLens(el, itemSel, activeSel, opts));
+  };
+
+  mountLens('tabbar', '.tab', '.tab.active', { stiffness: 330, damping: 25 });
+  mountLens('resCurSeg', '.cur-btn', '.cur-btn.active', { stiffness: 380, damping: 27 });
+  mountLens('calcPairSeg', '.cur-btn', '.cur-btn.active', { stiffness: 400, damping: 28 });
+  mountLens('histModeSeg', '.cur-btn', '.cur-btn.active', { stiffness: 400, damping: 28 });
+  mountLens('expDestSeg', 'button', 'button.active', { stiffness: 390, damping: 28 });
+
+  const syncAllLenses = (instant = false) => lenses.forEach(l => {
+    if (instant) l.lastAct = null;
+    l.sync(instant);
+  });
+
+  window.addEventListener('resize', () => syncAllLenses(true));
+  document.addEventListener('click', () => {
+    requestAnimationFrame(() => syncAllLenses(false));
+    setTimeout(() => syncAllLenses(false), 370);
+  });
+  document.addEventListener('touchend', () => {
+    setTimeout(() => syncAllLenses(false), 35);
+    setTimeout(() => syncAllLenses(false), 370);
+  }, { passive: true });
+
+  // 2. Iluminación especular reactiva al puntero / tacto en tarjetas de cristal (0% CPU en reposo)
+  const GLASS_SURF = '.card, .flowbox, .hb-card, .acct-card, .net, .acc-bar, .wn-item, .exp-btn, .user-chip';
+  let hotEl = null;
+  document.addEventListener('pointermove', (e) => {
+    if (root.dataset.lg !== 'on') return;
+    const surf = e.target.closest(GLASS_SURF);
+    if (hotEl && hotEl !== surf) {
+      hotEl.style.setProperty('--lg-hot', '0');
+      hotEl = null;
+    }
+    if (surf) {
+      const r = surf.getBoundingClientRect();
+      surf.style.setProperty('--lg-x', (e.clientX - r.left).toFixed(1) + 'px');
+      surf.style.setProperty('--lg-y', (e.clientY - r.top).toFixed(1) + 'px');
+      surf.style.setProperty('--lg-hot', '1');
+      hotEl = surf;
+    }
+  }, { passive: true });
+
+  // 3. Control Slide-to-Confirm de Cristal Líquido para borrado de registros
+  const track = document.getElementById('lgSlideTrack');
+  const thumb = document.getElementById('lgSlideThumb');
+  const fill = document.getElementById('lgSlideFill');
+  const slideLbl = document.getElementById('lgSlideLbl');
+  const confirmBtn = document.getElementById('movDetDelConfirm');
+  const askDelBtn = document.getElementById('movDetDelete');
+
+  if (track && thumb && confirmBtn) {
+    let sliding = false, startX = 0, curX = 0, maxDist = 0;
+
+    const resetSlide = () => {
+      sliding = false; curX = 0;
+      thumb.classList.remove('dragging');
+      thumb.style.transition = 'transform .32s cubic-bezier(.22,1.3,.36,1)';
+      thumb.style.transform = 'translate3d(0,0,0) scale(1)';
+      if (fill) { fill.style.transition = 'width .32s cubic-bezier(.22,1.3,.36,1)'; fill.style.width = '0%'; }
+      if (slideLbl) slideLbl.style.opacity = '1';
+      thumb.setAttribute('aria-valuenow', '0');
+    };
+
+    askDelBtn?.addEventListener('click', () => setTimeout(resetSlide, 20));
+
+    thumb.addEventListener('pointerdown', (e) => {
+      if (e.button > 0) return;
+      e.preventDefault();
+      try { thumb.setPointerCapture(e.pointerId); } catch {}
+      maxDist = Math.max(40, track.clientWidth - thumb.offsetWidth - 8);
+      sliding = true;
+      startX = e.clientX - curX;
+      thumb.classList.add('dragging');
+      thumb.style.transition = 'none';
+      if (fill) fill.style.transition = 'none';
+    });
+
+    thumb.addEventListener('pointermove', (e) => {
+      if (!sliding) return;
+      curX = Math.max(0, Math.min(maxDist, e.clientX - startX));
+      const p = curX / maxDist;
+      const swell = 1 + 0.12 * Math.sin(p * Math.PI) + 0.06;
+      thumb.style.transform = `translate3d(${curX.toFixed(1)}px,0,0) scale(${swell.toFixed(3)})`;
+      if (fill) fill.style.width = ((curX + thumb.offsetWidth / 2) / track.clientWidth * 100).toFixed(1) + '%';
+      if (slideLbl) slideLbl.style.opacity = Math.max(0.15, 1 - p * 1.15).toFixed(2);
+      thumb.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+    });
+
+    const finishSlide = () => {
+      if (!sliding) return;
+      const p = maxDist > 0 ? curX / maxDist : 0;
+      sliding = false;
+      thumb.classList.remove('dragging');
+      if (p >= 0.86) {
+        thumb.style.transform = `translate3d(${maxDist}px,0,0) scale(1.04)`;
+        confirmBtn.click();
+        setTimeout(resetSlide, 350);
+      } else {
+        resetSlide();
+      }
+    };
+    thumb.addEventListener('pointerup', finishSlide);
+    thumb.addEventListener('pointercancel', resetSlide);
+    thumb.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); confirmBtn.click(); }
+    });
+  }
 })();
 </script>
 </body>
