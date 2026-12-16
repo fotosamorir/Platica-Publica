@@ -349,6 +349,9 @@ main{padding:12px calc(16px + var(--safe-r)) calc(var(--nav-h) + 86px + var(--sa
 .rate-day-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .rate-day-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--accent-bg);color:var(--accent2);border:1px solid rgba(255,138,42,.3)}
 .rate-day-badge.is-today{background:var(--green-bg);color:var(--green);border-color:rgba(61,220,151,.35)}
+.rate-refresh-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line2);cursor:pointer;transition:background-color .18s ease,border-color .18s ease}
+.rate-refresh-btn:hover{background:rgba(255,138,42,.12);border-color:rgba(255,138,42,.4)}
+.rate-refresh-btn:disabled{opacity:.55;cursor:wait}
 .rate-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .rate-tile{
   border-radius:var(--radius-sm);padding:12px;border:1px solid var(--line2);
@@ -1704,9 +1707,9 @@ html[data-lg="on"] #movDetDelConfirm{display:none}
                 <div class="hist-body"><div class="hist-inner"><div class="hist-pad">
                   <div class="hist-bar">
                     <div class="cur-seg sm" id="histModeSeg" role="tablist" aria-label="Modo del histórico">
-                      <button type="button" class="cur-btn active" data-hm="all" role="tab" aria-selected="true">General</button>
-                      <button type="button" class="cur-btn" data-hm="date" role="tab" aria-selected="false">Fecha</button>
+                      <button type="button" class="cur-btn active" data-hm="date" role="tab" aria-selected="true">Fecha</button>
                       <button type="button" class="cur-btn" data-hm="range" role="tab" aria-selected="false">Rango</button>
+                      <button type="button" class="cur-btn" data-hm="all" role="tab" aria-selected="false">General</button>
                     </div>
                     <span class="dim num" id="histCount" style="font-size:12px"></span>
                   </div>
@@ -2113,11 +2116,11 @@ html[data-lg="on"] #movDetDelConfirm{display:none}
 'use strict';
 
 /* ================= Config ================= */
-const APP_VERSION = 'v1.2.0';
+const APP_VERSION = 'v1.3.0';
 const WHATS_NEW = [
-  { ico: '✨', title: 'Nueva interfaz Liquid Glass', desc: 'Superficies translúcidas con biseles refractivos tipo cristal, reflejos especulares reactivos al tacto y profundidad atmosférica cálida en móvil y escritorio.' },
-  { ico: '💧', title: 'Lentes líquidas con física de resorte', desc: 'La barra de navegación y los selectores de moneda (USD · USDT · Bs) ahora deslizan una cápsula de cristal elástica al tocar o arrastrar el dedo.' },
-  { ico: '🟠', title: 'Esfera + en cristal ámbar y riel deslizante', desc: 'Botones táctiles con hinchado elástico (swell), hojas modales en vidrio esmerilado y nuevo riel deslizante de cristal líquido al eliminar registros.' }
+  { ico: '💱', title: 'Tasas siempre al día en vivo', desc: 'Las tasas BCV y Binance P2P ahora se sincronizan directamente desde el repositorio diario y puedes actualizarlas al instante con el nuevo botón «↻ Actualizar tasas».' },
+  { ico: '📅', title: 'Sección Tasas enfocada en hoy', desc: 'La sección de Tasas muestra únicamente la tasa vigente del día; el histórico abre en modo Fecha y puedes explorar cualquier fecha o rango cuando lo necesites.' },
+  { ico: '🧾', title: 'Pago móvil a RIF Jurídico (J) sin comisión', desc: 'Al registrar pagos móviles a comercios con RIF Jurídico (que empiezan por «J»), la app y la IA los reconocen como exentos y no generan comisión bancaria.' }
 ];
 const GOOGLE_CLIENT_ID = '37146441416-b69eva5vn22epht0ao9b08irq0hvjdun.apps.googleusercontent.com'; // Se completa con el OAuth Client ID de Google Cloud
 const STATS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzy4XC_kxLWufOexE55zORHSlSA3OiXZcz1bkqKz-4--vkr-qiCfg8BQexdKb1VrMsX/exec';   // Se completa con la URL /exec de Platica_Stats
@@ -2146,7 +2149,7 @@ const S = { data: null, conn: null, view: 'resumen', month: null, movMonth: 'all
             acctFilter: 'all', acctDetail: null, acctDetailType: '', acc: {}, dayOpen: {}, movLookup: [],
             hideBal: localStorage.getItem('fz.priv.v1') === '1', displayCur: 'USD',
             calcPair: 'USD_VES', calcRev: false, calcCopyVal: '',
-            histOpen: false, histMode: 'all', histDate: '', histFrom: '', histTo: '',
+            histOpen: false, histMode: 'date', histDate: '', histFrom: '', histTo: '',
             compMonth: 'all', compQuincena: 'all', compPlatform: 'all',
             notifOn: localStorage.getItem('fz.notif.v1') === '1',
             chartData: 'cat', chartType: 'pie', chart: null, loading: false, lastError: null, timer: null };
@@ -2346,14 +2349,63 @@ function daysUntil(iso) {
   return Math.round((d.getTime() - base.getTime()) / 86_400_000);
 }
 
-async function fetchPublicTasas() {
+const PUBLIC_TASAS_REMOTE = 'https://raw.githubusercontent.com/fotosamorir/Platica-Publica/main/tasas.json';
+
+async function fetchLiveTodayRates() {
+  let bcv = 0, binance = 0;
+  const srcs = [];
   try {
-    const r = await fetch('./tasas.json?t=' + Date.now(), { cache: 'no-store' });
+    const r = await fetch('https://ve.dolarapi.com/v1/dolares/oficial', { cache: 'no-store' });
     if (r.ok) {
-      const j = await r.json();
-      if (Array.isArray(j.tasas)) PUBLIC_TASAS = j.tasas;
+      const d = await r.json();
+      const v = Number(d?.promedio || d?.venta || d?.compra);
+      if (isFinite(v) && v > 10) { bcv = Number(v.toFixed(4)); srcs.push('BCV en vivo'); }
     }
   } catch {}
+  try {
+    const r = await fetch('https://ve.dolarapi.com/v1/dolares/paralelo', { cache: 'no-store' });
+    if (r.ok) {
+      const d = await r.json();
+      const v = Number(d?.promedio || d?.venta || d?.compra);
+      if (isFinite(v) && v > 10) { binance = Number(v.toFixed(2)); srcs.push('P2P/Paralelo en vivo'); }
+    }
+  } catch {}
+  return { bcv, binance, fuente: srcs.join(' · ') };
+}
+
+async function fetchPublicTasas(forceLive = false) {
+  const ts = Date.now();
+  let loaded = false;
+  for (const url of [`${PUBLIC_TASAS_REMOTE}?t=${ts}`, `./tasas.json?t=${ts}`]) {
+    try {
+      const r = await fetch(url, { cache: 'no-store' });
+      if (r.ok) {
+        const j = await r.json();
+        if (Array.isArray(j.tasas) && j.tasas.length) {
+          PUBLIC_TASAS = j.tasas;
+          loaded = true;
+          break;
+        }
+      }
+    } catch {}
+  }
+  const today = todayIso();
+  const hasToday = PUBLIC_TASAS.some(t => t && t.fecha === today && Number(t.bcv) > 0);
+  if (forceLive || !hasToday || !loaded) {
+    const live = await fetchLiveTodayRates();
+    if (live.bcv > 0 || live.binance > 0) {
+      const idx = PUBLIC_TASAS.findIndex(t => t && t.fecha === today);
+      const prev = idx >= 0 ? PUBLIC_TASAS[idx] : (PUBLIC_TASAS[PUBLIC_TASAS.length - 1] || {});
+      const entry = {
+        fecha: today,
+        bcv: live.bcv || Number(prev.bcv) || 0,
+        binance: live.binance || Number(prev.binance) || 0,
+        fuente: live.fuente || 'BCV / Binance P2P en vivo'
+      };
+      if (idx >= 0) PUBLIC_TASAS[idx] = entry;
+      else PUBLIC_TASAS.push(entry);
+    }
+  }
   return PUBLIC_TASAS;
 }
 
@@ -2771,7 +2823,8 @@ async function callGeminiDirect({ apiKey, model, text, images = [], audio = null
     '1) "movimiento": { destino:"movimiento", fecha, tipo:"Ingreso"|"Gasto", categoria, descripcion, moneda:"VES"|"USD"|"USDT"|"USDC", monto, cuenta }',
     '2) "conversion": { destino:"conversion", fecha, origen, monedaOrigen, montoOrigen, destinoCuenta, monedaDestino, montoDestino, comision, nota } (cambios de divisa, Binance P2P comisión estándar 0.06 USDT, retiros a efectivo).',
     '3) "cuota": { destino:"cuota", compra, categoria, descripcion, montoTotal, inicial, cuotasTotales, fechaInicio, notas } (compras en cuotas Cashea).',
-    `COMISIÓN PAGO MÓVIL: por cada pago móvil saliente en VES (Gasto), añade un segundo ítem con destino="movimiento", tipo="Gasto", categoria="Comisiones bancarias", moneda="VES", misma fecha y cuenta, monto = max(monto*0.003, 14) redondeado a 2 decimales.`,
+    `COMISIÓN PAGO MÓVIL: por cada pago móvil saliente en VES (Gasto) a persona natural (V/E) o sin RIF jurídico, añade un segundo ítem con destino="movimiento", tipo="Gasto", categoria="Comisiones bancarias", moneda="VES", misma fecha y cuenta, monto = max(monto*0.003, 14) redondeado a 2 decimales.`,
+    `EXCEPCIÓN RIF JURÍDICO (J) — SIN COMISIÓN: los pagos móviles a comercios o cuentas con RIF Jurídico (que empiezan por la letra "J", ej. J-12345678-9) NO generan comisión bancaria. En ese caso marca rifJuridico:true en el ítem del pago móvil, NO generes el ítem de comisión y añade "(RIF J · sin comisión)" en descripcion (sin incluir los dígitos del RIF).`,
     'PRIVACIDAD: nunca incluyas números de cuenta, cédulas, teléfonos ni claves en descripcion.',
     `Últimas tasas: ${JSON.stringify(recentRates)}`,
     'Responde SOLO JSON válido: {"resumen":"...","pregunta":"","items":[...]}'
@@ -4103,6 +4156,7 @@ function renderTasasSection() {
     todayEl.innerHTML = `
       <div class="rate-day-head">
         <span class="rate-day-badge${isToday ? ' is-today' : ''}">${esc(badgeTxt)}</span>
+        <button type="button" class="rate-refresh-btn" id="btnRefreshRates" title="Consultar BCV y Binance P2P en vivo">↻ Actualizar tasas</button>
       </div>
       <div class="rate-cards">
         <div class="rate-tile">
@@ -4138,7 +4192,8 @@ function renderTasasSection() {
   $('#btnTasasHist')?.setAttribute('aria-expanded', S.histOpen ? 'true' : 'false');
 
   renderCalc();
-  renderTasasHist();
+  if (S.histOpen) renderTasasHist();
+  else $('#tasasList').innerHTML = '';
 }
 
 function renderCalc() {
@@ -5222,6 +5277,14 @@ function buildPagoMovilCommissionDraft(it) {
   };
 }
 
+const RIF_J_RE = /(?:\brif\s*[:\-]?\s*j\b|\bj[\-\s]?\d{6,10}(?:[\-\s]?\d)?\b|\brif\s+jur[ií]dic[oa]\b|\bsin\s+comisi[oó]n\b)/i;
+function isRifJuridicoItem(it, noteText = '', isSingle = false) {
+  if (!it) return false;
+  if (it.rifJuridico === true) return true;
+  if (RIF_J_RE.test(String(it.descripcion || ''))) return true;
+  return isSingle && RIF_J_RE.test(String(noteText || ''));
+}
+
 function ensurePagoMovilCommissions(items, noteText = '') {
   const list = Array.isArray(items) ? items : [];
   const out = [];
@@ -5234,6 +5297,7 @@ function ensurePagoMovilCommissions(items, noteText = '') {
     if (!it || it.destino !== 'movimiento') continue;
     if (it.tipo !== 'Gasto' || String(it.moneda || '').toUpperCase() !== 'VES') continue;
     if (/comisi[oó]n/i.test(`${it.categoria || ''} ${it.descripcion || ''}`)) continue;
+    if (isRifJuridicoItem(it, noteText, list.length === 1)) continue;
     const desc = String(it.descripcion || '');
     if (!(pmRe.test(desc) || (notePm && list.length === 1))) continue;
     const monto = Number(it.monto);
@@ -5303,7 +5367,7 @@ function renderDrafts() {
         </div>
         <div class="field"><label>Descripción</label><input type="text" data-i="${i}" data-k="descripcion" value="${esc(it.descripcion || '')}" placeholder="Comercio o concepto (sin números de cuenta)"></div>
         ${approx ? `<div class="note" style="margin:2px 0 0;color:var(--accent2)">${esc(approx)}</div>` : ''}
-        ${!hasComDraft && (it.tipo || 'Gasto') === 'Gasto' && (it.moneda || 'VES') === 'VES' && !/comisi[oó]n/i.test(`${it.categoria || ''} ${it.descripcion || ''}`) ? `<button type="button" class="pm-com-btn" data-add-pmcom="${i}">+ Añadir comisión pago móvil (${it.monto > 0 ? 'Bs ' + F2.format(comEst) : '0,30% · mín. Bs 14'})</button>` : ''}`;
+        ${!hasComDraft && (it.tipo || 'Gasto') === 'Gasto' && (it.moneda || 'VES') === 'VES' && !/comisi[oó]n/i.test(`${it.categoria || ''} ${it.descripcion || ''}`) ? (isRifJuridicoItem(it) ? `<div class="note" style="margin:4px 0 0;color:var(--green)">RIF Jurídico (J) · sin comisión bancaria</div>` : `<button type="button" class="pm-com-btn" data-add-pmcom="${i}">+ Añadir comisión pago móvil (${it.monto > 0 ? 'Bs ' + F2.format(comEst) : '0,30% · mín. Bs 14'})</button>`) : ''}`;
     } else if (dest === 'conversion') {
       body = `
         <div class="grid2">
@@ -5632,6 +5696,27 @@ function bind() {
     try { await navigator.clipboard.writeText(S.calcCopyVal); toast('Resultado copiado'); SFX.ok(); }
     catch { toast(`Resultado: ${S.calcCopyVal}`); }
   });
+  $('#ratesToday').addEventListener('click', async (e) => {
+    const btn = e.target.closest('#btnRefreshRates');
+    if (!btn || btn.disabled) return;
+    btn.disabled = true;
+    btn.textContent = 'Actualizando…';
+    SFX.tap();
+    try {
+      await fetchPublicTasas(true);
+      if (CURRENT_DOC) {
+        S.data = computeAppData(CURRENT_DOC);
+        render();
+      }
+      const r = lastRate();
+      toast(r?.bcv ? `Tasas al día · BCV ${F2.format(r.bcv)}${r.binance ? ' · P2P ' + F2.format(r.binance) : ''}` : 'Tasas actualizadas');
+      SFX.ok();
+    } catch (err) {
+      toast('Error actualizando tasas: ' + (err.message || err));
+      btn.disabled = false;
+      btn.textContent = '↻ Actualizar tasas';
+    }
+  });
   $('#btnTasasHist').addEventListener('click', () => {
     S.histOpen = !S.histOpen;
     const lbl = $('#btnTasasHistLbl');
@@ -5639,6 +5724,7 @@ function bind() {
     if (lbl) lbl.textContent = S.histOpen ? 'Ocultar histórico de tasas' : `Ver histórico de tasas (${n})`;
     $('#tasasHistWrap').classList.toggle('is-open', S.histOpen);
     $('#btnTasasHist').setAttribute('aria-expanded', S.histOpen ? 'true' : 'false');
+    if (S.histOpen) renderTasasHist();
     SFX.tap();
   });
   $('#histModeSeg').addEventListener('click', (e) => {
