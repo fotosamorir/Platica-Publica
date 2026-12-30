@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T11:40:18.712Z",
+  "updatedAt": "2026-12-30T11:15:31.752Z",
   "source": "BCV + Binance P2P",
   "tasas": [
     {
@@ -223,6 +223,12 @@
       "bcv": 950.0484,
       "binance": 1099.8,
       "brecha": 15.76
+    },
+    {
+      "fecha": "2026-12-30",
+      "bcv": 950.6469,
+      "binance": 1104.3,
+      "brecha": 16.16
     }
   ]
 }
